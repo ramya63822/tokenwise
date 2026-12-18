@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TokenWise: LLM gateway with semantic caching and cost-aware routing</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a63; --line: #e4e2da;
+    --accent: #0f766e; --accent-soft: #ccfbf1; --warn: #b45309; --warn-soft: #fef3c7;
+    --blue: #1d4ed8; --blue-soft: #dbeafe; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { padding: 28px 32px 8px; max-width: 1200px; margin: 0 auto; }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+  header h1 span { color: var(--accent); }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  nav { margin-top: 10px; display: flex; gap: 16px; font-size: 14px; }
+  nav a { color: var(--accent); text-decoration: none; } nav a:hover { text-decoration: underline; }
+  main { max-width: 1200px; margin: 0 auto; padding: 16px 32px 48px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 12px 16px 40px; } header { padding: 20px 16px 4px; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .panel h2 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  textarea, input, select { width: 100%; font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; color: var(--ink); }
+  textarea { min-height: 96px; resize: vertical; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .row label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .row select { width: auto; } .row input[type=number] { width: 80px; } .row input[type=checkbox] { width: auto; margin: 0; }
+  button { font: inherit; border: 0; border-radius: 8px; padding: 10px 18px; background: var(--ink); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+  .chip { font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); color: var(--ink); padding: 5px 10px; border-radius: 999px; }
+  .chip:hover { border-color: var(--accent); }
+  .result { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .result h3 { margin: 0 0 8px; font-size: 14px; }
+  .answer { white-space: pre-wrap; background: var(--bg); border-radius: 8px; padding: 12px; font-size: 14px; max-height: 320px; overflow: auto; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .badge { font: 12px var(--mono); padding: 3px 8px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); }
+  .badge.hit { background: var(--accent-soft); border-color: #99f6e4; color: #115e59; }
+  .badge.small { background: var(--blue-soft); border-color: #bfdbfe; color: var(--blue); }
+  .badge.esc { background: var(--warn-soft); border-color: #fde68a; color: var(--warn); }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { background: var(--bg); border-radius: 10px; padding: 12px; }
+  .stat .v { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
+  .stat .l { font-size: 12px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.num { font-family: var(--mono); text-align: right; }
+  pre { font: 12.5px/1.5 var(--mono); background: #1d1d1b; color: #f3f2ec; padding: 12px; border-radius: 8px; overflow: auto; margin: 0; }
+  .err { color: #b91c1c; font-size: 14px; margin-top: 10px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .stack { display: grid; gap: 20px; align-content: start; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Token<span>Wise</span></h1>
+  <p>An OpenAI-compatible LLM gateway. It caches similar questions and sends each request to the cheapest model that can handle it.</p>
+  <nav><a href="/docs">API docs</a><a href="/metrics">Raw metrics</a><a href="/health">Health</a><a id="gh" href="https://github.com/ramya63822/tokenwise">GitHub</a></nav>
+</header>
+<main>
+  <section class="panel">
+    <h2>Playground</h2>
+    <textarea id="prompt" placeholder="Ask anything…">What is the capital of Australia?</textarea>
+    <div class="chips" id="chips"></div>
+    <div class="row">
+      <label>Model <select id="model"><option value="auto">auto (router)</option><option value="tokenwise-small">force small</option><option value="tokenwise-large">force large</option></select></label>
+      <label>Temperature <input id="temp" type="number" min="0" max="2" step="0.1" value="0"></label>
+      <label><input id="compare" type="checkbox"> also call the large model directly</label>
+      <button id="send">Send</button>
+    </div>
+    <div class="muted" style="margin-top:8px">Requests at temperature ≤ 0.3 are cacheable. First load can take ~1 minute if the free server was asleep.</div>
+    <div id="err" class="err"></div>
+    <div id="out"></div>
+  </section>
+
+  <div class="stack">
+    <section class="panel">
+      <h2>Live gateway stats</h2>
+      <div class="stats">
+        <div class="stat"><div class="v" id="s-req">–</div><div class="l">requests</div></div>
+        <div class="stat"><div class="v" id="s-hit">–</div><div class="l">cache hit rate</div></div>
+        <div class="stat"><div class="v" id="s-saved">–</div><div class="l">cost saved vs all-large</div></div>
+        <div class="stat"><div class="v" id="s-small">–</div><div class="l">misses routed to small</div></div>
+      </div>
+      <table>
+        <thead><tr><th>Path</th><th style="text-align:right">count</th><th style="text-align:right">p50 ms</th><th style="text-align:right">p95 ms</th></tr></thead>
+        <tbody id="lat"></tbody>
+      </table>
+    </section>
+    <section class="panel">
+      <h2>Use it from your code</h2>
+      <pre id="snippet">from openai import OpenAI
+
+client = OpenAI(base_url="https://YOUR-APP.onrender.com/v1",
+                api_key="YOUR_TOKENWISE_KEY")
+
+r = client.chat.completions.create(
+    model="auto",            # or tokenwise-small / tokenwise-large
+    temperature=0,
+    messages=[{"role": "user", "content": "Explain CAP theorem"}],
+)
+print(r.choices[0].message.content)</pre>
+    </section>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+$("snippet").textContent = $("snippet").textContent.replace("https://YOUR-APP.onrender.com", location.origin);
+const CHIPS = [
+  ["Paraphrase → semantic hit", "Which city is the capital of Australia?"],
+  ["Hard negative (should miss)", "What is the largest city in Australia?"],
+  ["Complex → large model", "Design a rate limiter for a multi-region API that must handle bursts. Discuss trade-offs, failure modes and the data model."],
+  ["Simple → small model", "Define recursion in one sentence."],
+  ["PII → never cached", "Email me at ramya@example.com with a summary of REST vs GraphQL."],
+];
+for (const [label, text] of CHIPS) {
+  const b = document.createElement("button"); b.className = "chip"; b.textContent = label;
+  b.onclick = () => { $("prompt").value = text; }; $("chips").appendChild(b);
+}
+const esc = (s) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const usd = (x) => "$" + Number(x || 0).toFixed(6);
+function card(title, r) {
+  const m = r.meta || {};
+  const b = [];
+  if (m.cache === "exact" || m.cache === "semantic") b.push(`<span class="badge hit">cache: ${m.cache}${m.similarity ? " · sim " + m.similarity : ""}</span>`);
+  else b.push(`<span class="badge">cache: ${esc(m.cache)}${m.cache_reason ? " · " + esc(m.cache_reason) : ""}</span>`);
+  if (m.route) b.push(`<span class="badge ${m.route === "small" ? "small" : ""}">route: ${m.route}${m.route_mode ? " (" + m.route_mode + ", p_large " + m.route_p_large + ")" : ""}</span>`);
+  if (m.escalated) b.push(`<span class="badge esc">escalated: ${esc(m.escalation_reason)}</span>`);
+  if (m.served_model) b.push(`<span class="badge">model: ${esc(m.served_model)}</span>`);
+  b.push(`<span class="badge">${m.latency_ms} ms</span>`, `<span class="badge">cost ${usd(m.cost_usd)}</span>`);
+  if (m.saved_usd > 0) b.push(`<span class="badge hit">saved ${usd(m.saved_usd)}</span>`);
+  const matched = m.matched_prompt ? `<div class="muted" style="margin-bottom:6px">Matched cached prompt: “${esc(m.matched_prompt)}”</div>` : "";
+  return `<div class="result"><h3>${title}</h3><div class="badges">${b.join("")}</div>${matched}<div class="answer">${esc(r.content)}</div></div>`;
+}
+$("send").onclick = async () => {
+  $("err").textContent = ""; $("send").disabled = true;
+  try {
+    const res = await fetch("/api/playground", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: $("prompt").value, model: $("model").value, temperature: Number($("temp").value), compare_direct: $("compare").checked }) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data?.error?.message || data?.detail?.[0]?.msg || res.statusText);
+    $("out").innerHTML = card("Through TokenWise", data.gateway) + (data.direct ? card("Direct to large model (cache bypassed)", data.direct) : "");
+    refresh();
+  } catch (e) { $("err").textContent = e.message; } finally { $("send").disabled = false; }
+};
+async function refresh() {
+  try {
+    const s = await (await fetch("/metrics")).json();
+    $("s-req").textContent = s.requests_total;
+    $("s-hit").textContent = (100 * s.cache.hit_rate).toFixed(1) + "%";
+    $("s-saved").textContent = s.cost_usd.saved_pct.toFixed(1) + "%";
+    const misses = s.routes.small + s.routes.large;
+    $("s-small").textContent = misses ? (100 * s.routes.small / misses).toFixed(0) + "%" : "–";
+    const names = { cache_exact: "exact cache hit", cache_semantic: "semantic cache hit", cache_miss: "miss (LLM call)", cache_skipped: "not cacheable", all: "all requests" };
+    $("lat").innerHTML = Object.entries(s.latency).map(([k, v]) =>
+      `<tr><td>${names[k] || k}</td><td class="num">${v.count}</td><td class="num">${v.p50_ms ?? "–"}</td><td class="num">${v.p95_ms ?? "–"}</td></tr>`).join("");
+  } catch (_) {}
+}
+refresh(); setInterval(refresh, 5000);
+</script>
+</body>
+</html>

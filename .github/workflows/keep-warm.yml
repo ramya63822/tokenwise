@@ -1,0 +1,11 @@
+# Render's free tier sleeps after 15 idle minutes; ping /health so recruiters don't hit a cold start.
+# Add a repository secret TOKENWISE_URL, e.g. https://tokenwise.onrender.com
+name: keep-warm
+on:
+  schedule: [{ cron: "*/10 * * * *" }]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 90 "${{ secrets.TOKENWISE_URL }}/health" || true

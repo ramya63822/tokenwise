@@ -1,0 +1,228 @@
+prompt,label,source
+A train leaves at 100:00 going 60 km/h and another at 100:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 100:00 going 60 km/h and another at 12:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 100:00 going 60 km/h and another at 25:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 100:00 going 60 km/h and another at 3:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 100:00 going 60 km/h and another at 40:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 100:00 going 60 km/h and another at 7:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 12:00 going 60 km/h and another at 100:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 12:00 going 60 km/h and another at 12:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 12:00 going 60 km/h and another at 25:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 12:00 going 60 km/h and another at 3:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 12:00 going 60 km/h and another at 40:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 12:00 going 60 km/h and another at 7:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 25:00 going 60 km/h and another at 100:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 25:00 going 60 km/h and another at 12:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 25:00 going 60 km/h and another at 25:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 25:00 going 60 km/h and another at 3:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 25:00 going 60 km/h and another at 40:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 25:00 going 60 km/h and another at 7:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 3:00 going 60 km/h and another at 100:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 3:00 going 60 km/h and another at 12:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 3:00 going 60 km/h and another at 25:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 3:00 going 60 km/h and another at 3:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 3:00 going 60 km/h and another at 40:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 3:00 going 60 km/h and another at 7:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 40:00 going 60 km/h and another at 100:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 40:00 going 60 km/h and another at 12:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 40:00 going 60 km/h and another at 25:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 40:00 going 60 km/h and another at 3:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 40:00 going 60 km/h and another at 40:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 40:00 going 60 km/h and another at 7:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 7:00 going 60 km/h and another at 100:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 7:00 going 60 km/h and another at 12:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 7:00 going 60 km/h and another at 25:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 7:00 going 60 km/h and another at 3:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 7:00 going 60 km/h and another at 40:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+A train leaves at 7:00 going 60 km/h and another at 7:30 going 90 km/h. When does the second catch up? Show reasoning.,large,seed-template
+Analyze the trade-offs between Docker and MongoDB for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between Docker and PostgreSQL for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between Docker and REST for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between Docker and serverless for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between GraphQL and MongoDB for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between GraphQL and PostgreSQL for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between GraphQL and REST for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between GraphQL and serverless for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between Kafka and MongoDB for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between Kafka and PostgreSQL for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between Kafka and REST for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between Kafka and serverless for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between Kubernetes and MongoDB for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between Kubernetes and PostgreSQL for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between Kubernetes and REST for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between Kubernetes and serverless for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between gradient descent and MongoDB for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between gradient descent and PostgreSQL for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between gradient descent and REST for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between gradient descent and serverless for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between inflation and MongoDB for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between inflation and PostgreSQL for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between inflation and REST for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between inflation and serverless for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between recursion and MongoDB for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between recursion and PostgreSQL for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between recursion and REST for a startup with 3 engineers; give a decision framework.,large,seed-template
+Analyze the trade-offs between recursion and serverless for a startup with 3 engineers; give a decision framework.,large,seed-template
+"Architect a multi-tenant URL shortener; must isolate tenants, support rollbacks and explain the consistency model.",large,seed-template
+"Architect a multi-tenant chat service; must isolate tenants, support rollbacks and explain the consistency model.",large,seed-template
+"Architect a multi-tenant feature-flag service; must isolate tenants, support rollbacks and explain the consistency model.",large,seed-template
+"Architect a multi-tenant food-delivery tracker; must isolate tenants, support rollbacks and explain the consistency model.",large,seed-template
+"Architect a multi-tenant payment ledger; must isolate tenants, support rollbacks and explain the consistency model.",large,seed-template
+"Architect a multi-tenant rate limiter; must isolate tenants, support rollbacks and explain the consistency model.",large,seed-template
+"Architect a multi-tenant search autocomplete; must isolate tenants, support rollbacks and explain the consistency model.",large,seed-template
+Compare three approaches to building a URL shortener and recommend one with justification and risks.,large,seed-template
+Compare three approaches to building a chat service and recommend one with justification and risks.,large,seed-template
+Compare three approaches to building a feature-flag service and recommend one with justification and risks.,large,seed-template
+Compare three approaches to building a food-delivery tracker and recommend one with justification and risks.,large,seed-template
+Compare three approaches to building a payment ledger and recommend one with justification and risks.,large,seed-template
+Compare three approaches to building a rate limiter and recommend one with justification and risks.,large,seed-template
+Compare three approaches to building a search autocomplete and recommend one with justification and risks.,large,seed-template
+Convert 100 km to miles.,small,seed-template
+Convert 12 km to miles.,small,seed-template
+Convert 25 km to miles.,small,seed-template
+Convert 3 km to miles.,small,seed-template
+Convert 40 km to miles.,small,seed-template
+Convert 7 km to miles.,small,seed-template
+Convert a string to lowercase in JavaScript.,small,seed-template
+"Create a 6-week study plan to learn Docker with weekly milestones, resources and checkpoints; must fit 10 hours/week.",large,seed-template
+"Create a 6-week study plan to learn GraphQL with weekly milestones, resources and checkpoints; must fit 10 hours/week.",large,seed-template
+"Create a 6-week study plan to learn Kafka with weekly milestones, resources and checkpoints; must fit 10 hours/week.",large,seed-template
+"Create a 6-week study plan to learn Kubernetes with weekly milestones, resources and checkpoints; must fit 10 hours/week.",large,seed-template
+"Create a 6-week study plan to learn gradient descent with weekly milestones, resources and checkpoints; must fit 10 hours/week.",large,seed-template
+"Create a 6-week study plan to learn inflation with weekly milestones, resources and checkpoints; must fit 10 hours/week.",large,seed-template
+"Create a 6-week study plan to learn recursion with weekly milestones, resources and checkpoints; must fit 10 hours/week.",large,seed-template
+"Debug this code and explain the root cause:
+```python
+def avg(xs):
+    return sum(xs)/len(xs)
+print(avg([]))
+```",large,seed-template
+Define Docker in one sentence.,small,seed-template
+Define GraphQL in one sentence.,small,seed-template
+Define Kafka in one sentence.,small,seed-template
+Define Kubernetes in one sentence.,small,seed-template
+Define gradient descent in one sentence.,small,seed-template
+Define inflation in one sentence.,small,seed-template
+Define recursion in one sentence.,small,seed-template
+"Design a URL shortener that handles 100k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a URL shortener that handles 12k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a URL shortener that handles 25k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a URL shortener that handles 3k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a URL shortener that handles 40k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a URL shortener that handles 7k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a chat service that handles 100k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a chat service that handles 12k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a chat service that handles 25k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a chat service that handles 3k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a chat service that handles 40k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a chat service that handles 7k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a feature-flag service that handles 100k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a feature-flag service that handles 12k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a feature-flag service that handles 25k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a feature-flag service that handles 3k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a feature-flag service that handles 40k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a feature-flag service that handles 7k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a food-delivery tracker that handles 100k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a food-delivery tracker that handles 12k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a food-delivery tracker that handles 25k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a food-delivery tracker that handles 3k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a food-delivery tracker that handles 40k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a food-delivery tracker that handles 7k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a payment ledger that handles 100k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a payment ledger that handles 12k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a payment ledger that handles 25k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a payment ledger that handles 3k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a payment ledger that handles 40k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a payment ledger that handles 7k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a rate limiter that handles 100k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a rate limiter that handles 12k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a rate limiter that handles 25k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a rate limiter that handles 3k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a rate limiter that handles 40k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a rate limiter that handles 7k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a search autocomplete that handles 100k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a search autocomplete that handles 12k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a search autocomplete that handles 25k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a search autocomplete that handles 3k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a search autocomplete that handles 40k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+"Design a search autocomplete that handles 7k requests per second. Discuss trade-offs, failure modes and data model.",large,seed-template
+Fix the grammar: 'i has finished the work',small,seed-template
+Fix the grammar: 'me and him goes to market yesterday',small,seed-template
+Fix the grammar: 'send the file asap',small,seed-template
+Fix the grammar: 'the meeting got cancel due to rain',small,seed-template
+How do I check the Python version from the terminal?,small,seed-template
+How do I reverse a list in Python?,small,seed-template
+"Prove that the sum of the first 100 odd numbers is a perfect square, step by step.",large,seed-template
+"Prove that the sum of the first 12 odd numbers is a perfect square, step by step.",large,seed-template
+"Prove that the sum of the first 25 odd numbers is a perfect square, step by step.",large,seed-template
+"Prove that the sum of the first 3 odd numbers is a perfect square, step by step.",large,seed-template
+"Prove that the sum of the first 40 odd numbers is a perfect square, step by step.",large,seed-template
+"Prove that the sum of the first 7 odd numbers is a perfect square, step by step.",large,seed-template
+"Refactor this function for readability and performance, keeping behaviour identical:
+```python
+def f(a):
+  r=[]
+  for i in range(len(a)):
+    if a[i] not in r: r.append(a[i])
+  return r
+```",large,seed-template
+Rephrase this more politely: 'i has finished the work',small,seed-template
+Rephrase this more politely: 'me and him goes to market yesterday',small,seed-template
+Rephrase this more politely: 'send the file asap',small,seed-template
+Rephrase this more politely: 'the meeting got cancel due to rain',small,seed-template
+Spell Docker backwards.,small,seed-template
+Spell GraphQL backwards.,small,seed-template
+Spell Kafka backwards.,small,seed-template
+Spell Kubernetes backwards.,small,seed-template
+Spell gradient descent backwards.,small,seed-template
+Spell inflation backwards.,small,seed-template
+Spell recursion backwards.,small,seed-template
+Summarize in one line: 'i has finished the work',small,seed-template
+Summarize in one line: 'me and him goes to market yesterday',small,seed-template
+Summarize in one line: 'send the file asap',small,seed-template
+Summarize in one line: 'the meeting got cancel due to rain',small,seed-template
+Translate to Hindi: 'i has finished the work',small,seed-template
+Translate to Hindi: 'me and him goes to market yesterday',small,seed-template
+Translate to Hindi: 'send the file asap',small,seed-template
+Translate to Hindi: 'the meeting got cancel due to rain',small,seed-template
+What does CPU stand for?,small,seed-template
+What does GDP stand for?,small,seed-template
+What does HTTP stand for?,small,seed-template
+What does NASA stand for?,small,seed-template
+What does RAM stand for?,small,seed-template
+What does SQL stand for?,small,seed-template
+What does git stash do?,small,seed-template
+What is 100 Celsius in Fahrenheit?,small,seed-template
+What is 12 Celsius in Fahrenheit?,small,seed-template
+What is 25 Celsius in Fahrenheit?,small,seed-template
+What is 3 Celsius in Fahrenheit?,small,seed-template
+What is 40 Celsius in Fahrenheit?,small,seed-template
+What is 7 Celsius in Fahrenheit?,small,seed-template
+What is the SQL keyword to remove duplicate rows?,small,seed-template
+What is the capital of Canada?,small,seed-template
+What is the capital of France?,small,seed-template
+What is the capital of India?,small,seed-template
+What is the capital of Japan?,small,seed-template
+What is the capital of Kenya?,small,seed-template
+What is the capital of Norway?,small,seed-template
+What is the capital of Peru?,small,seed-template
+When was Google founded?,small,seed-template
+When was Infosys founded?,small,seed-template
+When was Microsoft founded?,small,seed-template
+When was Tata Motors founded?,small,seed-template
+Who wrote 1984?,small,seed-template
+Who wrote Godaan?,small,seed-template
+Who wrote Pride and Prejudice?,small,seed-template
+Who wrote The Hobbit?,small,seed-template
+Who wrote War and Peace?,small,seed-template
+"Why does this SQL return duplicates and how do I fix it?
+```sql
+SELECT o.id, c.name FROM orders o JOIN customers c ON c.city = o.city;
+```",large,seed-template
+"Write a migration strategy from a monolith to microservices for a URL shortener, with phases, risks and rollback plans.",large,seed-template
+"Write a migration strategy from a monolith to microservices for a chat service, with phases, risks and rollback plans.",large,seed-template
+"Write a migration strategy from a monolith to microservices for a feature-flag service, with phases, risks and rollback plans.",large,seed-template
+"Write a migration strategy from a monolith to microservices for a food-delivery tracker, with phases, risks and rollback plans.",large,seed-template
+"Write a migration strategy from a monolith to microservices for a payment ledger, with phases, risks and rollback plans.",large,seed-template
+"Write a migration strategy from a monolith to microservices for a rate limiter, with phases, risks and rollback plans.",large,seed-template
+"Write a migration strategy from a monolith to microservices for a search autocomplete, with phases, risks and rollback plans.",large,seed-template

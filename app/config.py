@@ -1,0 +1,107 @@
+"""Central configuration, loaded from environment variables (or a .env file)."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+@dataclass(frozen=True)
+class GatewayKey:
+    key: str
+    tenant: str
+    daily_budget_usd: float
+    rpm: int
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    app_env: str = "dev"
+    log_level: str = "INFO"
+
+    # ---- Upstream models (any OpenAI-compatible endpoint: Groq, Gemini, OpenRouter, OpenAI...) ----
+    use_mock_provider: bool = False
+    mock_latency_scale: float = 1.0  # 0 in tests
+
+    small_model: str = "llama-3.1-8b-instant"
+    small_base_url: str = "https://api.groq.com/openai/v1"
+    small_api_key: str = ""
+    small_price_in: float = 0.05  # USD per 1M input tokens
+    small_price_out: float = 0.08  # USD per 1M output tokens
+
+    large_model: str = "llama-3.3-70b-versatile"
+    large_base_url: str = "https://api.groq.com/openai/v1"
+    large_api_key: str = ""
+    large_price_in: float = 0.59
+    large_price_out: float = 0.79
+
+    # Optional backup provider used when the primary for a tier fails (failover)
+    fallback_model: str = ""
+    fallback_base_url: str = ""
+    fallback_api_key: str = ""
+    fallback_price_in: float = 0.0
+    fallback_price_out: float = 0.0
+
+    request_timeout_s: float = 60.0
+    breaker_failure_threshold: int = 3
+    breaker_cooldown_s: float = 30.0
+
+    # ---- Caching ----
+    redis_url: str = ""  # empty -> in-memory
+    qdrant_url: str = ""  # empty -> in-memory vector store
+    qdrant_api_key: str = ""
+    qdrant_collection: str = "tokenwise_semantic_cache"
+
+    embedding_provider: str = "hash"  # "hash" (lexical, offline) | "openai" (any OpenAI-compatible /embeddings)
+    embedding_base_url: str = ""
+    embedding_api_key: str = ""
+    embedding_model: str = "text-embedding-3-small"
+    embedding_dim: int = 384
+
+    semantic_threshold: float = 0.92
+    cache_ttl_s: int = 86_400
+    cache_max_temperature: float = 0.3
+    semantic_cache_enabled: bool = True
+    exact_cache_enabled: bool = True
+    semantic_guard_enabled: bool = True  # entity/number consistency check before serving a semantic hit
+
+    # ---- Router ----
+    router_model_path: str = "models/router.joblib"
+    router_threshold: float = 0.5
+    cascade_enabled: bool = True
+
+    # ---- Guardrails ----
+    # Format: key:tenant:daily_budget_usd:rpm, comma separated
+    gateway_keys: str = "tw_dev_key:dev:1.0:60"
+    admin_key: str = ""
+    global_daily_budget_usd: float = 2.0
+    max_output_tokens: int = 1024
+    max_prompt_chars: int = 24_000
+    playground_enabled: bool = True
+    playground_rpm_per_ip: int = 10
+    playground_daily_budget_usd: float = 0.25
+
+    # ---- Observability (OpenTelemetry -> Langfuse OTLP endpoint) ----
+    langfuse_public_key: str = ""
+    langfuse_secret_key: str = ""
+    langfuse_host: str = "https://cloud.langfuse.com"
+    otel_service_name: str = "tokenwise"
+
+    cors_origins: str = "*"
+
+    def parsed_keys(self) -> dict[str, GatewayKey]:
+        keys: dict[str, GatewayKey] = {}
+        for raw in filter(None, (p.strip() for p in self.gateway_keys.split(","))):
+            parts = raw.split(":")
+            if len(parts) != 4:
+                raise ValueError(f"GATEWAY_KEYS entry must be key:tenant:budget:rpm, got {raw!r}")
+            k, tenant, budget, rpm = parts
+            keys[k] = GatewayKey(k, tenant, float(budget), int(rpm))
+        return keys
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

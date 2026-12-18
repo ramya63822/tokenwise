@@ -1,0 +1,165 @@
+# TokenWise
+
+**An OpenAI-compatible LLM gateway with two-layer semantic caching, complexity-based model routing, a JSON-validation cascade, failover, spend guardrails and OpenTelemetry tracing.**
+
+Point any OpenAI SDK at TokenWise instead of the provider. It answers repeated and paraphrased questions from cache, sends easy prompts to a cheap model and hard ones to a strong model, and records the cost and latency of every request.
+
+🔗 **Live demo:** `https://<your-app>.onrender.com` · **API docs:** `/docs` · **Metrics:** `/metrics`
+
+> First load can take ~1 minute if the free server was asleep.
+
+---
+
+## Results
+
+> Fill this table from `bench/results/report.md` after running the benchmark below on the deployed stack.
+> Never copy numbers from a mock-provider run: those are fake.
+
+| Metric | Value |
+|---|---|
+| Workload | N requests, G meaning-groups, H hard negatives |
+| Cache hit rate (exact / semantic) | – |
+| Semantic false-hit rate | – |
+| Misses routed to small model | – |
+| **Token cost saved vs all-large** | – |
+| **Quality parity (gateway / all-large accuracy)** | – |
+| p95 latency: cache hit vs all-large | – |
+
+---
+
+## Architecture
+
+```
+client (OpenAI SDK)
+   │  POST /v1/chat/completions   model=auto | tokenwise-small | tokenwise-large
+   ▼
+┌─────────────────────────── TokenWise (FastAPI, async) ───────────────────────────┐
+│ auth + per-key rate limit ─► request limits (prompt size, max_tokens clamp)      │
+│        │                                                                         │
+│        ▼  cacheable?  (temp ≤ 0.3, no tools, no PII, text only, no bypass)       │
+│  L1 exact cache ── Redis ── sha256(normalised request, tenant)        hit ─► $0  │
+│        │ miss                                                                    │
+│  L2 semantic cache ── embed prompt ─► Qdrant top-3, filtered by                  │
+│        │              tenant · model · system-prompt hash · format · TTL         │
+│        │              ─► similarity ≥ threshold ─► entity/number guard  hit ─► $0│
+│        │ miss                                                                    │
+│  daily budget check (per tenant + global wallet cap)                             │
+│        ▼                                                                         │
+│  router: 11 prompt features ─► logistic regression ─► p(large)                   │
+│        ▼                                                                         │
+│  upstream pool: small → large → fallback   (circuit breaker per upstream,        │
+│        │                                    failover on 429/5xx/timeouts)        │
+│        ▼                                                                         │
+│  cascade: small output empty / invalid JSON / missing schema keys ─► retry large │
+│        ▼                                                                         │
+│  cost accounting ─► async cache write ─► metrics ─► OpenTelemetry spans          │
+└──────────────────────────────────────────────────────────────────────────────────┘
+        │                         │                        │
+   Upstash Redis           Qdrant Cloud (free)       Langfuse (OTLP)
+```
+
+Every response carries `x-tokenwise-*` headers (`cache`, `route`, `cost-usd`, `saved-usd`, `latency-ms`, `similarity`) and a `tokenwise` object in the JSON body explaining the decision.
+
+### Design decisions worth asking me about
+- **Semantic caches are dangerous.** "Capital of France" vs "capital of Japan" embed almost identically. The **entity/number guard** only serves a semantic hit if every number and capitalised entity on either side appears in the other prompt. `bench/sweep_threshold.py` measures false hits with and without it.
+- **Hard negatives are in the benchmark on purpose:** "largest city in Australia" vs "capital of Australia", and "5 km → miles" vs "5 miles → km". The guard can't catch these, so the threshold has to.
+- **Scope isolation:** cache entries are partitioned by tenant, requested model, system-prompt hash and response format, so a pirate-persona app never gets another app's answer.
+- **Multi-turn requests use only the exact cache.** The same last question can mean different things in different conversations.
+- **The cascade only runs when failure is detectable** (empty output, invalid JSON, missing required schema keys), and its cost counts both calls.
+- **Streaming:** failover is possible only before the first byte, so the gateway pulls the first chunk before committing the HTTP response. Cache hits are replayed as SSE.
+- **Cache writes are fire-and-forget**, and a vector-DB or embedding outage degrades to "miss" rather than failing the request.
+
+---
+
+## Run locally (no API keys needed)
+
+```bash
+pip install -r requirements-dev.txt
+cp .env.example .env            # USE_MOCK_PROVIDER=true by default
+uvicorn app.main:app --reload
+# open http://localhost:8000
+pytest -q                       # 41 tests: caching, guard, routing, cascade, failover, budgets, streaming
+```
+
+```python
+from openai import OpenAI
+client = OpenAI(base_url="http://localhost:8000/v1", api_key="tw_dev_key")
+r = client.chat.completions.create(model="auto", temperature=0,
+                                   messages=[{"role": "user", "content": "What is the capital of Peru?"}])
+print(r.choices[0].message.content)
+```
+
+---
+
+## Deploy (free tier)
+
+| Piece | Service |
+|---|---|
+| Gateway + playground | Render web service (Docker, free plan) via `render.yaml` |
+| Exact cache, rate limits, budgets | Upstash Redis (free) |
+| Semantic cache | Qdrant Cloud free cluster (0.5 vCPU / 1 GB RAM / 4 GB disk) |
+| Tracing | Langfuse Cloud Hobby plan (OTLP endpoint) |
+| Models | any OpenAI-compatible API, e.g. Groq for both small and large |
+| Embeddings | any OpenAI-compatible `/embeddings` endpoint. Set `EMBEDDING_DIM` to the model's output size |
+
+1. Push this repo to GitHub.
+2. Create the Upstash Redis database, the Qdrant free cluster and a Langfuse project. Copy their URLs and keys.
+3. In Render: **New → Blueprint →** this repo. Fill in the secrets it asks for. Set `GATEWAY_KEYS` like `tw_live_xxx:ramya:1.0:60` (key:tenant:daily_budget_usd:requests_per_min).
+4. Set `GLOBAL_DAILY_BUDGET_USD` low (e.g. 1.0) so a public demo can never burn your wallet.
+5. Add the repo secret `TOKENWISE_URL` so `.github/workflows/keep-warm.yml` pings `/health` every 10 minutes. That stops Render from sleeping and keeps the Qdrant cluster active (free clusters are suspended after a week unused).
+
+---
+
+## Benchmark (how the resume numbers are produced)
+
+```bash
+# 0. Workload: Zipf-popular paraphrase groups + long tail + hard negatives
+python -m bench.build_workload --n 1500
+
+# 1. Pick the similarity threshold offline (embeddings only, no LLM calls).
+#    Run with the same EMBEDDING_* env vars as production.
+python -m bench.sweep_threshold                 # hit rate vs false-hit rate, guard on/off
+
+# 2. Train the router on ORACLE labels (small vs large answers judged by the large model)
+python -m bench.build_workload --n 400 --out /tmp/w.jsonl
+python -c "import json;[print(json.loads(l)['prompt']) for l in open('/tmp/w.jsonl')]" | sort -u > data/prompts.txt
+python -m scripts.label_with_oracle --prompts data/prompts.txt --gateway $URL --key $KEY
+python -m scripts.train_router --data data/router_oracle.csv   # writes models/router.joblib + router_metrics.json
+# commit models/router.joblib and redeploy: /health shows router_mode=trained
+
+# 3. Replay against the deployed gateway
+python -m bench.replay --mode baseline --url $URL --key $KEY
+python -m bench.replay --mode gateway  --url $URL --key $KEY --admin-key $ADMIN
+python -m bench.report                             # -> bench/results/report.md + report.json
+
+# 4. Load test
+TOKENWISE_KEY=$KEY locust -f bench/locustfile.py --host $URL -u 20 -r 5 -t 2m --headless
+```
+
+**Quality** is measured on items with a checkable answer (capitals, conversions, code idioms): same check for the gateway run and the all-large baseline, and parity = gateway accuracy / baseline accuracy.
+**False hits** are semantic hits whose matched prompt belongs to a different meaning group.
+
+> `data/router_seed.csv` is template-generated and only bootstraps the classifier (its ~100% CV accuracy is meaningless because the templates are trivially separable). Report router metrics from oracle labels only.
+
+---
+
+## Project layout
+
+```
+app/
+  main.py         FastAPI routes: /v1/chat/completions, /v1/models, /api/playground, /metrics, /health, /admin/cache/flush
+  gateway.py      the pipeline (cache → budget → route → call → cascade → account → store)
+  cache.py        exact + semantic cache, scope, entity/number guard, Qdrant & in-memory stores
+  router.py       feature extraction, rules (cold start) and trained classifier
+  providers.py    OpenAI-compatible upstreams, mock upstream, circuit breaker, failover pool
+  guardrails.py   auth, rate limiting, budgets, PII detection, cacheability rules
+  telemetry.py    OpenTelemetry → Langfuse, in-process metrics (JSON + Prometheus)
+  embeddings.py   hash (offline) and OpenAI-compatible embedders
+  static/         playground UI
+bench/            workload builder, threshold sweep, replay, report, locustfile
+scripts/          seed data, oracle labelling, router training
+tests/            41 pytest tests (unit + API, fault injection via the mock provider)
+```
+
+## License
+MIT

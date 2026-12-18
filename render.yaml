@@ -1,0 +1,52 @@
+# Render Blueprint: New > Blueprint > pick this repo. Secrets marked sync:false are asked for in the dashboard.
+services:
+  - type: web
+    name: tokenwise
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: SMALL_MODEL
+        value: llama-3.1-8b-instant
+      - key: SMALL_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: SMALL_API_KEY
+        sync: false
+      - key: LARGE_MODEL
+        value: llama-3.3-70b-versatile
+      - key: LARGE_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LARGE_API_KEY
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: QDRANT_URL
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false
+      - key: EMBEDDING_PROVIDER
+        value: openai
+      - key: EMBEDDING_BASE_URL
+        sync: false
+      - key: EMBEDDING_API_KEY
+        sync: false
+      - key: EMBEDDING_MODEL
+        sync: false
+      - key: EMBEDDING_DIM
+        sync: false
+      - key: SEMANTIC_THRESHOLD
+        value: "0.92"
+      - key: GATEWAY_KEYS
+        sync: false
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: GLOBAL_DAILY_BUDGET_USD
+        value: "1.0"
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_HOST
+        value: https://cloud.langfuse.com
