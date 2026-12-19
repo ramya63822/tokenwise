@@ -20,7 +20,7 @@ def norm(s: str) -> str:
 
 
 def load(p: str) -> list[dict]:
-    return [json.loads(l) for l in open(p)] if p and Path(p).exists() else []
+    return [json.loads(l) for l in open(p, encoding="utf-8")] if p and Path(p).exists() else []
 
 
 def correct(row: dict) -> bool | None:
@@ -124,7 +124,7 @@ def main() -> None:
                f"(sim {r.get('tw_similarity')})" for r in false_hits[:20]]
 
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text("\n".join(md) + "\n")
+    Path(args.out).write_text("\n".join(md) + "\n", encoding="utf-8")
     Path(args.out).with_suffix(".json").write_text(json.dumps(summary, indent=2))
     print("\n".join(md))
 

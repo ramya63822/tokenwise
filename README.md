@@ -78,7 +78,7 @@ pip install -r requirements-dev.txt
 cp .env.example .env            # USE_MOCK_PROVIDER=true by default
 uvicorn app.main:app --reload
 # open http://localhost:8000
-pytest -q                       # 41 tests: caching, guard, routing, cascade, failover, budgets, streaming
+pytest -q                       # caching, guard, routing, cascade, failover, budgets, streaming
 ```
 
 ```python
@@ -123,13 +123,14 @@ python -m bench.sweep_threshold                 # hit rate vs false-hit rate, gu
 # 2. Train the router on ORACLE labels (small vs large answers judged by the large model)
 python -m bench.build_workload --n 400 --out /tmp/w.jsonl
 python -c "import json;[print(json.loads(l)['prompt']) for l in open('/tmp/w.jsonl')]" | sort -u > data/prompts.txt
-python -m scripts.label_with_oracle --prompts data/prompts.txt --gateway $URL --key $KEY
+python -m scripts.label_with_oracle --prompts data/prompts.txt --gateway $URL --key $KEY --rpm 8
 python -m scripts.train_router --data data/router_oracle.csv   # writes models/router.joblib + router_metrics.json
 # commit models/router.joblib and redeploy: /health shows router_mode=trained
 
-# 3. Replay against the deployed gateway
-python -m bench.replay --mode baseline --url $URL --key $KEY
-python -m bench.replay --mode gateway  --url $URL --key $KEY --admin-key $ADMIN
+# 3. Replay against the deployed gateway. --rpm keeps under the provider's free-tier limit;
+#    rerun the same command to resume an interrupted run (--fresh starts over)
+python -m bench.replay --mode baseline --url $URL --key $KEY --rpm 8
+python -m bench.replay --mode gateway  --url $URL --key $KEY --admin-key $ADMIN --rpm 8
 python -m bench.report                             # -> bench/results/report.md + report.json
 
 # 4. Load test
@@ -158,7 +159,7 @@ app/
   static/         playground UI
 bench/            workload builder, threshold sweep, replay, report, locustfile
 scripts/          seed data, oracle labelling, router training
-tests/            41 pytest tests (unit + API, fault injection via the mock provider)
+tests/            pytest tests (unit + API, fault injection via the mock provider)
 ```
 
 ## License
