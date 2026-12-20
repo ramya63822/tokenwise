@@ -12,7 +12,9 @@ from typing import Any, AsyncIterator
 
 import httpx
 
-RETRIABLE_STATUS = {408, 409, 425, 429, 500, 502, 503, 504}
+# Try the next upstream on these. 401/403/404 are included because the next one may be another provider:
+# a revoked key or a retired model at one of them must not take the gateway down.
+RETRIABLE_STATUS = {401, 403, 404, 408, 409, 425, 429, 500, 502, 503, 504}
 
 
 class UpstreamError(Exception):
@@ -231,11 +233,13 @@ class UpstreamPool:
         "large": ["large", "fallback", "small"],
     }
 
-    def __init__(self, upstreams: dict[str, Upstream]):
+    def __init__(self, upstreams: dict[str, Upstream], failover: bool = True):
         self.upstreams = upstreams
+        self.failover = failover
 
     def chain(self, tier: str) -> list[Upstream]:
-        return [self.upstreams[n] for n in self.CHAINS[tier] if n in self.upstreams]
+        names = self.CHAINS[tier] if self.failover else [tier]
+        return [self.upstreams[n] for n in names if n in self.upstreams]
 
     async def chat(self, tier: str, payload: dict[str, Any]) -> CallResult:
         attempts: list[str] = []
@@ -297,7 +301,7 @@ def build_pool(s) -> UpstreamPool:
                                     0.15 * s.mock_latency_scale, breaker())
         ups["large"] = MockUpstream("large", s.large_model, s.large_price_in, s.large_price_out,
                                     0.6 * s.mock_latency_scale, breaker())
-        return UpstreamPool(ups)
+        return UpstreamPool(ups, s.failover_enabled)
 
     ups["small"] = OpenAICompatUpstream("small", s.small_model, s.small_base_url, s.small_api_key,
                                         s.small_price_in, s.small_price_out,
@@ -313,4 +317,4 @@ def build_pool(s) -> UpstreamPool:
                                                s.fallback_price_out,
                                                s.fallback_timeout_s or s.request_timeout_s, breaker(),
                                                s.fallback_extra_body, s.fallback_stream_usage)
-    return UpstreamPool(ups)
+    return UpstreamPool(ups, s.failover_enabled)

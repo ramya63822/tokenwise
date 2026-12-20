@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from functools import lru_cache
+from pathlib import Path
 from typing import Annotated, Any
+from urllib.parse import urlparse
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 # A JSON object in an env var. NoDecode: we parse it ourselves so that an empty value means {}.
@@ -25,11 +28,14 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     app_env: str = "dev"
+    tokenwise_profile: str = ""  # "bench" -> .env.bench is read on top of .env (see get_settings)
     log_level: str = "INFO"
 
     # ---- Upstream models (any OpenAI-compatible endpoint: Groq, Gemini, OpenRouter, OpenAI...) ----
     use_mock_provider: bool = False
     mock_latency_scale: float = 1.0  # 0 in tests
+
+    groq_api_key: str = ""  # used for every upstream whose base URL is Groq
 
     small_model: str = "gemini-3.5-flash-lite"
     small_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai"
@@ -58,6 +64,7 @@ class Settings(BaseSettings):
 
     # How long to wait on an upstream before failing over. Without streaming this is the wait for the
     # whole answer; with streaming, for the first chunk and between chunks.
+    failover_enabled: bool = True  # false for benchmarks: see .env.bench.example
     request_timeout_s: float = 60.0
     small_timeout_s: float | None = None  # per-tier override; empty -> request_timeout_s
     large_timeout_s: float | None = None
@@ -126,6 +133,15 @@ class Settings(BaseSettings):
     def _blank_timeout(cls, v: Any) -> Any:
         return None if isinstance(v, str) and not v.strip() else v
 
+    @model_validator(mode="after")
+    def _use_groq_key(self) -> "Settings":
+        """One GROQ_API_KEY for all Groq upstreams. It also wins over a tier's own key, so a Gemini key
+        left over in .env is never sent to Groq when a profile only changes the URL."""
+        for tier in ("small", "large", "fallback"):
+            if self.groq_api_key and urlparse(getattr(self, f"{tier}_base_url")).hostname == "api.groq.com":
+                setattr(self, f"{tier}_api_key", self.groq_api_key)
+        return self
+
     def parsed_keys(self) -> dict[str, GatewayKey]:
         keys: dict[str, GatewayKey] = {}
         for raw in filter(None, (p.strip() for p in self.gateway_keys.split(","))):
@@ -139,4 +155,12 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    """TOKENWISE_PROFILE=bench reads .env.bench on top of .env. A missing profile file is an error:
+    silently running the deployment models would produce a benchmark of the wrong thing."""
+    profile = os.environ.get("TOKENWISE_PROFILE", "").strip()
+    if not profile:
+        return Settings()
+    path = Path(f".env.{profile}")
+    if not path.exists():
+        raise RuntimeError(f"TOKENWISE_PROFILE={profile} but {path} does not exist (copy {path}.example)")
+    return Settings(_env_file=(".env", path))

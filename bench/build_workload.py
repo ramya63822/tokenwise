@@ -1,4 +1,5 @@
-"""Build a replay workload with realistic repetition (bench/workload.jsonl).
+"""Build a replay workload with realistic repetition (bench/workload.jsonl): --n requests drawn from
+popular and long-tail groups, plus the 60 hard prompts of bench/hard_prompts.py, each asked once.
 
 Each line: {id, group, kind, prompt, expected, negative_of}
   group        - prompts in the same group mean the same thing (paraphrases)
@@ -14,6 +15,8 @@ import argparse
 import json
 import random
 from pathlib import Path
+
+from bench.hard_prompts import hard_groups
 
 CAPITALS = {
     "France": "Paris", "Japan": "Tokyo", "Kenya": "Nairobi", "Peru": "Lima", "Egypt": "Cairo",
@@ -59,12 +62,10 @@ UNIQUE_TASKS = ["Write a two-line poem about {x}.", "Give three interview questi
                 "List two common mistakes people make with {x}.", "Explain {x} to {a} using an analogy."]
 
 
-def convert(n, a, b, f):
-    if a == "fahrenheit":
-        return f"{(n - 32) * 5 / 9:.1f}"
-    if a == "celsius":
-        return f"{n * 9 / 5 + 32:.0f}"
-    return f"{n * f:.1f}"
+def convert(n, a, b, f) -> list[str]:
+    """Accepted answers. Both 1 and 2 decimals: 12 inches is 30.48 cm, which does not contain "30.5"."""
+    x = (n - 32) * 5 / 9 if a == "fahrenheit" else n * 9 / 5 + 32 if a == "celsius" else n * f
+    return list(dict.fromkeys(f"{x:.{d}f}".rstrip("0").rstrip(".") for d in (1, 2)))
 
 
 def groups() -> list[dict]:
@@ -82,9 +83,8 @@ def groups() -> list[dict]:
     for t, exp in CODE_TASKS:
         g.append({"group": f"code:{t}", "kind": "code", "prompts": [tt.format(t=t) for tt in CODE_TEMPL], "expected": exp})
     for n, a, b, f in CONVERSIONS:
-        ans = convert(n, a, b, f)
         g.append({"group": f"conv:{n}{a}->{b}", "kind": "convert",
-                  "prompts": [t.format(n=n, a=a, b=b) for t in CONV_TEMPL], "expected": [ans, ans.rstrip("0").rstrip(".")]})
+                  "prompts": [t.format(n=n, a=a, b=b) for t in CONV_TEMPL], "expected": convert(n, a, b, f)})
         g.append({"group": f"conv:{n}{b}->{a}", "kind": "hard_negative",
                   "prompts": [t.format(n=n, a=b, b=a) for t in CONV_TEMPL], "expected": [],
                   "negative_of": f"conv:{n}{a}->{b}"})
@@ -96,6 +96,7 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=1500)
     ap.add_argument("--unique-share", type=float, default=0.3, help="share of one-off long-tail prompts")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--no-hard", action="store_true", help="leave out the 60 hard prompts")
     ap.add_argument("--out", default="bench/workload.jsonl")
     args = ap.parse_args()
     rnd = random.Random(args.seed)
@@ -118,8 +119,15 @@ def main() -> None:
         rows.append({"id": i, "group": g["group"], "kind": g["kind"], "prompt": rnd.choice(g["prompts"]),
                      "expected": g["expected"], "negative_of": g.get("negative_of")})
 
+    if not args.no_hard:  # own random generator: the --n requests and their order stay exactly the same
+        rnd = random.Random(args.seed + 1)
+        for h in hard_groups():
+            rows.insert(rnd.randint(0, len(rows)), h)
+        rows = [{"id": i, "group": r["group"], "kind": r["kind"], "prompt": r["prompt"], "expected": r["expected"],
+                 "negative_of": r["negative_of"]} for i, r in enumerate(rows)]
+
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    with open(args.out, "w") as f:
+    with open(args.out, "w", encoding="utf-8", newline="\n") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     kinds: dict[str, int] = {}

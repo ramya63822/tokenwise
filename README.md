@@ -12,28 +12,30 @@ Point any OpenAI SDK at TokenWise instead of the provider. It answers repeated a
 
 ## Results
 
-> Fill this table from `bench/results/report.md` after running the benchmark below on the deployed stack.
-> Never copy numbers from a mock-provider run: those are fake.
+**Two setups, on purpose.** The benchmark numbers are measured on **Groq** (`gpt-oss-20b` small, `gpt-oss-120b` large, low reasoning effort). The live demo runs **Gemini** (`gemini-3.5-flash-lite` small, `gemini-3.6-flash` large) and fails over to `gpt-oss-120b` on Groq. The gateway code is the same, but these numbers do not describe the demo's models. The reason is the free tiers: Gemini allows 20 large-model requests a day and Groq 100, and a benchmark needs about 500.
+
+> **Not measured yet.** The table gets filled from `bench/results/report.md`. Mock-provider numbers are fake and never go here.
 
 | Metric | Value |
 |---|---|
-| Workload | N requests, G meaning-groups, H hard negatives |
+| Workload (synthetic) | 1,560 requests, 502 distinct prompts, 186 hard negatives, 60 hard multi-step prompts |
+| All-large baseline | each distinct prompt measured once, weighted by how often it is asked |
 | Cache hit rate (exact / semantic) | – |
 | Semantic false-hit rate | – |
 | Misses routed to small model | – |
 | **Token cost saved vs all-large** | – |
-| **Quality parity (gateway / all-large accuracy)** | – |
+| **Quality parity (gateway / all-large accuracy), with 95% range** | – |
 | p95 latency: cache hit vs all-large | – |
 
 ### Choosing the similarity threshold
 
 ![Semantic hit rate and wrong-answer rate at each similarity threshold, guard on and off](bench/results/threshold_sweep.png)
 
-Offline sweep with real `gemini-embedding-2` embeddings on a **synthetic** workload of 1,500 requests (442 unique prompts). Wrong hits / semantic hits at the chosen threshold, 0.92:
+Offline sweep with real `gemini-embedding-2` embeddings on the **synthetic** workload of 1,560 requests (502 unique prompts). Wrong hits / semantic hits at the chosen threshold, 0.92:
 
 | Prompts | Guard off | Guard on, before the unit-direction check | Guard on, now |
 |---|---|---|---|
-| Workload (1,500 requests) | 20 / 542 | 20 / 518 | **0 / 513** |
+| Workload (1,560 requests) | 20 / 542 | 20 / 518 | **0 / 513** |
 | 96 new conversion prompts, not in the workload | 24 / 53 | 24 / 53 | **0 / 34** |
 
 The new prompts (`bench/conversion_holdout.jsonl`) were written before the fix, but by the same author and only for the four unit pairs the guard covers. Zero wrong hits here does not mean zero in production.
@@ -61,7 +63,7 @@ client (OpenAI SDK)
 │  router: 11 prompt features ─► logistic regression ─► p(large)                   │
 │        ▼                                                                         │
 │  upstream pool: small → large → fallback   (circuit breaker per upstream,        │
-│        │                                    failover on 429/5xx/timeouts)        │
+│        │                                    failover on 4xx auth/429/5xx/timeout)│
 │        ▼                                                                         │
 │  cascade: small output empty / invalid JSON / missing schema keys ─► retry large │
 │        ▼                                                                         │
@@ -113,7 +115,7 @@ print(r.choices[0].message.content)
 | Exact cache, rate limits, budgets | Upstash Redis (free) |
 | Semantic cache | Qdrant Cloud free cluster (0.5 vCPU / 1 GB RAM / 4 GB disk) |
 | Tracing | Langfuse Cloud Hobby plan (OTLP endpoint) |
-| Models | any OpenAI-compatible API, Gemini's free tier here (`gemini-3.5-flash-lite` small, `gemini-3.6-flash` large, `gemini-3.8-flash` fallback) |
+| Models | any OpenAI-compatible API. Here: Gemini's free tier (`gemini-3.5-flash-lite` small, `gemini-3.6-flash` large) with Groq's free `openai/gpt-oss-120b` as fallback, so a full Gemini outage is survivable |
 | Embeddings | any OpenAI-compatible `/embeddings` endpoint. Set `EMBEDDING_DIM` to the model's output size |
 
 1. Push this repo to GitHub.
@@ -126,8 +128,17 @@ print(r.choices[0].message.content)
 
 ## Benchmark (how the resume numbers are produced)
 
+The benchmark runs on its own profile: `TOKENWISE_PROFILE=bench` reads `.env.bench` on top of `.env`, so the deployed config is never edited. It uses the Groq models and turns failover off, because a throttled small model would otherwise be answered by the large one and that answer cached.
+
 ```bash
-# 0. Workload: Zipf-popular paraphrase groups + long tail + hard negatives
+cp .env.bench.example .env.bench                 # GROQ_API_KEY goes in .env or .env.bench
+TOKENWISE_PROFILE=bench python -m scripts.live_check    # 8 checks on the real models
+python -m scripts.live_check                             # the same on the deployment profile
+python -m scripts.live_check --break-gemini              # forced Gemini -> Groq failover
+TOKENWISE_PROFILE=bench uvicorn app.main:app             # the gateway the replays talk to
+
+# 0. Workload: 1,500 requests (Zipf-popular paraphrase groups + long tail + hard negatives)
+#    + 60 hard prompts with computed answers (bench/hard_prompts.py)
 python -m bench.build_workload --n 1500
 
 # 1. Pick the similarity threshold offline (embeddings only, no LLM calls).
@@ -136,15 +147,16 @@ python -m bench.sweep_threshold --rpm 60        # hit rate vs false-hit rate, gu
 python -m bench.plot_sweep                       # draws the chart above
 
 # 2. Train the router on ORACLE labels (small vs large answers judged by the large model)
-python -m bench.build_workload --n 400 --out /tmp/w.jsonl
-python -c "import json;[print(json.loads(l)['prompt']) for l in open('/tmp/w.jsonl')]" | sort -u > data/prompts.txt
+#    data/prompts.txt: one prompt per line, written separately. Never take them from the workload:
+#    the router would be tested on its own training data.
 python -m scripts.label_with_oracle --prompts data/prompts.txt --gateway $URL --key $KEY --rpm 8
 python -m scripts.train_router --data data/router_oracle.csv   # writes models/router.joblib + router_metrics.json
 # commit models/router.joblib and redeploy: /health shows router_mode=trained
 
-# 3. Replay against the deployed gateway. --rpm keeps under the provider's free-tier limit;
-#    rerun the same command to resume an interrupted run (--fresh starts over)
-python -m bench.replay --mode baseline --url $URL --key $KEY --rpm 8
+# 3. Replay. --rpm keeps under the provider's per-minute limit. A used-up daily quota stops the run;
+#    rerun the same command the next day to resume (--fresh starts over). The gateway run spans days,
+#    so give the bench profile Redis and Qdrant: the in-memory cache is lost on a restart.
+python -m bench.replay --mode baseline --unique --url $URL --key $KEY --rpm 8
 python -m bench.replay --mode gateway  --url $URL --key $KEY --admin-key $ADMIN --rpm 8
 python -m bench.report                             # -> bench/results/report.md + report.json
 
@@ -152,7 +164,9 @@ python -m bench.report                             # -> bench/results/report.md 
 TOKENWISE_KEY=$KEY locust -f bench/locustfile.py --host $URL -u 20 -r 5 -t 2m --headless
 ```
 
-**Quality** is measured on items with a checkable answer (capitals, conversions, code idioms): same check for the gateway run and the all-large baseline, and parity = gateway accuracy / baseline accuracy.
+**Weighted baseline.** The baseline sends each of the 502 distinct prompts once, and the report counts each answer as often as the workload asks that prompt. The gateway still gets all 1,560 requests in order, because its cache hits depend on the repeats. Weighting repeats a measurement, it doesn't add evidence, so the report gives the number of answers really measured, 95% ranges that resample whole meaning-groups, and latency both weighted and unweighted.
+**Quality** is measured on items with a checkable answer: same check for the gateway run and the all-large baseline, and parity = gateway accuracy / baseline accuracy. Hard prompts are graded on the final number only. The code-idiom check is a weak one (it looks for a keyword).
+**Savings** depend mostly on how often prompts repeat, which is an assumption of this synthetic workload. The report therefore also shows the saving on cache misses alone, which is what routing contributes.
 **False hits** are semantic hits whose matched prompt belongs to a different meaning group.
 
 > `data/router_seed.csv` is template-generated and only bootstraps the classifier (its ~100% CV accuracy is meaningless because the templates are trivially separable). Report router metrics from oracle labels only.
@@ -173,7 +187,8 @@ app/
   embeddings.py   hash (offline) and OpenAI-compatible embedders
   static/         playground UI
 bench/            workload builder, threshold sweep, replay, report, locustfile
-scripts/          seed data, oracle labelling, router training
+scripts/          seed data, oracle labelling, router training, live checks on real models
+.env.bench.example  benchmark profile (Groq models, no failover)
 tests/            pytest tests (unit + API, fault injection via the mock provider)
 ```
 

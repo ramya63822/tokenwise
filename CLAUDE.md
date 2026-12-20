@@ -18,12 +18,14 @@ Goal: a public live URL on free tiers + a benchmark with real numbers for my res
 pip install -r requirements-dev.txt
 cp .env.example .env                 # USE_MOCK_PROVIDER=true = no API keys needed
 uvicorn app.main:app --reload        # http://localhost:8000, /docs, /metrics, /health
-pytest -q                            # must stay green (41+ tests)
+pytest -q                            # must stay green (119+ tests)
+python -m scripts.live_check         # real models; --break-gemini = forced failover to Groq
 python -m bench.build_workload --n 1500
 python -m bench.sweep_threshold      # offline threshold sweep, embeddings only
 python -m scripts.label_with_oracle --prompts data/prompts.txt --gateway $URL --key $KEY
 python -m scripts.train_router --data data/router_oracle.csv
-python -m bench.replay --mode baseline --url $URL --key $KEY
+# replays: gateway started with TOKENWISE_PROFILE=bench (.env.bench on top of .env = Groq models, no failover)
+python -m bench.replay --mode baseline --unique --url $URL --key $KEY
 python -m bench.replay --mode gateway  --url $URL --key $KEY --admin-key $ADMIN
 python -m bench.report
 ```
@@ -49,7 +51,9 @@ python -m bench.report
 ## Status (update as we go)
 - [x] Day 1–2: gateway, caches, guard, router, cascade, failover, guardrails, tracing, tests, bench harness, UI (built Dec 18 2026)
 - [ ] Accounts + keys: Groq, Upstash Redis, Qdrant Cloud, Langfuse, embeddings provider
-- [x] Local run against real models (large model only verified directly: free tier allows 20 requests/day)
+- [x] Local run against real models (Gemini small + large through the gateway; large free tier: 20 requests/day)
+- [x] Two profiles: deployment = Gemini + Groq fallback, benchmark = Groq gpt-oss-20b/120b (.env.bench)
+- [ ] Live checks with the Groq key: bench profile + forced Gemini → Groq failover
 - [ ] Deploy to Render, keep-warm secret set, live URL in README
 - [x] Threshold sweep with the real embedder → SEMANTIC_THRESHOLD=0.92 (see README)
 - [ ] Oracle labels → trained router committed (`/health` shows router_mode=trained)

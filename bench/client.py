@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import random
+import re
 import time
 
 import httpx
@@ -11,6 +12,8 @@ RETRY_STATUS = {429, 502, 503, 504}
 # Retrying cannot help with these: every following request would fail the same way.
 FATAL_CODES = {"budget_exhausted", "global_budget_exhausted", "missing_key", "invalid_key"}
 MAX_BACKOFF_S = 60.0  # provider limits are per minute
+# A used-up daily quota won't come back within a run. Groq: "... on requests per day (RPD)", Gemini: "...PerDay..."
+DAILY_QUOTA = re.compile(r"per day|PerDay")
 
 
 class RequestFailed(Exception):
@@ -83,8 +86,8 @@ async def post_chat(c: httpx.AsyncClient, body: dict, pacer: Pacer, headers: dic
                 else:
                     err = f"{want_tier} model unavailable, gateway failed over to {tw.get('served_by')}"
             else:
-                err = f"HTTP {r.status_code}: {r.text[:200]}"
-                if _error_code(r) in FATAL_CODES:
+                err = f"HTTP {r.status_code}: {r.text[:400]}"
+                if _error_code(r) in FATAL_CODES or DAILY_QUOTA.search(r.text):
                     raise RequestFailed(err, fatal=True)
                 if r.status_code not in RETRY_STATUS:
                     raise RequestFailed(err)

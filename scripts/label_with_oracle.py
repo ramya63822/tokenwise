@@ -6,6 +6,7 @@ is as good as the large one. label = small if acceptable, else large.
         --gateway http://localhost:8000 --key tw_dev_key --rpm 8
 
 Costs real tokens: ~3 calls per prompt, so 300 prompts at --rpm 8 take about 2 hours.
+Don't label prompts of the benchmark workload: the router would be tested on its training data.
 Labels are appended as they arrive; run the same command again to resume.
 Changing models? Use a new --out file, otherwise old and new labels mix.
 """
@@ -38,7 +39,7 @@ ANSWER B:
 
 
 async def ask(c: httpx.AsyncClient, pacer: Pacer, tier: str, content: str, json_mode: bool = False) -> dict:
-    body = {"model": f"tokenwise-{tier}", "temperature": 0, "max_tokens": 600,
+    body = {"model": f"tokenwise-{tier}", "temperature": 0, "max_tokens": 2048,  # includes thinking
             "messages": [{"role": "user", "content": content}]}
     if json_mode:
         body["response_format"] = {"type": "json_object"}
