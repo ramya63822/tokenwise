@@ -153,8 +153,8 @@ python -m scripts.label_with_oracle --prompts data/prompts.txt --gateway $URL --
 python -m scripts.train_router --data data/router_oracle.csv   # writes models/router.joblib + router_metrics.json
 # commit models/router.joblib and redeploy: /health shows router_mode=trained
 
-# 3. Replay. --rpm keeps under the provider's per-minute limit. A used-up daily quota stops the run;
-#    rerun the same command the next day to resume (--fresh starts over). The gateway run spans days,
+# 3. Replay. --rpm keeps under the provider's per-minute limit. A used-up daily quota stops the run (Groq refills 1 request per 14.4 min);
+#    rerun the same command later to resume (--fresh starts over). The gateway run spans days,
 #    so give the bench profile Redis and Qdrant: the in-memory cache is lost on a restart.
 python -m bench.replay --mode baseline --unique --url $URL --key $KEY --rpm 8
 python -m bench.replay --mode gateway  --url $URL --key $KEY --admin-key $ADMIN --rpm 8

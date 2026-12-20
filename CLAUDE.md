@@ -53,7 +53,7 @@ python -m bench.report
 - [ ] Accounts + keys: Groq, Upstash Redis, Qdrant Cloud, Langfuse, embeddings provider
 - [x] Local run against real models (Gemini small + large through the gateway; large free tier: 20 requests/day)
 - [x] Two profiles: deployment = Gemini + Groq fallback, benchmark = Groq gpt-oss-20b/120b (.env.bench)
-- [ ] Live checks with the Groq key: bench profile + forced Gemini → Groq failover
+- [x] Live checks with the Groq key: bench profile + forced Gemini → Groq failover (2026-12-20)
 - [ ] Deploy to Render, keep-warm secret set, live URL in README
 - [x] Threshold sweep with the real embedder → SEMANTIC_THRESHOLD=0.92 (see README)
 - [ ] Oracle labels → trained router committed (`/health` shows router_mode=trained)
