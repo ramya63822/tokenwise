@@ -146,11 +146,14 @@ python -m bench.build_workload --n 1500
 python -m bench.sweep_threshold --rpm 60        # hit rate vs false-hit rate, guard on/off
 python -m bench.plot_sweep                       # draws the chart above
 
-# 2. Train the router on ORACLE labels (small vs large answers judged by the large model)
+# 2. Train the router on ORACLE labels (is the small model's answer good enough?)
 #    data/router_prompts.jsonl: 150 prompts written separately. Never take them from the workload:
 #    the router would be tested on its own training data. ("expected" is the author's guess, never used.)
+#    44 have a known answer and are labelled by checking the small model's answer against it; the other 106
+#    are labelled by a judge that sees both answers in random order.
 #    Every answer is saved, so a run stopped by the daily quota resumes without repeating a call.
 python -m scripts.label_with_oracle --prompts data/router_prompts.jsonl --gateway $URL --key $KEY --rpm 8
+python -m scripts.review_labels                    # labels per method, judge accuracy, 20 random labels
 python -m scripts.train_router --data data/router_oracle.csv   # writes models/router.joblib + router_metrics.json
 # commit models/router.joblib and redeploy: /health shows router_mode=trained
 

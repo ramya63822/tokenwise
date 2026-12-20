@@ -51,7 +51,7 @@ def same_number(got: str | None, expected: str) -> bool:
     return g == e or (decimals >= 3 and round(e, decimals) == g)
 
 
-def _fold(s: str) -> str:
+def fold(s: str) -> str:
     """Lower case without accents: "Brasilia" is a correct answer for "Brasília"."""
     return "".join(c for c in unicodedata.normalize("NFKD", s.lower()) if not unicodedata.combining(c))
 
@@ -62,8 +62,8 @@ def correct(row: dict) -> bool | None:
         return None
     if row.get("kind") == "hard":  # a number in the working must not count, only the final one
         return any(same_number(final_number(row.get("answer") or ""), e) for e in exp)
-    ans = _fold(row.get("answer") or "")
-    return any(_fold(e) in ans for e in exp)
+    ans = fold(row.get("answer") or "")
+    return any(fold(e) in ans for e in exp)
 
 
 def pct(vals: list[float], q: float) -> float | None:

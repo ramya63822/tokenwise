@@ -1,15 +1,15 @@
-{"id": 1, "topic": "fact", "expected": "small", "prompt": "Who painted The Starry Night?"}
-{"id": 2, "topic": "fact", "expected": "small", "prompt": "In which year did the Berlin Wall fall?"}
-{"id": 3, "topic": "fact", "expected": "small", "prompt": "What gas do plants absorb during photosynthesis?"}
-{"id": 4, "topic": "fact", "expected": "small", "prompt": "Which planet has the most moons, Jupiter or Saturn?"}
-{"id": 5, "topic": "fact", "expected": "small", "prompt": "Who wrote One Hundred Years of Solitude?"}
+{"id": 1, "topic": "fact", "expected": "small", "prompt": "Who painted The Starry Night?", "check": "text", "answer": "gogh"}
+{"id": 2, "topic": "fact", "expected": "small", "prompt": "In which year did the Berlin Wall fall?", "check": "text", "answer": "1989"}
+{"id": 3, "topic": "fact", "expected": "small", "prompt": "What gas do plants absorb during photosynthesis?", "check": "text", "answer": "carbon dioxide|co2|co₂"}
+{"id": 4, "topic": "fact", "expected": "small", "prompt": "Which planet has the most moons, Jupiter or Saturn?", "check": "text", "answer": "saturn"}
+{"id": 5, "topic": "fact", "expected": "small", "prompt": "Who wrote One Hundred Years of Solitude?", "check": "text", "answer": "marquez"}
 {"id": 6, "topic": "fact", "expected": "small", "prompt": "What does HTTP status code 404 mean?"}
 {"id": 7, "topic": "fact", "expected": "small", "prompt": "Name the four chambers of the human heart."}
-{"id": 8, "topic": "fact", "expected": "small", "prompt": "Which element has the chemical symbol K?"}
-{"id": 9, "topic": "fact", "expected": "small", "prompt": "What currency is used in Sweden?"}
-{"id": 10, "topic": "fact", "expected": "small", "prompt": "How many players does a cricket team have on the field?"}
-{"id": 11, "topic": "fact", "expected": "small", "prompt": "Is a tomato a fruit or a vegetable, botanically?"}
-{"id": 12, "topic": "fact", "expected": "small", "prompt": "What is the freezing point of water in kelvin?"}
+{"id": 8, "topic": "fact", "expected": "small", "prompt": "Which element has the chemical symbol K?", "check": "text", "answer": "potassium"}
+{"id": 9, "topic": "fact", "expected": "small", "prompt": "What currency is used in Sweden?", "check": "text", "answer": "krona|kronor|sek"}
+{"id": 10, "topic": "fact", "expected": "small", "prompt": "How many players does a cricket team have on the field?", "check": "number", "answer": "11"}
+{"id": 11, "topic": "fact", "expected": "small", "prompt": "Is a tomato a fruit or a vegetable, botanically?", "check": "text", "answer": "fruit"}
+{"id": 12, "topic": "fact", "expected": "small", "prompt": "What is the freezing point of water in kelvin?", "check": "number", "answer": "273.15", "approx": true}
 {"id": 13, "topic": "rewrite", "expected": "small", "prompt": "Fix the grammar: \"Me and him was going to the office when the rain start.\""}
 {"id": 14, "topic": "rewrite", "expected": "small", "prompt": "Translate \"Where is the nearest pharmacy?\" into Spanish."}
 {"id": 15, "topic": "rewrite", "expected": "small", "prompt": "Translate \"The meeting has been moved to Thursday\" into French."}
@@ -19,9 +19,9 @@
 {"id": 19, "topic": "rewrite", "expected": "small", "prompt": "Give me three synonyms for \"happy\"."}
 {"id": 20, "topic": "rewrite", "expected": "small", "prompt": "Change to past tense: \"She runs the team and writes the weekly report.\""}
 {"id": 21, "topic": "rewrite", "expected": "small", "prompt": "Write a subject line for an email asking a colleague to review a draft."}
-{"id": 22, "topic": "rewrite", "expected": "small", "prompt": "Is the tone of this message angry or neutral? \"As I already said twice, the form is on the website.\""}
-{"id": 23, "topic": "rewrite", "expected": "small", "prompt": "Extract the email address from this text: \"For refunds write to help@example.com or visit the desk before 5.\""}
-{"id": 24, "topic": "rewrite", "expected": "small", "prompt": "Put these in alphabetical order: walnut, almond, pecan, cashew, hazelnut."}
+{"id": 22, "topic": "rewrite", "expected": "small", "prompt": "Is the tone of this message angry or neutral? \"As I already said twice, the form is on the website.\"", "check": "text", "answer": "angry"}
+{"id": 23, "topic": "rewrite", "expected": "small", "prompt": "Extract the email address from this text: \"For refunds write to help@example.com or visit the desk before 5.\"", "check": "text", "answer": "help@example.com"}
+{"id": 24, "topic": "rewrite", "expected": "small", "prompt": "Put these in alphabetical order: walnut, almond, pecan, cashew, hazelnut.", "check": "output", "answer": "almond cashew hazelnut pecan walnut"}
 {"id": 25, "topic": "rewrite", "expected": "small", "prompt": "Summarise in one sentence: \"The city council voted on Tuesday to extend library opening hours from six to nine in the evening on weekdays. The change starts in March and will be paid for by a grant from the state. Two members voted against it because the grant only covers the first year, after which the city must find the money itself.\""}
 {"id": 26, "topic": "rewrite", "expected": "small", "prompt": "Classify this review as positive, negative or mixed, and list the product features it mentions: \"The battery easily lasts two days and the screen is gorgeous, but the speaker crackles at high volume and the camera is slow to open. I'd still buy it again at this price, though I hope the next update sorts out the camera.\""}
 {"id": 27, "topic": "rewrite", "expected": "small", "prompt": "Convert this list to a Markdown table with the columns name and role: Asha - designer, Ben - tester, Chitra - team lead."}
@@ -54,14 +54,14 @@
 {"id": 54, "topic": "code", "expected": "small", "prompt": "Add a docstring to this function:\n\n```python\ndef area(w, h):\n    return w * h\n```"}
 {"id": 55, "topic": "code", "expected": "small", "prompt": "How do I install the packages listed in requirements.txt?"}
 {"id": 56, "topic": "code", "expected": "small", "prompt": "Convert this to an f-string: \"Hello %s, you are %d\" % (name, age)"}
-{"id": 57, "topic": "arithmetic", "expected": "small", "prompt": "What is 15% of 240?"}
-{"id": 58, "topic": "arithmetic", "expected": "small", "prompt": "If a ticket costs 35 rupees, how much do 12 tickets cost?"}
-{"id": 59, "topic": "arithmetic", "expected": "small", "prompt": "How many minutes are there in three and a half hours?"}
-{"id": 60, "topic": "arithmetic", "expected": "small", "prompt": "What is 7 times 8 minus 6?"}
-{"id": 61, "topic": "arithmetic", "expected": "small", "prompt": "A recipe for 4 people needs 300 g of rice. How much for 6 people?"}
-{"id": 62, "topic": "arithmetic", "expected": "small", "prompt": "What is the average of 12, 18 and 30?"}
-{"id": 63, "topic": "arithmetic", "expected": "small", "prompt": "Split a bill of 1,860 equally between 6 people."}
-{"id": 64, "topic": "arithmetic", "expected": "small", "prompt": "A shirt costs 800 and is 25% off. What do I pay?"}
+{"id": 57, "topic": "arithmetic", "expected": "small", "prompt": "What is 15% of 240?", "check": "number", "answer": "36"}
+{"id": 58, "topic": "arithmetic", "expected": "small", "prompt": "If a ticket costs 35 rupees, how much do 12 tickets cost?", "check": "number", "answer": "420"}
+{"id": 59, "topic": "arithmetic", "expected": "small", "prompt": "How many minutes are there in three and a half hours?", "check": "number", "answer": "210"}
+{"id": 60, "topic": "arithmetic", "expected": "small", "prompt": "What is 7 times 8 minus 6?", "check": "number", "answer": "50"}
+{"id": 61, "topic": "arithmetic", "expected": "small", "prompt": "A recipe for 4 people needs 300 g of rice. How much for 6 people?", "check": "number", "answer": "450"}
+{"id": 62, "topic": "arithmetic", "expected": "small", "prompt": "What is the average of 12, 18 and 30?", "check": "number", "answer": "20"}
+{"id": 63, "topic": "arithmetic", "expected": "small", "prompt": "Split a bill of 1,860 equally between 6 people.", "check": "number", "answer": "310"}
+{"id": 64, "topic": "arithmetic", "expected": "small", "prompt": "A shirt costs 800 and is 25% off. What do I pay?", "check": "number", "answer": "600"}
 {"id": 65, "topic": "creative", "expected": "small", "prompt": "Suggest five names for a small coffee shop near a railway station."}
 {"id": 66, "topic": "creative", "expected": "small", "prompt": "Write a short birthday message for a colleague."}
 {"id": 67, "topic": "creative", "expected": "small", "prompt": "Give me three ideas for a rainy Sunday with kids."}
@@ -73,36 +73,36 @@
 {"id": 73, "topic": "creative", "expected": "small", "prompt": "Give me a tagline for an app that helps people drink more water."}
 {"id": 74, "topic": "creative", "expected": "small", "prompt": "Plan a relaxed one-day visit to a city museum and a park, in four short steps."}
 {"id": 75, "topic": "creative", "expected": "small", "prompt": "Write a two-sentence bio for a student who likes robotics and chess."}
-{"id": 76, "topic": "math", "expected": "large", "prompt": "What is the units digit of 7^83 + 3^91?"}
-{"id": 77, "topic": "math", "expected": "large", "prompt": "How many integers between 100 and 999 have digits whose product is 24?"}
-{"id": 78, "topic": "math", "expected": "large", "prompt": "A ladder 10 m long leans on a wall. Its foot slides away at 1 m/s. How fast is the top sliding down when the foot is 6 m from the wall?"}
+{"id": 76, "topic": "math", "expected": "large", "prompt": "What is the units digit of 7^83 + 3^91?", "check": "number", "answer": "0"}
+{"id": 77, "topic": "math", "expected": "large", "prompt": "How many integers between 100 and 999 have digits whose product is 24?", "check": "number", "answer": "21"}
+{"id": 78, "topic": "math", "expected": "large", "prompt": "A ladder 10 m long leans on a wall. Its foot slides away at 1 m/s. How fast is the top sliding down when the foot is 6 m from the wall?", "check": "number", "answer": "3/4|-3/4", "approx": true}
 {"id": 79, "topic": "math", "expected": "large", "prompt": "Three friends share 100 coins so that the second gets 10 more than the first and the third gets twice as many as the second. How many does each get, and is that possible with whole coins?"}
-{"id": 80, "topic": "math", "expected": "large", "prompt": "I roll a fair die until I have seen every number at least once. How many rolls does that take on average?"}
-{"id": 81, "topic": "math", "expected": "large", "prompt": "What is the area of the region between y = x^2 and y = 2x + 3?"}
-{"id": 82, "topic": "math", "expected": "large", "prompt": "A password has 6 lowercase letters with at least one vowel and no repeated letter. How many such passwords are there?"}
+{"id": 80, "topic": "math", "expected": "large", "prompt": "I roll a fair die until I have seen every number at least once. How many rolls does that take on average?", "check": "number", "answer": "147/10", "approx": true}
+{"id": 81, "topic": "math", "expected": "large", "prompt": "What is the area of the region between y = x^2 and y = 2x + 3?", "check": "number", "answer": "32/3", "approx": true}
+{"id": 82, "topic": "math", "expected": "large", "prompt": "A password has 6 lowercase letters with at least one vowel and no repeated letter. How many such passwords are there?", "check": "number", "answer": "126695520"}
 {"id": 83, "topic": "math", "expected": "large", "prompt": "Prove that the square root of 3 is irrational."}
-{"id": 84, "topic": "math", "expected": "large", "prompt": "A loan of 200,000 at 9% yearly interest, compounded monthly, is repaid in 36 equal monthly payments. What is the monthly payment?"}
+{"id": 84, "topic": "math", "expected": "large", "prompt": "A loan of 200,000 at 9% yearly interest, compounded monthly, is repaid in 36 equal monthly payments. What is the monthly payment?", "check": "number", "answer": "6359.95", "approx": true}
 {"id": 85, "topic": "math", "expected": "large", "prompt": "Solve for all real x: |2x - 5| + |x + 1| = 9."}
-{"id": 86, "topic": "math", "expected": "large", "prompt": "What is the probability that at least two people in a group of 25 share a birthday, ignoring leap years?"}
+{"id": 86, "topic": "math", "expected": "large", "prompt": "What is the probability that at least two people in a group of 25 share a birthday, ignoring leap years?", "check": "number", "answer": "0.5687|56.87", "approx": true}
 {"id": 87, "topic": "math", "expected": "large", "prompt": "How many squares of any size are on a chessboard, and how many of them contain an even number of black cells?"}
 {"id": 88, "topic": "math", "expected": "large", "prompt": "In a tournament every team plays every other team once. A win gives 3 points, a draw 1 each. There were 10 matches and 26 points in total. How many teams and how many draws?"}
 {"id": 89, "topic": "math", "expected": "large", "prompt": "Find all integer pairs (a, b) with a*b = a + b + 11."}
-{"id": 90, "topic": "math", "expected": "large", "prompt": "A biased coin shows heads with probability 0.6. Two players flip it in turn and the first to get heads wins. What is the chance that the player who starts wins?"}
+{"id": 90, "topic": "math", "expected": "large", "prompt": "A biased coin shows heads with probability 0.6. Two players flip it in turn and the first to get heads wins. What is the chance that the player who starts wins?", "check": "number", "answer": "5/7", "approx": true}
 {"id": 91, "topic": "math", "expected": "large", "prompt": "Let f(x) = x^3 - 6x^2 + 9x + 2. Find the local maximum and minimum and the number of real roots."}
 {"id": 92, "topic": "math", "expected": "large", "prompt": "A clock loses 4 minutes every hour. It was set right at 8 am. What is the real time when it shows 2 pm on the same day?"}
-{"id": 93, "topic": "math", "expected": "large", "prompt": "How many ways are there to place 3 rooks on a 5x5 board so that none attacks another and no rook is on the main diagonal?"}
-{"id": 94, "topic": "trace and debug", "expected": "large", "prompt": "What does this print, and why?\n\n```python\na = [1, 2, 3, 4, 5, 6]\nfor x in a:\n    if x % 2 == 0:\n        a.remove(x)\n    else:\n        a.append(x + 5) if len(a) < 9 else None\nprint(a)\n```"}
-{"id": 95, "topic": "trace and debug", "expected": "large", "prompt": "What does this print?\n\n```python\ndef g():\n    r = yield 1\n    while r:\n        r = yield r * 2\n    yield \"end\"\nh = g()\nprint(next(h), h.send(4), h.send(0))\n```"}
-{"id": 96, "topic": "trace and debug", "expected": "large", "prompt": "What is the output?\n\n```javascript\nconsole.log(\"a\");\nsetTimeout(() => console.log(\"b\"), 0);\nPromise.resolve().then(() => { console.log(\"c\"); setTimeout(() => console.log(\"d\"), 0); });\n(async () => { console.log(\"e\"); await null; console.log(\"f\"); })();\nconsole.log(\"g\");\n```"}
-{"id": 97, "topic": "trace and debug", "expected": "large", "prompt": "What does this print?\n\n```python\ntry:\n    try:\n        raise ValueError(\"x\")\n    finally:\n        print(\"f1\")\n        raise KeyError(\"y\")\nexcept KeyError as e:\n    print(type(e.__context__).__name__)\nelse:\n    print(\"else\")\n```"}
+{"id": 93, "topic": "math", "expected": "large", "prompt": "How many ways are there to place 3 rooks on a 5x5 board so that none attacks another and no rook is on the main diagonal?", "check": "number", "answer": "320"}
+{"id": 94, "topic": "trace and debug", "expected": "large", "prompt": "What does this print, and why?\n\n```python\na = [1, 2, 3, 4, 5, 6]\nfor x in a:\n    if x % 2 == 0:\n        a.remove(x)\n    else:\n        a.append(x + 5) if len(a) < 9 else None\nprint(a)\n```", "check": "output", "answer": "[1, 3, 5, 6]"}
+{"id": 95, "topic": "trace and debug", "expected": "large", "prompt": "What does this print?\n\n```python\ndef g():\n    r = yield 1\n    while r:\n        r = yield r * 2\n    yield \"end\"\nh = g()\nprint(next(h), h.send(4), h.send(0))\n```", "check": "output", "answer": "1 8 end"}
+{"id": 96, "topic": "trace and debug", "expected": "large", "prompt": "What is the output?\n\n```javascript\nconsole.log(\"a\");\nsetTimeout(() => console.log(\"b\"), 0);\nPromise.resolve().then(() => { console.log(\"c\"); setTimeout(() => console.log(\"d\"), 0); });\n(async () => { console.log(\"e\"); await null; console.log(\"f\"); })();\nconsole.log(\"g\");\n```", "check": "output", "answer": "a e g c f b d"}
+{"id": 97, "topic": "trace and debug", "expected": "large", "prompt": "What does this print?\n\n```python\ntry:\n    try:\n        raise ValueError(\"x\")\n    finally:\n        print(\"f1\")\n        raise KeyError(\"y\")\nexcept KeyError as e:\n    print(type(e.__context__).__name__)\nelse:\n    print(\"else\")\n```", "check": "output", "answer": "f1 ValueError"}
 {"id": 98, "topic": "trace and debug", "expected": "large", "prompt": "This binary search sometimes loops forever. Find the bug and fix it.\n\n```python\ndef find(a, t):\n    lo, hi = 0, len(a)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if a[mid] <= t:\n            lo = mid\n        else:\n            hi = mid\n    return lo\n```"}
 {"id": 99, "topic": "trace and debug", "expected": "large", "prompt": "Two threads run this transfer function on the same two accounts in opposite directions and the program hangs. Explain why and fix it.\n\n```python\ndef transfer(a, b, amount):\n    with a.lock:\n        with b.lock:\n            a.balance -= amount\n            b.balance += amount\n```"}
 {"id": 100, "topic": "trace and debug", "expected": "large", "prompt": "This query is meant to list customers without any order, but it returns nothing as soon as one order has a NULL customer_id. Why, and how do I fix it?\n\n```sql\nSELECT * FROM customers WHERE id NOT IN (SELECT customer_id FROM orders);\n```"}
 {"id": 101, "topic": "trace and debug", "expected": "large", "prompt": "What is wrong with this cache, and when does it return a stale or wrong result?\n\n```python\n_cache = {}\ndef total(items):\n    k = id(items)\n    if k not in _cache:\n        _cache[k] = sum(items)\n    return _cache[k]\n```"}
 {"id": 102, "topic": "trace and debug", "expected": "large", "prompt": "Why does this C code sometimes print garbage, and what is the smallest fix?\n\n```c\nchar *label(int n) {\n    char buf[16];\n    sprintf(buf, \"item-%d\", n);\n    return buf;\n}\n```"}
 {"id": 103, "topic": "trace and debug", "expected": "large", "prompt": "This React counter only ever goes up by one when I click \"add three\". Explain why and fix it.\n\n```jsx\nfunction C() {\n  const [n, setN] = useState(0);\n  const add3 = () => { setN(n + 1); setN(n + 1); setN(n + 1); };\n  return <button onClick={add3}>{n}</button>;\n}\n```"}
-{"id": 104, "topic": "trace and debug", "expected": "large", "prompt": "Work out what this returns for mystery(6, 4), showing the calls.\n\n```python\ndef mystery(a, b):\n    if b == 0:\n        return a\n    if a % 2:\n        return mystery(a + 1, b - 1) + 1\n    return mystery(a // 2 + b, b - 1) * 2\n```"}
-{"id": 105, "topic": "trace and debug", "expected": "large", "prompt": "What does this print?\n\n```python\nclass M(type):\n    def __call__(cls, *a):\n        o = super().__call__(*a)\n        o.tag = len(a)\n        return o\nclass P(metaclass=M):\n    def __init__(self, *a):\n        self.tag = 99\nclass Q(P):\n    tag = 5\nprint(P(1, 2).tag + Q().tag + Q.tag)\n```"}
+{"id": 104, "topic": "trace and debug", "expected": "large", "prompt": "Work out what this returns for mystery(6, 4), showing the calls.\n\n```python\ndef mystery(a, b):\n    if b == 0:\n        return a\n    if a % 2:\n        return mystery(a + 1, b - 1) + 1\n    return mystery(a // 2 + b, b - 1) * 2\n```", "check": "output", "answer": "34"}
+{"id": 105, "topic": "trace and debug", "expected": "large", "prompt": "What does this print?\n\n```python\nclass M(type):\n    def __call__(cls, *a):\n        o = super().__call__(*a)\n        o.tag = len(a)\n        return o\nclass P(metaclass=M):\n    def __init__(self, *a):\n        self.tag = 99\nclass Q(P):\n    tag = 5\nprint(P(1, 2).tag + Q().tag + Q.tag)\n```", "check": "output", "answer": "7"}
 {"id": 106, "topic": "write code", "expected": "large", "prompt": "Write a Python function that merges overlapping intervals, where touching intervals such as [1, 3] and [3, 5] also merge. Don't change the input, and state the time complexity."}
 {"id": 107, "topic": "write code", "expected": "large", "prompt": "Implement an LRU cache in Python with O(1) get and put, without using OrderedDict or functools."}
 {"id": 108, "topic": "write code", "expected": "large", "prompt": "Write a SQL query that returns, for each customer, the longest streak of consecutive days with at least one order. The table is orders(customer_id, ordered_at timestamp)."}
@@ -124,27 +124,27 @@
 {"id": 124, "topic": "design and analysis", "expected": "large", "prompt": "Design the retry and deduplication strategy for webhooks that we send to customers whose servers are often down for hours."}
 {"id": 125, "topic": "design and analysis", "expected": "large", "prompt": "Critique this plan: \"We will store user passwords encrypted with AES, keep the key in the same database for convenience, and email users their password if they forget it.\" Name each problem and the fix."}
 {"id": 126, "topic": "logic and constraints", "expected": "large", "prompt": "Anna, Bo, Cy and Dee finished a race. Bo was not first or last. Cy finished right after Anna. Dee beat Bo. Give every possible finishing order."}
-{"id": 127, "topic": "logic and constraints", "expected": "large", "prompt": "Three boxes are labelled \"apples\", \"oranges\" and \"mixed\", and every label is wrong. You may take one fruit from one box. Which box do you choose and how do you then know all three?"}
-{"id": 128, "topic": "logic and constraints", "expected": "large", "prompt": "Four people must cross a bridge at night with one torch. They need 1, 2, 7 and 10 minutes, at most two cross at a time, and a pair walks at the slower one's speed. What is the fastest total time, and what is the plan?"}
+{"id": 127, "topic": "logic and constraints", "expected": "large", "prompt": "Three boxes are labelled \"apples\", \"oranges\" and \"mixed\", and every label is wrong. You may take one fruit from one box. Which box do you choose and how do you then know all three?", "check": "text", "answer": "mixed"}
+{"id": 128, "topic": "logic and constraints", "expected": "large", "prompt": "Four people must cross a bridge at night with one torch. They need 1, 2, 7 and 10 minutes, at most two cross at a time, and a pair walks at the slower one's speed. What is the fastest total time, and what is the plan?", "check": "number", "answer": "17"}
 {"id": 129, "topic": "logic and constraints", "expected": "large", "prompt": "Schedule five talks A to E into three rooms and two time slots so that A and B don't overlap, C is after A, D and E share a slot, and B is in the first slot. Give one valid schedule or explain why none exists."}
 {"id": 130, "topic": "logic and constraints", "expected": "large", "prompt": "Write a four-sentence story in which each sentence has exactly seven words and the last word of every sentence starts with the letter m."}
 {"id": 131, "topic": "logic and constraints", "expected": "large", "prompt": "Write exactly 50 words about the sea without using the letter \"a\"."}
 {"id": 132, "topic": "logic and constraints", "expected": "large", "prompt": "Write a limerick about a programmer in which the first letters of the five lines spell DEBUG."}
 {"id": 133, "topic": "logic and constraints", "expected": "large", "prompt": "Give a 6-word sentence in which every word is one letter longer than the word before it, starting with a one-letter word."}
 {"id": 134, "topic": "logic and constraints", "expected": "large", "prompt": "I have jugs of 3, 5 and 8 litres. The 8-litre jug is full and the others are empty. Split the water into two equal parts and list the pours."}
-{"id": 135, "topic": "logic and constraints", "expected": "large", "prompt": "On an island knights always tell the truth and knaves always lie. Ravi says \"Sita is a knave\". Sita says \"Ravi and Tom are the same type\". What is Tom?"}
+{"id": 135, "topic": "logic and constraints", "expected": "large", "prompt": "On an island knights always tell the truth and knaves always lie. Ravi says \"Sita is a knave\". Sita says \"Ravi and Tom are the same type\". What is Tom?", "check": "text", "answer": "knave"}
 {"id": 136, "topic": "logic and constraints", "expected": "large", "prompt": "Plan a seven-day meal rota for two people with no meal repeated, fish exactly twice and never on consecutive days, one vegetarian day between the fish days, and only three ingredients per meal."}
 {"id": 137, "topic": "logic and constraints", "expected": "large", "prompt": "Rewrite this so it keeps every fact, has at most 20 words and contains no comma: \"Our store, which opened in 1998, sells bicycles, repairs them, and, since last year, also rents them out by the day.\""}
 {"id": 138, "topic": "logic and constraints", "expected": "large", "prompt": "Find the flaw in this argument: \"Every time our site was down we had deployed that week. So deployments cause outages. If we stop deploying, the site won't go down.\""}
-{"id": 139, "topic": "math", "expected": "large", "prompt": "What is the sum of the digits of 2^50?"}
-{"id": 140, "topic": "math", "expected": "large", "prompt": "A bus comes every 12 minutes and a train every 20 minutes, both last seen together at 7:00. I arrive at a random time between 8:00 and 9:00 and take whichever comes first. What is my average wait?"}
-{"id": 141, "topic": "trace and debug", "expected": "large", "prompt": "What does this print?\n\n```python\nx = 5\ndef outer():\n    x = 10\n    def inner():\n        global x\n        x += 1\n        return x\n    return inner() + x\nprint(outer(), x)\n```"}
+{"id": 139, "topic": "math", "expected": "large", "prompt": "What is the sum of the digits of 2^50?", "check": "number", "answer": "76"}
+{"id": 140, "topic": "math", "expected": "large", "prompt": "A bus comes every 12 minutes and a train every 20 minutes, both last seen together at 7:00. I arrive at a random time between 8:00 and 9:00 and take whichever comes first. What is my average wait?", "check": "number", "answer": "74/15", "approx": true}
+{"id": 141, "topic": "trace and debug", "expected": "large", "prompt": "What does this print?\n\n```python\nx = 5\ndef outer():\n    x = 10\n    def inner():\n        global x\n        x += 1\n        return x\n    return inner() + x\nprint(outer(), x)\n```", "check": "output", "answer": "16 6"}
 {"id": 142, "topic": "trace and debug", "expected": "large", "prompt": "This pandas code is meant to set the price of sold-out items to 0, but the data frame doesn't change. Explain why and fix it.\n\n```python\ndf[df.stock == 0][\"price\"] = 0\n```"}
 {"id": 143, "topic": "write code", "expected": "large", "prompt": "Write a Python function that parses durations such as \"1h30m\", \"45s\" or \"2d 4h\" into seconds and raises ValueError for anything malformed, including repeated or out-of-order units."}
 {"id": 144, "topic": "write code", "expected": "large", "prompt": "Write a SQL query that finds gaps in a table of invoice numbers: return the first and last missing number of every gap. Don't use a numbers table."}
 {"id": 145, "topic": "write code", "expected": "large", "prompt": "Write a JavaScript function debounce(fn, ms) whose returned function has cancel() and flush(), keeps the right `this`, and returns a promise for the next result."}
 {"id": 146, "topic": "design and analysis", "expected": "large", "prompt": "Our nightly job reads 300 GB of logs on one machine in 9 hours and must finish in 1 hour. Find where the time could go, then propose the cheapest change to try first and how to prove that it worked."}
 {"id": 147, "topic": "design and analysis", "expected": "large", "prompt": "Drug A cures 80 of 100 mild and 30 of 100 severe cases. Drug B cures 18 of 20 mild and 60 of 180 severe cases. Which drug is better overall and which for each group? Explain the contradiction, if there is one."}
-{"id": 148, "topic": "design and analysis", "expected": "large", "prompt": "A shop can stock 100 units of a product that costs 40 and sells for 100; unsold units are worth 10. Demand is 50, 80 or 120 with equal probability. How many units should it order?"}
+{"id": 148, "topic": "design and analysis", "expected": "large", "prompt": "A shop can stock 100 units of a product that costs 40 and sells for 90; unsold units are worth 10. Demand is 50, 80 or 120 with equal probability. How many units should it order?", "check": "number", "answer": "80"}
 {"id": 149, "topic": "logic and constraints", "expected": "large", "prompt": "Five houses in a row are red, blue, green, white and yellow. Green is directly right of white. Red is in the middle. Blue is at one end and not next to white. Yellow is next to red. What is the order from left to right? List all solutions."}
 {"id": 150, "topic": "logic and constraints", "expected": "large", "prompt": "Write a product description for a desk lamp in exactly three sentences, without the words \"light\" or \"lamp\", mentioning the price of 49 euros and ending with a question."}
