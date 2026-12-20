@@ -2,15 +2,17 @@
 import csv
 import json
 import time
+from pathlib import Path
 
 import httpx
 import pytest
 
 from app.embeddings import HashEmbedder
+from app.providers import UpstreamError
 from bench.client import Pacer, RequestFailed, post_chat
 from bench.sweep_threshold import embed_all
 from bench.replay import parse_args, replay
-from scripts.label_with_oracle import run as run_labels
+from scripts.label_with_oracle import load_prompts, run as run_labels, verdict
 
 pytestmark = pytest.mark.asyncio
 
@@ -121,6 +123,7 @@ async def test_gateway_resume_does_not_flush_cache(client_factory, tmp_path):
 
 async def test_labels_resume_and_empty_small_answer_means_large(client_factory, tmp_path):
     c, gw = await client_factory()
+    judge_says(gw, '{"acceptable": true, "why": "ok"}')
     out = tmp_path / "labels.csv"
     assert await run_labels(c, ["What is a?"], str(out), 2, 0) == 0
     calls = gw.pool.upstreams["small"].calls
@@ -181,3 +184,62 @@ async def test_gateway_replay_refuses_failover_on_real_models(tmp_path):
     c, _ = scripted((200, health, {}))
     with pytest.raises(SystemExit, match="TOKENWISE_PROFILE=bench"):
         await replay(c, parse_args(["--mode", "gateway", "--workload", workload(tmp_path, 1), "--out", str(tmp_path / "o")]))
+
+
+def judge_says(gw, text):
+    large = gw.pool.upstreams["large"]
+    large._answer = lambda p: text if "ANSWER A:" in p["messages"][0]["content"] else "large answer"
+    return large
+
+
+async def test_labels_repeat_no_call_after_the_quota_ran_out(client_factory, tmp_path, monkeypatch):
+    c, gw = await client_factory(failover_enabled=False)
+    out, small = tmp_path / "labels.csv", gw.pool.upstreams["small"]
+    large = judge_says(gw, 'Sure: {"acceptable": true, "why": "Both are right."}')
+    real, asked = large.chat, []
+
+    async def quota_after_one(payload):  # the large model answers, then the judge call hits the daily limit
+        if asked:
+            raise UpstreamError("large: HTTP 429: limit on requests per day (RPD)", 429)
+        asked.append(1)
+        return await real(payload)
+    monkeypatch.setattr(large, "chat", quota_after_one)
+    assert await run_labels(c, ["What is a?"], str(out), 1, 0) == 1
+    with (tmp_path / "labels.answers.jsonl").open("a", encoding="utf-8") as f:
+        f.write('{"prompt": "What')  # killed mid-write
+    assert (small.calls, large.calls) == (1, 1)
+
+    monkeypatch.setattr(large, "chat", real)
+    assert await run_labels(c, ["What is a?"], str(out), 1, 0) == 0
+    assert (small.calls, large.calls) == (1, 2)  # only the judge call was missing
+    with out.open(newline="", encoding="utf-8") as f:
+        assert [(r["label"], r["why"]) for r in csv.DictReader(f)] == [("small", "Both are right.")]
+
+
+async def test_unclear_verdict_is_left_out_not_guessed(client_factory, tmp_path, capsys):
+    c, gw = await client_factory()
+    judge_says(gw, "I can't decide.")
+    out = tmp_path / "labels.csv"
+    assert await run_labels(c, ["What is a?"], str(out), 1, 0) == 0
+    with out.open(newline="", encoding="utf-8") as f:
+        assert list(csv.DictReader(f)) == []
+    assert "1 prompts left out" in capsys.readouterr().out
+    assert verdict('{"acceptable": false, "why": "Says \\"5\\", not 6."}') == (False, 'Says "5", not 6.')
+
+
+async def test_labels_of_other_models_are_not_mixed(client_factory, tmp_path):
+    out = str(tmp_path / "labels.csv")
+    c, gw = await client_factory()
+    judge_says(gw, '{"acceptable": true}')
+    await run_labels(c, ["What is a?"], out, 1, 0)
+    c, _ = await client_factory(large_model="another")
+    with pytest.raises(SystemExit, match="other models"):
+        await run_labels(c, ["What is b?"], out, 1, 0)
+
+
+async def test_router_prompts_are_separate_from_the_benchmark():
+    root = Path(__file__).resolve().parent.parent
+    prompts = load_prompts(str(root / "data" / "router_prompts.jsonl"))
+    assert len(prompts) == len(set(prompts)) == 150
+    rows = [json.loads(line) for line in (root / "bench" / "workload.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert not {" ".join(p.lower().split()) for p in prompts} & {" ".join(r["prompt"].lower().split()) for r in rows}
