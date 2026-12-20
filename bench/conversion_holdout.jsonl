@@ -1,0 +1,96 @@
+{"id": 0, "group": "conv:9cm->inches", "kind": "convert_holdout", "prompt": "9 centimeters equals how many inch?", "expected": null, "negative_of": null}
+{"id": 1, "group": "conv:75fahrenheit->celsius", "kind": "convert_holdout", "prompt": "75°F to °C", "expected": null, "negative_of": null}
+{"id": 2, "group": "conv:40inches->cm", "kind": "convert_holdout", "prompt": "I have a value of 40 inches, express it in centimeters.", "expected": null, "negative_of": null}
+{"id": 3, "group": "conv:9cm->inches", "kind": "convert_holdout", "prompt": "How many inches are there in 9 cm?", "expected": null, "negative_of": null}
+{"id": 4, "group": "formula:km->miles", "kind": "convert_holdout", "prompt": "What is the formula for converting km to miles?", "expected": null, "negative_of": null}
+{"id": 5, "group": "formula:kg->pounds", "kind": "convert_holdout", "prompt": "Formula to go from kg to pounds", "expected": null, "negative_of": null}
+{"id": 6, "group": "conv:18celsius->fahrenheit", "kind": "convert_holdout", "prompt": "18°C to °F", "expected": null, "negative_of": null}
+{"id": 7, "group": "conv:8km->miles", "kind": "convert_holdout", "prompt": "8 kilometers equals how many mi?", "expected": null, "negative_of": null}
+{"id": 8, "group": "conv:8km->miles", "kind": "convert_holdout", "prompt": "Can you change 8 km into miles for me?", "expected": null, "negative_of": null}
+{"id": 9, "group": "conv:40cm->inches", "kind": "convert_holdout", "prompt": "Can you change 40 cm into inches for me?", "expected": null, "negative_of": null}
+{"id": 10, "group": "conv:75celsius->fahrenheit", "kind": "convert_holdout", "prompt": "I have a value of 75 celsius, express it in degrees fahrenheit.", "expected": null, "negative_of": null}
+{"id": 11, "group": "conv:7pounds->kg", "kind": "convert_holdout", "prompt": "7lb to kilos", "expected": null, "negative_of": null}
+{"id": 12, "group": "conv:65kg->pounds", "kind": "convert_holdout", "prompt": "I have a value of 65 kg, express it in lbs.", "expected": null, "negative_of": null}
+{"id": 13, "group": "conv:18celsius->fahrenheit", "kind": "convert_holdout", "prompt": "Can you change 18 celsius into fahrenheit for me?", "expected": null, "negative_of": null}
+{"id": 14, "group": "conv:40inches->cm", "kind": "convert_holdout", "prompt": "How many cm are there in 40 inches?", "expected": null, "negative_of": null}
+{"id": 15, "group": "conv:18celsius->fahrenheit", "kind": "convert_holdout", "prompt": "18 degrees celsius equals what in degrees fahrenheit?", "expected": null, "negative_of": null}
+{"id": 16, "group": "conv:65pounds->kg", "kind": "convert_holdout", "prompt": "65lb to kilos", "expected": null, "negative_of": null}
+{"id": 17, "group": "conv:9cm->inches", "kind": "convert_holdout", "prompt": "Can you change 9 cm into inches for me?", "expected": null, "negative_of": null}
+{"id": 18, "group": "conv:7pounds->kg", "kind": "convert_holdout", "prompt": "I have a value of 7 pounds, express it in kilograms.", "expected": null, "negative_of": null}
+{"id": 19, "group": "conv:42km->miles", "kind": "convert_holdout", "prompt": "I have a value of 42 km, express it in mi.", "expected": null, "negative_of": null}
+{"id": 20, "group": "conv:42km->miles", "kind": "convert_holdout", "prompt": "Can you change 42 km into miles for me?", "expected": null, "negative_of": null}
+{"id": 21, "group": "formula:cm->inches", "kind": "convert_holdout", "prompt": "What is the formula for converting cm to inches?", "expected": null, "negative_of": null}
+{"id": 22, "group": "conv:42miles->km", "kind": "convert_holdout", "prompt": "42 mi equals how many kilometers?", "expected": null, "negative_of": null}
+{"id": 23, "group": "conv:75celsius->fahrenheit", "kind": "convert_holdout", "prompt": "75°C to °F", "expected": null, "negative_of": null}
+{"id": 24, "group": "conv:42miles->km", "kind": "convert_holdout", "prompt": "42miles to kms", "expected": null, "negative_of": null}
+{"id": 25, "group": "conv:8km->miles", "kind": "convert_holdout", "prompt": "How many miles are there in 8 km?", "expected": null, "negative_of": null}
+{"id": 26, "group": "conv:75celsius->fahrenheit", "kind": "convert_holdout", "prompt": "75 degrees celsius equals what in degrees fahrenheit?", "expected": null, "negative_of": null}
+{"id": 27, "group": "conv:7kg->pounds", "kind": "convert_holdout", "prompt": "Can you change 7 kg into pounds for me?", "expected": null, "negative_of": null}
+{"id": 28, "group": "formula:miles->km", "kind": "convert_holdout", "prompt": "Formula to go from miles to km", "expected": null, "negative_of": null}
+{"id": 29, "group": "conv:75fahrenheit->celsius", "kind": "convert_holdout", "prompt": "What temperature in celsius is 75 fahrenheit?", "expected": null, "negative_of": null}
+{"id": 30, "group": "conv:7kg->pounds", "kind": "convert_holdout", "prompt": "7 kilograms equals how many lbs?", "expected": null, "negative_of": null}
+{"id": 31, "group": "formula:fahrenheit->celsius", "kind": "convert_holdout", "prompt": "What is the formula for converting fahrenheit to celsius?", "expected": null, "negative_of": null}
+{"id": 32, "group": "conv:18fahrenheit->celsius", "kind": "convert_holdout", "prompt": "I have a value of 18 fahrenheit, express it in degrees celsius.", "expected": null, "negative_of": null}
+{"id": 33, "group": "formula:pounds->kg", "kind": "convert_holdout", "prompt": "What is the formula for converting pounds to kg?", "expected": null, "negative_of": null}
+{"id": 34, "group": "formula:kg->pounds", "kind": "convert_holdout", "prompt": "What is the formula for converting kg to pounds?", "expected": null, "negative_of": null}
+{"id": 35, "group": "conv:7pounds->kg", "kind": "convert_holdout", "prompt": "Can you change 7 pounds into kg for me?", "expected": null, "negative_of": null}
+{"id": 36, "group": "formula:km->miles", "kind": "convert_holdout", "prompt": "Formula to go from km to miles", "expected": null, "negative_of": null}
+{"id": 37, "group": "formula:inches->cm", "kind": "convert_holdout", "prompt": "Formula to go from inches to cm", "expected": null, "negative_of": null}
+{"id": 38, "group": "conv:75celsius->fahrenheit", "kind": "convert_holdout", "prompt": "What temperature in fahrenheit is 75 celsius?", "expected": null, "negative_of": null}
+{"id": 39, "group": "conv:7pounds->kg", "kind": "convert_holdout", "prompt": "How many kg are there in 7 pounds?", "expected": null, "negative_of": null}
+{"id": 40, "group": "conv:42km->miles", "kind": "convert_holdout", "prompt": "42kms to miles", "expected": null, "negative_of": null}
+{"id": 41, "group": "conv:65pounds->kg", "kind": "convert_holdout", "prompt": "Can you change 65 pounds into kg for me?", "expected": null, "negative_of": null}
+{"id": 42, "group": "conv:8km->miles", "kind": "convert_holdout", "prompt": "8kms to miles", "expected": null, "negative_of": null}
+{"id": 43, "group": "conv:40cm->inches", "kind": "convert_holdout", "prompt": "How many inches are there in 40 cm?", "expected": null, "negative_of": null}
+{"id": 44, "group": "conv:40inches->cm", "kind": "convert_holdout", "prompt": "Can you change 40 inches into cm for me?", "expected": null, "negative_of": null}
+{"id": 45, "group": "conv:18fahrenheit->celsius", "kind": "convert_holdout", "prompt": "18°F to °C", "expected": null, "negative_of": null}
+{"id": 46, "group": "conv:9cm->inches", "kind": "convert_holdout", "prompt": "9centimetres to in", "expected": null, "negative_of": null}
+{"id": 47, "group": "formula:miles->km", "kind": "convert_holdout", "prompt": "What is the formula for converting miles to km?", "expected": null, "negative_of": null}
+{"id": 48, "group": "conv:40cm->inches", "kind": "convert_holdout", "prompt": "40 centimeters equals how many inch?", "expected": null, "negative_of": null}
+{"id": 49, "group": "conv:65pounds->kg", "kind": "convert_holdout", "prompt": "65 lbs equals how many kilograms?", "expected": null, "negative_of": null}
+{"id": 50, "group": "conv:75celsius->fahrenheit", "kind": "convert_holdout", "prompt": "Can you change 75 celsius into fahrenheit for me?", "expected": null, "negative_of": null}
+{"id": 51, "group": "conv:75fahrenheit->celsius", "kind": "convert_holdout", "prompt": "Can you change 75 fahrenheit into celsius for me?", "expected": null, "negative_of": null}
+{"id": 52, "group": "conv:75fahrenheit->celsius", "kind": "convert_holdout", "prompt": "I have a value of 75 fahrenheit, express it in degrees celsius.", "expected": null, "negative_of": null}
+{"id": 53, "group": "conv:9inches->cm", "kind": "convert_holdout", "prompt": "I have a value of 9 inches, express it in centimeters.", "expected": null, "negative_of": null}
+{"id": 54, "group": "conv:65pounds->kg", "kind": "convert_holdout", "prompt": "I have a value of 65 pounds, express it in kilograms.", "expected": null, "negative_of": null}
+{"id": 55, "group": "conv:18celsius->fahrenheit", "kind": "convert_holdout", "prompt": "I have a value of 18 celsius, express it in degrees fahrenheit.", "expected": null, "negative_of": null}
+{"id": 56, "group": "conv:65kg->pounds", "kind": "convert_holdout", "prompt": "65 kilograms equals how many lbs?", "expected": null, "negative_of": null}
+{"id": 57, "group": "formula:cm->inches", "kind": "convert_holdout", "prompt": "Formula to go from cm to inches", "expected": null, "negative_of": null}
+{"id": 58, "group": "conv:65kg->pounds", "kind": "convert_holdout", "prompt": "How many pounds are there in 65 kg?", "expected": null, "negative_of": null}
+{"id": 59, "group": "formula:celsius->fahrenheit", "kind": "convert_holdout", "prompt": "What is the formula for converting celsius to fahrenheit?", "expected": null, "negative_of": null}
+{"id": 60, "group": "conv:65kg->pounds", "kind": "convert_holdout", "prompt": "Can you change 65 kg into pounds for me?", "expected": null, "negative_of": null}
+{"id": 61, "group": "conv:40cm->inches", "kind": "convert_holdout", "prompt": "40centimetres to in", "expected": null, "negative_of": null}
+{"id": 62, "group": "conv:7kg->pounds", "kind": "convert_holdout", "prompt": "How many pounds are there in 7 kg?", "expected": null, "negative_of": null}
+{"id": 63, "group": "conv:65kg->pounds", "kind": "convert_holdout", "prompt": "65kilos to lb", "expected": null, "negative_of": null}
+{"id": 64, "group": "conv:42miles->km", "kind": "convert_holdout", "prompt": "How many km are there in 42 miles?", "expected": null, "negative_of": null}
+{"id": 65, "group": "conv:8miles->km", "kind": "convert_holdout", "prompt": "Can you change 8 miles into km for me?", "expected": null, "negative_of": null}
+{"id": 66, "group": "conv:9inches->cm", "kind": "convert_holdout", "prompt": "9 in to centimetres", "expected": null, "negative_of": null}
+{"id": 67, "group": "conv:40cm->inches", "kind": "convert_holdout", "prompt": "I have a value of 40 cm, express it in inch.", "expected": null, "negative_of": null}
+{"id": 68, "group": "formula:inches->cm", "kind": "convert_holdout", "prompt": "What is the formula for converting inches to cm?", "expected": null, "negative_of": null}
+{"id": 69, "group": "conv:9inches->cm", "kind": "convert_holdout", "prompt": "9 inch equals how many centimeters?", "expected": null, "negative_of": null}
+{"id": 70, "group": "conv:7kg->pounds", "kind": "convert_holdout", "prompt": "I have a value of 7 kg, express it in lbs.", "expected": null, "negative_of": null}
+{"id": 71, "group": "conv:42miles->km", "kind": "convert_holdout", "prompt": "Can you change 42 miles into km for me?", "expected": null, "negative_of": null}
+{"id": 72, "group": "conv:9inches->cm", "kind": "convert_holdout", "prompt": "Can you change 9 inches into cm for me?", "expected": null, "negative_of": null}
+{"id": 73, "group": "conv:40inches->cm", "kind": "convert_holdout", "prompt": "40 in to centimetres", "expected": null, "negative_of": null}
+{"id": 74, "group": "conv:18fahrenheit->celsius", "kind": "convert_holdout", "prompt": "18 degrees fahrenheit equals what in degrees celsius?", "expected": null, "negative_of": null}
+{"id": 75, "group": "formula:fahrenheit->celsius", "kind": "convert_holdout", "prompt": "Formula to go from fahrenheit to celsius", "expected": null, "negative_of": null}
+{"id": 76, "group": "conv:9cm->inches", "kind": "convert_holdout", "prompt": "I have a value of 9 cm, express it in inch.", "expected": null, "negative_of": null}
+{"id": 77, "group": "conv:7pounds->kg", "kind": "convert_holdout", "prompt": "7 lbs equals how many kilograms?", "expected": null, "negative_of": null}
+{"id": 78, "group": "conv:8miles->km", "kind": "convert_holdout", "prompt": "8miles to kms", "expected": null, "negative_of": null}
+{"id": 79, "group": "conv:18fahrenheit->celsius", "kind": "convert_holdout", "prompt": "Can you change 18 fahrenheit into celsius for me?", "expected": null, "negative_of": null}
+{"id": 80, "group": "conv:18fahrenheit->celsius", "kind": "convert_holdout", "prompt": "What temperature in celsius is 18 fahrenheit?", "expected": null, "negative_of": null}
+{"id": 81, "group": "conv:42km->miles", "kind": "convert_holdout", "prompt": "42 kilometers equals how many mi?", "expected": null, "negative_of": null}
+{"id": 82, "group": "conv:8km->miles", "kind": "convert_holdout", "prompt": "I have a value of 8 km, express it in mi.", "expected": null, "negative_of": null}
+{"id": 83, "group": "conv:7kg->pounds", "kind": "convert_holdout", "prompt": "7kilos to lb", "expected": null, "negative_of": null}
+{"id": 84, "group": "conv:75fahrenheit->celsius", "kind": "convert_holdout", "prompt": "75 degrees fahrenheit equals what in degrees celsius?", "expected": null, "negative_of": null}
+{"id": 85, "group": "conv:8miles->km", "kind": "convert_holdout", "prompt": "How many km are there in 8 miles?", "expected": null, "negative_of": null}
+{"id": 86, "group": "conv:9inches->cm", "kind": "convert_holdout", "prompt": "How many cm are there in 9 inches?", "expected": null, "negative_of": null}
+{"id": 87, "group": "formula:pounds->kg", "kind": "convert_holdout", "prompt": "Formula to go from pounds to kg", "expected": null, "negative_of": null}
+{"id": 88, "group": "conv:42km->miles", "kind": "convert_holdout", "prompt": "How many miles are there in 42 km?", "expected": null, "negative_of": null}
+{"id": 89, "group": "formula:celsius->fahrenheit", "kind": "convert_holdout", "prompt": "Formula to go from celsius to fahrenheit", "expected": null, "negative_of": null}
+{"id": 90, "group": "conv:8miles->km", "kind": "convert_holdout", "prompt": "I have a value of 8 miles, express it in kilometers.", "expected": null, "negative_of": null}
+{"id": 91, "group": "conv:8miles->km", "kind": "convert_holdout", "prompt": "8 mi equals how many kilometers?", "expected": null, "negative_of": null}
+{"id": 92, "group": "conv:40inches->cm", "kind": "convert_holdout", "prompt": "40 inch equals how many centimeters?", "expected": null, "negative_of": null}
+{"id": 93, "group": "conv:18celsius->fahrenheit", "kind": "convert_holdout", "prompt": "What temperature in fahrenheit is 18 celsius?", "expected": null, "negative_of": null}
+{"id": 94, "group": "conv:42miles->km", "kind": "convert_holdout", "prompt": "I have a value of 42 miles, express it in kilometers.", "expected": null, "negative_of": null}
+{"id": 95, "group": "conv:65pounds->kg", "kind": "convert_holdout", "prompt": "How many kg are there in 65 pounds?", "expected": null, "negative_of": null}

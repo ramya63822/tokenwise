@@ -41,6 +41,7 @@ class Meta:
     escalated: bool = False
     escalation_reason: str | None = None
     failovers: int = 0
+    downgraded: bool = False  # needed the large model, but failover answered with another one
     prompt_tokens: int = 0
     completion_tokens: int = 0
     cost_usd: float = 0.0
@@ -126,6 +127,17 @@ class Gateway:
     @staticmethod
     def _usage(resp: dict) -> tuple[int, int]:
         return billed_usage(resp.get("usage"))
+
+    def _set_cost(self, meta: Meta, up, cost: float, pt: int, ct: int) -> None:
+        """Savings must come from caching and routing. A weaker model answering because the large one
+        was down is an outage, not a saving, so its baseline is simply what it cost."""
+        meta.cost_usd = round(cost, 8)
+        meta.downgraded = self._is_downgrade(meta, up)
+        meta.baseline_cost_usd = meta.cost_usd if meta.downgraded else self._large_cost(pt, ct)
+
+    @staticmethod
+    def _is_downgrade(meta: Meta, up) -> bool:
+        return (meta.route == "large" or meta.escalated) and up.name != "large"
 
     def _decorate(self, resp: dict, meta: Meta) -> dict:
         out = dict(resp)
@@ -258,11 +270,11 @@ class Gateway:
             pt, ct = self._usage(resp)
             meta.prompt_tokens, meta.completion_tokens = pt, ct
             meta.served_by, meta.served_model = up.name, up.model
-            meta.cost_usd = round(cost, 8)
-            meta.baseline_cost_usd = self._large_cost(pt, ct)
+            self._set_cost(meta, up, cost, pt, ct)
             await self.budget.record(tenant, cost)
 
-            if meta.cache == "miss":
+            # A downgraded answer is not cached: a short outage would otherwise be served until the TTL ends
+            if meta.cache == "miss" and not meta.downgraded:
                 self._store(resp, ekey, sem)
             self._finish(meta, t0, span)
             return self._decorate(resp, meta), meta
@@ -343,10 +355,9 @@ class Gateway:
                 pt, ct = billed_usage(usage)
                 pt, ct = pt or estimate_tokens(prompt_text), ct or estimate_tokens(text)
                 meta.prompt_tokens, meta.completion_tokens = pt, ct
-                meta.cost_usd = round(up.cost(pt, ct), 8)
-                meta.baseline_cost_usd = self._large_cost(pt, ct)
+                self._set_cost(meta, up, up.cost(pt, ct), pt, ct)
                 await self.budget.record(tenant, meta.cost_usd)
-                if completed and text and meta.cache == "miss":
+                if completed and text and meta.cache == "miss" and not meta.downgraded:
                     self._store({"id": f"chatcmpl-tw-{meta.request_id}", "object": "chat.completion",
                                  "created": int(time.time()), "model": up.model,
                                  "choices": [{"index": 0, "message": {"role": "assistant", "content": text},

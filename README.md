@@ -25,6 +25,19 @@ Point any OpenAI SDK at TokenWise instead of the provider. It answers repeated a
 | **Quality parity (gateway / all-large accuracy)** | – |
 | p95 latency: cache hit vs all-large | – |
 
+### Choosing the similarity threshold
+
+![Semantic hit rate and wrong-answer rate at each similarity threshold, guard on and off](bench/results/threshold_sweep.png)
+
+Offline sweep with real `gemini-embedding-2` embeddings on a **synthetic** workload of 1,500 requests (442 unique prompts). Wrong hits / semantic hits at the chosen threshold, 0.92:
+
+| Prompts | Guard off | Guard on, before the unit-direction check | Guard on, now |
+|---|---|---|---|
+| Workload (1,500 requests) | 20 / 542 | 20 / 518 | **0 / 513** |
+| 96 new conversion prompts, not in the workload | 24 / 53 | 24 / 53 | **0 / 34** |
+
+The new prompts (`bench/conversion_holdout.jsonl`) were written before the fix, but by the same author and only for the four unit pairs the guard covers. Zero wrong hits here does not mean zero in production.
+
 ---
 
 ## Architecture
@@ -62,7 +75,8 @@ Every response carries `x-tokenwise-*` headers (`cache`, `route`, `cost-usd`, `s
 
 ### Design decisions worth asking me about
 - **Semantic caches are dangerous.** "Capital of France" vs "capital of Japan" embed almost identically. The **entity/number guard** only serves a semantic hit if every number and capitalised entity on either side appears in the other prompt. `bench/sweep_threshold.py` measures false hits with and without it.
-- **Hard negatives are in the benchmark on purpose:** "largest city in Australia" vs "capital of Australia", and "5 km → miles" vs "5 miles → km". The guard can't catch these, so the threshold has to.
+- **Unit conversions need a direction check.** "5 km in miles" and "5 miles in km" contain the same words and number, and score up to 0.97 similarity, so no useful threshold separates them. The guard reads the unit attached to the number as the source and rejects a match that converts the other way (km/miles, kg/pounds, °C/°F, inches/cm).
+- **Hard negatives are in the benchmark on purpose:** "largest city in Australia" vs "capital of Australia". The guard can't catch these, so the threshold has to.
 - **Scope isolation:** cache entries are partitioned by tenant, requested model, system-prompt hash and response format, so a pirate-persona app never gets another app's answer.
 - **Multi-turn requests use only the exact cache.** The same last question can mean different things in different conversations.
 - **The cascade only runs when failure is detectable** (empty output, invalid JSON, missing required schema keys), and its cost counts both calls.
@@ -118,7 +132,8 @@ python -m bench.build_workload --n 1500
 
 # 1. Pick the similarity threshold offline (embeddings only, no LLM calls).
 #    Run with the same EMBEDDING_* env vars as production.
-python -m bench.sweep_threshold                 # hit rate vs false-hit rate, guard on/off
+python -m bench.sweep_threshold --rpm 60        # hit rate vs false-hit rate, guard on/off
+python -m bench.plot_sweep                       # draws the chart above
 
 # 2. Train the router on ORACLE labels (small vs large answers judged by the large model)
 python -m bench.build_workload --n 400 --out /tmp/w.jsonl

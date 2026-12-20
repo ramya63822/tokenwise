@@ -45,7 +45,7 @@ def _error_code(r: httpx.Response) -> str | None:
         return None
 
 
-def _retry_after(r: httpx.Response) -> float:
+def retry_after(r: httpx.Response) -> float:
     try:
         return float(r.headers.get("retry-after", 0))
     except ValueError:
@@ -59,7 +59,9 @@ async def post_chat(c: httpx.AsyncClient, body: dict, pacer: Pacer, headers: dic
 
     want_tier: when that model is throttled the gateway fails over to the other one and still
     returns 200. A run that measures one specific model must not record such an answer, so it is
-    treated like a 429. (A cascade escalation is a real result and is returned.)"""
+    treated like a 429. (A cascade escalation is a real result and is returned.)
+    Answers the gateway marks `downgraded` (large model down, weaker one answered) are always
+    retried: they would make a run look cheaper than it is."""
     err = ""
     for attempt in range(retries):
         await pacer.acquire()
@@ -74,16 +76,19 @@ async def post_chat(c: httpx.AsyncClient, body: dict, pacer: Pacer, headers: dic
             if r.status_code == 200:
                 data = r.json()
                 tw = data.get("tokenwise", {})
-                if not want_tier or tw.get("served_by") == want_tier or tw.get("escalated"):
+                if tw.get("downgraded"):
+                    err = f"large model unavailable, gateway failed over to {tw.get('served_by')}"
+                elif not want_tier or tw.get("served_by") == want_tier or tw.get("escalated"):
                     return data, ms
-                err = f"{want_tier} model unavailable, gateway failed over to {tw.get('served_by')}"
+                else:
+                    err = f"{want_tier} model unavailable, gateway failed over to {tw.get('served_by')}"
             else:
                 err = f"HTTP {r.status_code}: {r.text[:200]}"
                 if _error_code(r) in FATAL_CODES:
                     raise RequestFailed(err, fatal=True)
                 if r.status_code not in RETRY_STATUS:
                     raise RequestFailed(err)
-                delay = max(delay, _retry_after(r))
+                delay = max(delay, retry_after(r))
         if attempt < retries - 1:
             pacer.pause(delay)
     raise RequestFailed(err)

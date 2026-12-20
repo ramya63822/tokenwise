@@ -241,3 +241,29 @@ async def test_health_and_index(client_factory):
     assert h["status"] == "ok" and h["router_mode"] == "rules"
     assert "TokenWise" in (await c.get("/")).text
     assert len((await c.get("/v1/models")).json()["data"]) >= 4
+
+
+@pytest.mark.parametrize("stream", [False, True])
+async def test_outage_downgrade_is_not_a_saving_and_not_cached(client_factory, stream):
+    c, gw = await client_factory()
+    gw.pool.upstreams["large"].fail_next = 1
+    body = chat("Explain how a B-tree splits.", model="tokenwise-large", stream=stream)
+    r = await c.post("/v1/chat/completions", json=body)
+    assert r.status_code == 200 and "[small:" in r.text
+    await gw.drain()
+    cost = gw.metrics.snapshot()["cost_usd"]
+    assert cost["actual"] > 0 and cost["saved"] == 0
+
+    r = await c.post("/v1/chat/completions", json=body)  # large is back: ask it, don't replay the weaker answer
+    assert r.headers["x-tokenwise-cache"] == "miss" and "[large:" in r.text
+    await gw.drain()
+    assert (await c.post("/v1/chat/completions", json=body)).headers["x-tokenwise-cache"] == "exact"
+
+
+async def test_escalation_served_by_small_is_a_downgrade(client_factory):
+    c, gw = await client_factory()
+    gw.pool.upstreams["small"].json_valid = False
+    gw.pool.upstreams["large"].fail_next = 1
+    r = await c.post("/v1/chat/completions", json=chat("Give JSON", response_format={"type": "json_object"}))
+    tw = r.json()["tokenwise"]
+    assert tw["escalated"] and tw["served_by"] == "small" and tw["downgraded"] and tw["saved_usd"] == 0

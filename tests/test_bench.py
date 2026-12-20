@@ -6,7 +6,9 @@ import time
 import httpx
 import pytest
 
+from app.embeddings import HashEmbedder
 from bench.client import Pacer, RequestFailed, post_chat
+from bench.sweep_threshold import embed_all
 from bench.replay import parse_args, replay
 from scripts.label_with_oracle import run as run_labels
 
@@ -128,3 +130,39 @@ async def test_labels_resume_and_empty_small_answer_means_large(client_factory, 
     with out.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     assert [r["prompt"] for r in rows] == ["What is a?", "What is b?"] and rows[1]["label"] == "large"
+
+
+async def test_gateway_run_retries_downgraded_answers():
+    c, calls = scripted(ok("small", downgraded=True), ok("large"))
+    data, _ = await post_chat(c, {}, Pacer(), backoff_s=0.001)
+    assert data["tokenwise"]["served_by"] == "large" and len(calls) == 2
+
+
+class FlakyEmbedder(HashEmbedder):
+    def __init__(self, statuses):
+        super().__init__(8)
+        self.statuses, self.seen = list(statuses), []
+
+    async def embed(self, text):
+        self.seen.append(text)
+        status = self.statuses.pop(0) if self.statuses else 200
+        if status != 200:
+            req = httpx.Request("POST", "http://t")
+            raise httpx.HTTPStatusError("x", request=req, response=httpx.Response(status, request=req))
+        return self.embed_sync(text)
+
+
+async def test_sweep_embeddings_back_off_and_resume(tmp_path):
+    store = tmp_path / "emb.jsonl"
+    e = FlakyEmbedder([200, 429, 200, 400])
+    with pytest.raises(RequestFailed):
+        await embed_all(e, ["a", "b", "c"], Pacer(), store, backoff_s=0.001)
+    assert e.seen == ["a", "b", "b", "c"]
+    with open(store, "a") as f:
+        f.write('{"model": "hash')  # killed mid-write
+    e = FlakyEmbedder([])
+    vecs = await embed_all(e, ["a", "b", "c"], Pacer(), store)
+    assert e.seen == ["c"] and set(vecs) == {"a", "b", "c"}
+    e = FlakyEmbedder([])
+    await embed_all(e, ["a", "b", "c"], Pacer(), store)
+    assert e.seen == []
