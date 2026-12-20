@@ -2,7 +2,7 @@ import asyncio
 
 import pytest
 
-from app.cache import consistent, exact_key, key_terms, semantic_view
+from app.cache import consistent, conversion, exact_key, key_terms, semantic_view
 from app.embeddings import HashEmbedder
 from app.guardrails import detect_pii
 from app.providers import CircuitBreaker
@@ -23,6 +23,32 @@ def req(*msgs, **kw):
 ])
 def test_consistency_guard(a, b, ok):
     assert consistent(a, b)[0] is ok
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("How many miles is 5 km?", ("km", "miles")), ("5 km in miles?", ("km", "miles")),
+    ("26.2 mi to kilometres", ("miles", "km")), ("How many km are in a mile?", ("miles", "km")),
+    ("150lbs in kgs", ("pounds", "kg")), ("How many pounds is 70 kilograms?", ("kg", "pounds")),
+    ("98.6°F in °C", ("fahrenheit", "celsius")), ("What is 21 degrees C in F?", ("celsius", "fahrenheit")),
+    ("What is 12 in in cm?", ("inches", "cm")), ("How many inches is 30 cm?", ("cm", "inches")),
+    ("30 cm to in", ("cm", "inches")), ("convert miles to km", ("miles", "km")),
+    ("Is 5 km longer than 3 miles?", None), ("I ran 5 km in the park", None), ("What is the capital of France?", None),
+])
+def test_conversion_direction(text, expected):
+    assert conversion(text) == expected
+
+
+@pytest.mark.parametrize("a,b,ok", [
+    ("What is 5 km in miles?", "What is 5 miles in km?", False),
+    ("How many miles is 5 km?", "5 km in miles?", True),
+    ("Convert 70 kg to pounds", "70 kilos in lbs", True),
+    ("Convert 70 kg to pounds", "Convert 70 lbs to kg", False),
+    ("21 celsius in fahrenheit", "21 fahrenheit in celsius", False),
+    ("12 inches in cm", "12 cm in inches", False),
+    ("What is 5 km in miles?", "What is 5 km in metres?", False),
+])
+def test_guard_rejects_swapped_units(a, b, ok):
+    assert consistent(a, b)[0] is ok and consistent(b, a)[0] is ok
 
 
 def test_key_terms_ignores_first_word_and_question_words():

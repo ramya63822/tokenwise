@@ -1,10 +1,16 @@
 """Central configuration, loaded from environment variables (or a .env file)."""
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from functools import lru_cache
+from typing import Annotated, Any
 
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+# A JSON object in an env var. NoDecode: we parse it ourselves so that an empty value means {}.
+JsonObject = Annotated[dict[str, Any], NoDecode]
 
 
 @dataclass(frozen=True)
@@ -25,17 +31,21 @@ class Settings(BaseSettings):
     use_mock_provider: bool = False
     mock_latency_scale: float = 1.0  # 0 in tests
 
-    small_model: str = "llama-3.1-8b-instant"
-    small_base_url: str = "https://api.groq.com/openai/v1"
+    small_model: str = "gemini-3.5-flash-lite"
+    small_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai"
     small_api_key: str = ""
-    small_price_in: float = 0.05  # USD per 1M input tokens
-    small_price_out: float = 0.08  # USD per 1M output tokens
+    small_price_in: float = 0.30  # USD per 1M input tokens
+    small_price_out: float = 2.50  # USD per 1M output tokens
+    small_extra_body: JsonObject = {}  # default request params, e.g. {"reasoning_effort": "minimal"}
+    small_stream_usage: bool = True  # send stream_options.include_usage; false -> estimate tokens
 
-    large_model: str = "llama-3.3-70b-versatile"
-    large_base_url: str = "https://api.groq.com/openai/v1"
+    large_model: str = "gemini-3.6-flash"
+    large_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai"
     large_api_key: str = ""
-    large_price_in: float = 0.59
-    large_price_out: float = 0.79
+    large_price_in: float = 0.75
+    large_price_out: float = 3.75
+    large_extra_body: JsonObject = {}
+    large_stream_usage: bool = True
 
     # Optional backup provider used when the primary for a tier fails (failover)
     fallback_model: str = ""
@@ -43,8 +53,15 @@ class Settings(BaseSettings):
     fallback_api_key: str = ""
     fallback_price_in: float = 0.0
     fallback_price_out: float = 0.0
+    fallback_extra_body: JsonObject = {}
+    fallback_stream_usage: bool = True
 
+    # How long to wait on an upstream before failing over. Without streaming this is the wait for the
+    # whole answer; with streaming, for the first chunk and between chunks.
     request_timeout_s: float = 60.0
+    small_timeout_s: float | None = None  # per-tier override; empty -> request_timeout_s
+    large_timeout_s: float | None = None
+    fallback_timeout_s: float | None = None
     breaker_failure_threshold: int = 3
     breaker_cooldown_s: float = 30.0
 
@@ -90,6 +107,24 @@ class Settings(BaseSettings):
     otel_service_name: str = "tokenwise"
 
     cors_origins: str = "*"
+
+    @field_validator("small_extra_body", "large_extra_body", "fallback_extra_body", mode="before")
+    @classmethod
+    def _parse_json_object(cls, v: Any) -> Any:
+        if not isinstance(v, str):
+            return v
+        try:
+            obj = json.loads(v) if v.strip() else {}
+        except json.JSONDecodeError as e:
+            raise ValueError(f"must be a JSON object: {e}") from e
+        if not isinstance(obj, dict):
+            raise ValueError("must be a JSON object")
+        return obj
+
+    @field_validator("small_timeout_s", "large_timeout_s", "fallback_timeout_s", mode="before")
+    @classmethod
+    def _blank_timeout(cls, v: Any) -> Any:
+        return None if isinstance(v, str) and not v.strip() else v
 
     def parsed_keys(self) -> dict[str, GatewayKey]:
         keys: dict[str, GatewayKey] = {}

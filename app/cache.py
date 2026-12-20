@@ -94,9 +94,59 @@ def key_terms(text: str) -> set[str]:
     return terms
 
 
+# Unit pairs whose swapped conversions ("5 km in miles" / "5 miles in km") embed almost identically.
+_UNIT_PAIRS = [
+    {"km": r"km|kms|kilomet(?:er|re)s?", "miles": r"miles?|mi"},
+    {"kg": r"kgs?|kilos?|kilogram(?:me)?s?", "pounds": r"pounds?|lbs?"},
+    {"celsius": r"celsius|centigrade|°\s*c|c", "fahrenheit": r"fahrenheit|°\s*f|f"},
+    {"inches": r"inch(?:es)?|in|\"", "cm": r"cms?|centimet(?:er|re)s?"},
+]
+_NUM = (r"(?<![\w.])(?:\d[\d,]*(?:\.\d+)?|an?|half|one|two|three|four|five|six|seven|eight|nine|ten|twelve|"
+        r"twenty|fifty|hundred|thousand)")
+_DEG = r"(?:deg(?:rees?)?\s*)?"
+_END = r"(?![a-z0-9])"
+
+
+def _pair_patterns(pair: dict[str, str]):
+    (a, pa), (b, pb) = pair.items()
+    out = []
+    for src, ps, dst, pd in ((a, pa, b, pb), (b, pb, a, pa)):
+        numbered = re.compile(rf"{_NUM}[\s-]*{_DEG}(?:{ps}){_END}", re.I)
+        # "in" is nearly always the preposition, so as a target it only counts right after to/into/many
+        bare = pd.replace("|in|", "|(?<=to )in|(?<=many )in|")
+        target = re.compile(rf"(?<![a-z])(?:{bare}){_END}", re.I)
+        arrow = re.compile(rf"(?<![a-z])(?:{ps})\s*(?:to|into|in|->|→)\s*{_DEG}(?:{pd}){_END}", re.I)
+        out.append((src, dst, numbered, target, arrow))
+    return out
+
+
+_CONVERSIONS = [_pair_patterns(p) for p in _UNIT_PAIRS]
+
+
+def conversion(text: str) -> tuple[str, str] | None:
+    """(source, target) units of a conversion prompt, else None. The unit attached to the number is
+    the source: "How many miles is 5 km?" and "5 km in miles?" are both km -> miles. With no number
+    ("formula for km to miles") the order around to/into/in decides."""
+    for pair in _CONVERSIONS:
+        numbered = [p for p in pair if p[2].search(text)]
+        if len(numbered) == 1:
+            src, dst, num, target, _ = numbered[0]
+            if target.search(num.sub(" ", text)):
+                return src, dst
+        elif not numbered:
+            for src, dst, _, _, arrow in pair:
+                if arrow.search(text):
+                    return src, dst
+    return None
+
+
 def consistent(query: str, cached: str) -> tuple[bool, str]:
     """Entity/number guard for semantic hits: every key term on either side must appear in the
-    other prompt. Catches 'capital of France' vs 'capital of Japan', '5 km' vs '10 km'."""
+    other prompt. Catches 'capital of France' vs 'capital of Japan', '5 km' vs '10 km'.
+    Unit conversions must also go in the same direction: '5 km in miles' vs '5 miles in km'."""
+    conv_q, conv_c = conversion(query), conversion(cached)
+    if conv_q != conv_c:
+        return False, f"conversions differ: {conv_q} vs {conv_c}"
     q_low, c_low = query.lower(), cached.lower()
     missing = sorted({t for t in key_terms(cached) if t not in q_low} | {t for t in key_terms(query) if t not in c_low})
     nums_q = {t for t in key_terms(query) if t[0].isdigit()}

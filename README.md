@@ -25,6 +25,19 @@ Point any OpenAI SDK at TokenWise instead of the provider. It answers repeated a
 | **Quality parity (gateway / all-large accuracy)** | – |
 | p95 latency: cache hit vs all-large | – |
 
+### Choosing the similarity threshold
+
+![Semantic hit rate and wrong-answer rate at each similarity threshold, guard on and off](bench/results/threshold_sweep.png)
+
+Offline sweep with real `gemini-embedding-2` embeddings on a **synthetic** workload of 1,500 requests (442 unique prompts). Wrong hits / semantic hits at the chosen threshold, 0.92:
+
+| Prompts | Guard off | Guard on, before the unit-direction check | Guard on, now |
+|---|---|---|---|
+| Workload (1,500 requests) | 20 / 542 | 20 / 518 | **0 / 513** |
+| 96 new conversion prompts, not in the workload | 24 / 53 | 24 / 53 | **0 / 34** |
+
+The new prompts (`bench/conversion_holdout.jsonl`) were written before the fix, but by the same author and only for the four unit pairs the guard covers. Zero wrong hits here does not mean zero in production.
+
 ---
 
 ## Architecture
@@ -62,7 +75,8 @@ Every response carries `x-tokenwise-*` headers (`cache`, `route`, `cost-usd`, `s
 
 ### Design decisions worth asking me about
 - **Semantic caches are dangerous.** "Capital of France" vs "capital of Japan" embed almost identically. The **entity/number guard** only serves a semantic hit if every number and capitalised entity on either side appears in the other prompt. `bench/sweep_threshold.py` measures false hits with and without it.
-- **Hard negatives are in the benchmark on purpose:** "largest city in Australia" vs "capital of Australia", and "5 km → miles" vs "5 miles → km". The guard can't catch these, so the threshold has to.
+- **Unit conversions need a direction check.** "5 km in miles" and "5 miles in km" contain the same words and number, and score up to 0.97 similarity, so no useful threshold separates them. The guard reads the unit attached to the number as the source and rejects a match that converts the other way (km/miles, kg/pounds, °C/°F, inches/cm).
+- **Hard negatives are in the benchmark on purpose:** "largest city in Australia" vs "capital of Australia". The guard can't catch these, so the threshold has to.
 - **Scope isolation:** cache entries are partitioned by tenant, requested model, system-prompt hash and response format, so a pirate-persona app never gets another app's answer.
 - **Multi-turn requests use only the exact cache.** The same last question can mean different things in different conversations.
 - **The cascade only runs when failure is detectable** (empty output, invalid JSON, missing required schema keys), and its cost counts both calls.
@@ -78,7 +92,7 @@ pip install -r requirements-dev.txt
 cp .env.example .env            # USE_MOCK_PROVIDER=true by default
 uvicorn app.main:app --reload
 # open http://localhost:8000
-pytest -q                       # 41 tests: caching, guard, routing, cascade, failover, budgets, streaming
+pytest -q                       # caching, guard, routing, cascade, failover, budgets, streaming
 ```
 
 ```python
@@ -99,7 +113,7 @@ print(r.choices[0].message.content)
 | Exact cache, rate limits, budgets | Upstash Redis (free) |
 | Semantic cache | Qdrant Cloud free cluster (0.5 vCPU / 1 GB RAM / 4 GB disk) |
 | Tracing | Langfuse Cloud Hobby plan (OTLP endpoint) |
-| Models | any OpenAI-compatible API, e.g. Groq for both small and large |
+| Models | any OpenAI-compatible API, Gemini's free tier here (`gemini-3.5-flash-lite` small, `gemini-3.6-flash` large, `gemini-3.8-flash` fallback) |
 | Embeddings | any OpenAI-compatible `/embeddings` endpoint. Set `EMBEDDING_DIM` to the model's output size |
 
 1. Push this repo to GitHub.
@@ -118,18 +132,20 @@ python -m bench.build_workload --n 1500
 
 # 1. Pick the similarity threshold offline (embeddings only, no LLM calls).
 #    Run with the same EMBEDDING_* env vars as production.
-python -m bench.sweep_threshold                 # hit rate vs false-hit rate, guard on/off
+python -m bench.sweep_threshold --rpm 60        # hit rate vs false-hit rate, guard on/off
+python -m bench.plot_sweep                       # draws the chart above
 
 # 2. Train the router on ORACLE labels (small vs large answers judged by the large model)
 python -m bench.build_workload --n 400 --out /tmp/w.jsonl
 python -c "import json;[print(json.loads(l)['prompt']) for l in open('/tmp/w.jsonl')]" | sort -u > data/prompts.txt
-python -m scripts.label_with_oracle --prompts data/prompts.txt --gateway $URL --key $KEY
+python -m scripts.label_with_oracle --prompts data/prompts.txt --gateway $URL --key $KEY --rpm 8
 python -m scripts.train_router --data data/router_oracle.csv   # writes models/router.joblib + router_metrics.json
 # commit models/router.joblib and redeploy: /health shows router_mode=trained
 
-# 3. Replay against the deployed gateway
-python -m bench.replay --mode baseline --url $URL --key $KEY
-python -m bench.replay --mode gateway  --url $URL --key $KEY --admin-key $ADMIN
+# 3. Replay against the deployed gateway. --rpm keeps under the provider's free-tier limit;
+#    rerun the same command to resume an interrupted run (--fresh starts over)
+python -m bench.replay --mode baseline --url $URL --key $KEY --rpm 8
+python -m bench.replay --mode gateway  --url $URL --key $KEY --admin-key $ADMIN --rpm 8
 python -m bench.report                             # -> bench/results/report.md + report.json
 
 # 4. Load test
@@ -158,7 +174,7 @@ app/
   static/         playground UI
 bench/            workload builder, threshold sweep, replay, report, locustfile
 scripts/          seed data, oracle labelling, router training
-tests/            41 pytest tests (unit + API, fault injection via the mock provider)
+tests/            pytest tests (unit + API, fault injection via the mock provider)
 ```
 
 ## License

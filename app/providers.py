@@ -58,6 +58,8 @@ class Upstream:
     price_in: float  # USD / 1M tokens
     price_out: float
     breaker: CircuitBreaker = field(default_factory=CircuitBreaker)
+    extra_body: dict[str, Any] = field(default_factory=dict)  # default request params for this upstream
+    stream_usage: bool = True  # endpoint accepts stream_options.include_usage
 
     def cost(self, prompt_tokens: int, completion_tokens: int) -> float:
         return (prompt_tokens * self.price_in + completion_tokens * self.price_out) / 1_000_000
@@ -74,28 +76,41 @@ class Upstream:
 
 class OpenAICompatUpstream(Upstream):
     def __init__(self, name: str, model: str, base_url: str, api_key: str, price_in: float,
-                 price_out: float, timeout_s: float, breaker: CircuitBreaker):
-        super().__init__(name=name, model=model, price_in=price_in, price_out=price_out, breaker=breaker)
+                 price_out: float, timeout_s: float, breaker: CircuitBreaker,
+                 extra_body: dict[str, Any] | None = None, stream_usage: bool = True,
+                 transport: httpx.AsyncBaseTransport | None = None):  # transport: injected by tests
+        super().__init__(name=name, model=model, price_in=price_in, price_out=price_out, breaker=breaker,
+                         extra_body=extra_body or {}, stream_usage=stream_usage)
         self._client = httpx.AsyncClient(
             base_url=base_url.rstrip("/"),
             headers={"Authorization": f"Bearer {api_key}"},
             timeout=httpx.Timeout(timeout_s, connect=10.0),
+            transport=transport,
         )
 
+    def _body(self, payload: dict[str, Any], stream: bool) -> dict[str, Any]:
+        """extra_body only supplies defaults: anything the client sent explicitly wins. It is merged
+        here, per upstream, so the small model's params don't follow a request that fails over."""
+        body = {**self.extra_body, **payload, "model": self.model, "stream": stream}
+        if stream and self.stream_usage:
+            body["stream_options"] = {**(body.get("stream_options") or {}), "include_usage": True}
+        else:
+            body.pop("stream_options", None)
+        return body
+
     async def chat(self, payload: dict[str, Any]) -> dict[str, Any]:
-        payload = {**payload, "model": self.model, "stream": False}
+        payload = self._body(payload, stream=False)
         try:
             r = await self._client.post("/chat/completions", json=payload)
         except httpx.HTTPError as e:
-            raise UpstreamError(f"{self.name}: transport error: {e}") from e
+            raise UpstreamError(f"{self.name}: transport error: {type(e).__name__} {e}") from e
         if r.status_code >= 400:
             raise UpstreamError(f"{self.name}: HTTP {r.status_code}: {r.text[:300]}", r.status_code,
                                 retriable=r.status_code in RETRIABLE_STATUS)
         return r.json()
 
     async def stream(self, payload: dict[str, Any]) -> AsyncIterator[bytes]:
-        payload = {**payload, "model": self.model, "stream": True,
-                   "stream_options": {"include_usage": True}}
+        payload = self._body(payload, stream=True)
         try:
             async with self._client.stream("POST", "/chat/completions", json=payload) as r:
                 if r.status_code >= 400:
@@ -106,7 +121,7 @@ class OpenAICompatUpstream(Upstream):
                     if line:
                         yield (line + "\n\n").encode()
         except httpx.HTTPError as e:
-            raise UpstreamError(f"{self.name}: transport error: {e}") from e
+            raise UpstreamError(f"{self.name}: transport error: {type(e).__name__} {e}") from e
 
     async def aclose(self) -> None:
         await self._client.aclose()
@@ -114,6 +129,15 @@ class OpenAICompatUpstream(Upstream):
 
 def estimate_tokens(text: str) -> int:
     return max(1, len(text) // 4)
+
+
+def billed_usage(usage: dict[str, Any] | None) -> tuple[int, int]:
+    """(prompt, completion) tokens to charge for. Gemini's OpenAI-compatible endpoint bills thinking
+    tokens as output but reports them only in total_tokens, so anything in the total that is not
+    prompt counts as output. For OpenAI-style usage (total = prompt + completion) nothing changes."""
+    u = usage or {}
+    pt, ct = int(u.get("prompt_tokens") or 0), int(u.get("completion_tokens") or 0)
+    return pt, max(ct, int(u.get("total_tokens") or 0) - pt)
 
 
 class MockUpstream(Upstream):
@@ -276,11 +300,17 @@ def build_pool(s) -> UpstreamPool:
         return UpstreamPool(ups)
 
     ups["small"] = OpenAICompatUpstream("small", s.small_model, s.small_base_url, s.small_api_key,
-                                        s.small_price_in, s.small_price_out, s.request_timeout_s, breaker())
+                                        s.small_price_in, s.small_price_out,
+                                        s.small_timeout_s or s.request_timeout_s, breaker(),
+                                        s.small_extra_body, s.small_stream_usage)
     ups["large"] = OpenAICompatUpstream("large", s.large_model, s.large_base_url, s.large_api_key,
-                                        s.large_price_in, s.large_price_out, s.request_timeout_s, breaker())
+                                        s.large_price_in, s.large_price_out,
+                                        s.large_timeout_s or s.request_timeout_s, breaker(),
+                                        s.large_extra_body, s.large_stream_usage)
     if s.fallback_model and s.fallback_base_url:
         ups["fallback"] = OpenAICompatUpstream("fallback", s.fallback_model, s.fallback_base_url,
                                                s.fallback_api_key, s.fallback_price_in,
-                                               s.fallback_price_out, s.request_timeout_s, breaker())
+                                               s.fallback_price_out,
+                                               s.fallback_timeout_s or s.request_timeout_s, breaker(),
+                                               s.fallback_extra_body, s.fallback_stream_usage)
     return UpstreamPool(ups)

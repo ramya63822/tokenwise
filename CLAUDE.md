@@ -49,9 +49,9 @@ python -m bench.report
 ## Status (update as we go)
 - [x] Day 1–2: gateway, caches, guard, router, cascade, failover, guardrails, tracing, tests, bench harness, UI (built Dec 18 2026)
 - [ ] Accounts + keys: Groq, Upstash Redis, Qdrant Cloud, Langfuse, embeddings provider
-- [ ] Local run against real models
+- [x] Local run against real models (large model only verified directly: free tier allows 20 requests/day)
 - [ ] Deploy to Render, keep-warm secret set, live URL in README
-- [ ] Threshold sweep with the real embedder → set SEMANTIC_THRESHOLD
+- [x] Threshold sweep with the real embedder → SEMANTIC_THRESHOLD=0.92 (see README)
 - [ ] Oracle labels → trained router committed (`/health` shows router_mode=trained)
 - [ ] Baseline + gateway replay → README Results table
 - [ ] Locust load test
