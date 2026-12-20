@@ -103,7 +103,7 @@ class OpenAICompatUpstream(Upstream):
         try:
             r = await self._client.post("/chat/completions", json=payload)
         except httpx.HTTPError as e:
-            raise UpstreamError(f"{self.name}: transport error: {e}") from e
+            raise UpstreamError(f"{self.name}: transport error: {type(e).__name__} {e}") from e
         if r.status_code >= 400:
             raise UpstreamError(f"{self.name}: HTTP {r.status_code}: {r.text[:300]}", r.status_code,
                                 retriable=r.status_code in RETRIABLE_STATUS)
@@ -121,7 +121,7 @@ class OpenAICompatUpstream(Upstream):
                     if line:
                         yield (line + "\n\n").encode()
         except httpx.HTTPError as e:
-            raise UpstreamError(f"{self.name}: transport error: {e}") from e
+            raise UpstreamError(f"{self.name}: transport error: {type(e).__name__} {e}") from e
 
     async def aclose(self) -> None:
         await self._client.aclose()
@@ -300,14 +300,17 @@ def build_pool(s) -> UpstreamPool:
         return UpstreamPool(ups)
 
     ups["small"] = OpenAICompatUpstream("small", s.small_model, s.small_base_url, s.small_api_key,
-                                        s.small_price_in, s.small_price_out, s.request_timeout_s, breaker(),
+                                        s.small_price_in, s.small_price_out,
+                                        s.small_timeout_s or s.request_timeout_s, breaker(),
                                         s.small_extra_body, s.small_stream_usage)
     ups["large"] = OpenAICompatUpstream("large", s.large_model, s.large_base_url, s.large_api_key,
-                                        s.large_price_in, s.large_price_out, s.request_timeout_s, breaker(),
+                                        s.large_price_in, s.large_price_out,
+                                        s.large_timeout_s or s.request_timeout_s, breaker(),
                                         s.large_extra_body, s.large_stream_usage)
     if s.fallback_model and s.fallback_base_url:
         ups["fallback"] = OpenAICompatUpstream("fallback", s.fallback_model, s.fallback_base_url,
                                                s.fallback_api_key, s.fallback_price_in,
-                                               s.fallback_price_out, s.request_timeout_s, breaker(),
+                                               s.fallback_price_out,
+                                               s.fallback_timeout_s or s.request_timeout_s, breaker(),
                                                s.fallback_extra_body, s.fallback_stream_usage)
     return UpstreamPool(ups)

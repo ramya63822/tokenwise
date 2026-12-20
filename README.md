@@ -113,7 +113,7 @@ print(r.choices[0].message.content)
 | Exact cache, rate limits, budgets | Upstash Redis (free) |
 | Semantic cache | Qdrant Cloud free cluster (0.5 vCPU / 1 GB RAM / 4 GB disk) |
 | Tracing | Langfuse Cloud Hobby plan (OTLP endpoint) |
-| Models | any OpenAI-compatible API, e.g. Groq for both small and large |
+| Models | any OpenAI-compatible API, Gemini's free tier here (`gemini-3.5-flash-lite` small, `gemini-3.6-flash` large, `gemini-3.8-flash` fallback) |
 | Embeddings | any OpenAI-compatible `/embeddings` endpoint. Set `EMBEDDING_DIM` to the model's output size |
 
 1. Push this repo to GitHub.

@@ -8,18 +8,50 @@ services:
     envVars:
       - key: APP_ENV
         value: prod
+      # Prices: USD per 1M tokens, Google's paid list price (read 2026-12-18). From 2027-01-01 the LARGE and
+      # FALLBACK models cost 1.50 in / 7.50 out: update them then.
       - key: SMALL_MODEL
-        value: llama-3.1-8b-instant
+        value: gemini-3.5-flash-lite
       - key: SMALL_BASE_URL
-        value: https://api.groq.com/openai/v1
+        value: https://generativelanguage.googleapis.com/v1beta/openai
       - key: SMALL_API_KEY
         sync: false
+      - key: SMALL_PRICE_IN
+        value: "0.30"
+      - key: SMALL_PRICE_OUT
+        value: "2.50"
+      - key: SMALL_TIMEOUT_S
+        value: "15"
+      - key: SMALL_EXTRA_BODY
+        value: '{"reasoning_effort": "minimal"}'
       - key: LARGE_MODEL
-        value: llama-3.3-70b-versatile
+        value: gemini-3.6-flash
       - key: LARGE_BASE_URL
-        value: https://api.groq.com/openai/v1
+        value: https://generativelanguage.googleapis.com/v1beta/openai
       - key: LARGE_API_KEY
         sync: false
+      - key: LARGE_PRICE_IN
+        value: "0.75"
+      - key: LARGE_PRICE_OUT
+        value: "3.75"
+      - key: LARGE_TIMEOUT_S
+        value: "30"
+      - key: LARGE_EXTRA_BODY
+        value: '{"reasoning_effort": "low"}'
+      - key: FALLBACK_MODEL
+        value: gemini-3.8-flash
+      - key: FALLBACK_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai
+      - key: FALLBACK_API_KEY
+        sync: false
+      - key: FALLBACK_PRICE_IN
+        value: "0.75"
+      - key: FALLBACK_PRICE_OUT
+        value: "3.75"
+      - key: FALLBACK_TIMEOUT_S
+        value: "20"
+      - key: FALLBACK_EXTRA_BODY
+        value: '{"reasoning_effort": "low"}'
       - key: REDIS_URL
         sync: false
       - key: QDRANT_URL
@@ -29,15 +61,17 @@ services:
       - key: EMBEDDING_PROVIDER
         value: openai
       - key: EMBEDDING_BASE_URL
-        sync: false
+        value: https://generativelanguage.googleapis.com/v1beta/openai
       - key: EMBEDDING_API_KEY
         sync: false
       - key: EMBEDDING_MODEL
-        sync: false
+        value: gemini-embedding-2
       - key: EMBEDDING_DIM
-        sync: false
+        value: "3072"
       - key: SEMANTIC_THRESHOLD
         value: "0.92"
+      - key: MAX_OUTPUT_TOKENS  # includes thinking tokens
+        value: "4096"
       - key: GATEWAY_KEYS
         sync: false
       - key: ADMIN_KEY

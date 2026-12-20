@@ -91,3 +91,25 @@ def test_billed_usage_leaves_openai_style_usage_alone():
     assert billed_usage({"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}) == (10, 5)
     assert billed_usage({"prompt_tokens": 10, "completion_tokens": 5}) == (10, 5)
     assert billed_usage(None) == (0, 0)
+
+
+def test_timeouts_are_per_tier(monkeypatch):
+    monkeypatch.setenv("LARGE_TIMEOUT_S", "45")
+    monkeypatch.setenv("SMALL_TIMEOUT_S", "")  # blank -> REQUEST_TIMEOUT_S
+    s = make_settings(use_mock_provider=False, request_timeout_s=20, fallback_timeout_s=7,
+                      fallback_model="f", fallback_base_url="http://f")
+    ups = build_pool(s).upstreams
+    assert {n: u._client.timeout.read for n, u in ups.items()} == {"small": 20, "large": 45, "fallback": 7}
+
+
+@pytest.mark.asyncio
+async def test_timeout_fails_over_to_fallback(client_factory):
+    c, gw = await client_factory()
+
+    def too_slow(request):
+        raise httpx.ReadTimeout("", request=request)
+    large = OpenAICompatUpstream("large", "m", "http://up", "k", 1.0, 2.0, 5.0, CircuitBreaker(),
+                                 transport=httpx.MockTransport(too_slow))
+    gw.pool = UpstreamPool({"small": fake_upstream("small", []), "large": large, "fallback": fake_upstream("fallback", [])})
+    tw = (await c.post("/v1/chat/completions", json=chat("hi", model="tokenwise-large"))).json()["tokenwise"]
+    assert tw["served_by"] == "fallback" and tw["failovers"] == 1
