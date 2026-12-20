@@ -1,9 +1,11 @@
 """Replay a workload against a running TokenWise and record every response.
 
-    # 1) baseline: everything on the large model, cache bypassed
-    python -m bench.replay --mode baseline --url https://YOUR-APP.onrender.com --key $KEY --rpm 8
-    # 2) gateway: model=auto, caches on (start from an empty cache: pass --admin-key to flush)
-    python -m bench.replay --mode gateway --url https://YOUR-APP.onrender.com --key $KEY --admin-key $ADMIN --rpm 8
+    # 1) baseline: everything on the large model, cache bypassed. --unique sends each distinct prompt
+    #    once; bench.report weights it by how often the workload repeats it
+    python -m bench.replay --mode baseline --unique --key $KEY --rpm 8
+    # 2) gateway: model=auto, caches on (start from an empty cache: pass --admin-key to flush).
+    #    Always the full workload in order: cache hits depend on the repeats.
+    python -m bench.replay --mode gateway --key $KEY --admin-key $ADMIN --rpm 8
 
 Requests are sent in workload order with modest concurrency, so later paraphrases can hit
 entries written by earlier ones, the same as real traffic.
@@ -48,10 +50,21 @@ def load_previous(out: Path, rows: list[dict], run: dict) -> list[dict]:
     return kept
 
 
+def first_of_each_prompt(rows: list[dict]) -> list[dict]:
+    seen: dict[str, dict] = {}
+    for r in rows:
+        seen.setdefault(" ".join(r["prompt"].split()), r)
+    return list(seen.values())
+
+
 async def replay(c: httpx.AsyncClient, args: argparse.Namespace) -> bool:
     """Returns True when every selected row has a successful result."""
     with open(args.workload, encoding="utf-8") as f:
         rows = [json.loads(line) for line in f]
+    if args.unique:
+        if args.mode != "baseline":
+            raise SystemExit("--unique is for the baseline only: the gateway run needs the repeats to get cache hits.")
+        rows = first_of_each_prompt(rows)
     out = Path(args.out or f"bench/results/{args.mode}.jsonl")
     out.parent.mkdir(parents=True, exist_ok=True)
 
@@ -60,6 +73,9 @@ async def replay(c: httpx.AsyncClient, args: argparse.Namespace) -> bool:
     health = r.json()
     run = {"mode": args.mode, "mock": health["mock_provider"], "models": health["models"],
            "temperature": args.temperature, "max_tokens": args.max_tokens}
+    if args.mode == "gateway" and health["failover"] and not health["mock_provider"]:
+        raise SystemExit("The gateway has failover on. A throttled small model would be answered by the large one and "
+                         "cached, which distorts cost, routing and quality.\nStart it with TOKENWISE_PROFILE=bench.")
     previous = [] if args.fresh else load_previous(out, rows, run)
     tmp = out.with_suffix(".tmp")  # drop old error rows without risking the good ones
     tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in previous), encoding="utf-8")
@@ -134,12 +150,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--key", default="tw_dev_key")
     ap.add_argument("--admin-key", default="")
     ap.add_argument("--workload", default="bench/workload.jsonl")
+    ap.add_argument("--unique", action="store_true", help="baseline only: send each distinct prompt once")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--rpm", type=float, default=0, help="max requests per minute, retries included (0 = unlimited)")
     ap.add_argument("--backoff", type=float, default=5.0, help="first wait after a 429, doubled each time (max 60 s)")
     ap.add_argument("--temperature", type=float, default=0.0)
-    ap.add_argument("--max-tokens", type=int, default=300)
+    ap.add_argument("--max-tokens", type=int, default=2048, help="includes thinking tokens; same for both runs")
     ap.add_argument("--fresh", action="store_true", help="discard earlier results instead of resuming")
     ap.add_argument("--out", default="")
     return ap.parse_args(argv)

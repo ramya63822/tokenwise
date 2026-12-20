@@ -8,8 +8,8 @@ services:
     envVars:
       - key: APP_ENV
         value: prod
-      # Prices: USD per 1M tokens, Google's paid list price (read 2026-12-18). From 2027-01-01 the LARGE and
-      # FALLBACK models cost 1.50 in / 7.50 out: update them then.
+      # Prices: USD per 1M tokens, Google's paid list price (read 2026-12-18). From 2027-01-01 the LARGE
+      # model costs 1.50 in / 7.50 out: update it then.
       - key: SMALL_MODEL
         value: gemini-3.5-flash-lite
       - key: SMALL_BASE_URL
@@ -38,20 +38,22 @@ services:
         value: "30"
       - key: LARGE_EXTRA_BODY
         value: '{"reasoning_effort": "low"}'
+      # Another provider, so failover still works when all of Gemini is down or out of quota.
+      # Groq list price, https://console.groq.com/docs/models (read 2026-12-20).
       - key: FALLBACK_MODEL
-        value: gemini-3.8-flash
+        value: openai/gpt-oss-120b
       - key: FALLBACK_BASE_URL
-        value: https://generativelanguage.googleapis.com/v1beta/openai
-      - key: FALLBACK_API_KEY
+        value: https://api.groq.com/openai/v1
+      - key: GROQ_API_KEY
         sync: false
       - key: FALLBACK_PRICE_IN
-        value: "0.75"
+        value: "0.33"
       - key: FALLBACK_PRICE_OUT
-        value: "3.75"
+        value: "0.71"
       - key: FALLBACK_TIMEOUT_S
         value: "20"
       - key: FALLBACK_EXTRA_BODY
-        value: '{"reasoning_effort": "low"}'
+        value: '{"reasoning_effort": "low", "include_reasoning": false}'
       - key: REDIS_URL
         sync: false
       - key: QDRANT_URL

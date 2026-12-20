@@ -166,3 +166,18 @@ async def test_sweep_embeddings_back_off_and_resume(tmp_path):
     e = FlakyEmbedder([])
     await embed_all(e, ["a", "b", "c"], Pacer(), store)
     assert e.seen == []
+
+
+async def test_used_up_daily_quota_stops_at_once():
+    c, calls = scripted((502, {"error": {"code": "upstream_unavailable", "message":
+                         "small: HTTP 429: Rate limit reached for model `m` on requests per day (RPD): Limit 100"}}, {}))
+    with pytest.raises(RequestFailed) as e:
+        await post_chat(c, {}, Pacer())
+    assert e.value.fatal and len(calls) == 1
+
+
+async def test_gateway_replay_refuses_failover_on_real_models(tmp_path):
+    health = {"mock_provider": False, "models": {}, "failover": True, "semantic_entries": 0}
+    c, _ = scripted((200, health, {}))
+    with pytest.raises(SystemExit, match="TOKENWISE_PROFILE=bench"):
+        await replay(c, parse_args(["--mode", "gateway", "--workload", workload(tmp_path, 1), "--out", str(tmp_path / "o")]))

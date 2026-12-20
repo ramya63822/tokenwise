@@ -22,7 +22,7 @@ def main() -> None:
     ap.add_argument("--csv", default="bench/results/threshold_sweep.csv")
     ap.add_argument("--out", default="bench/results/threshold_sweep.png")
     ap.add_argument("--threshold", type=float, default=0.92, help="chosen threshold to mark")
-    ap.add_argument("--note", default="gemini-embedding-2, synthetic workload of 1,500 requests")
+    ap.add_argument("--note", default="gemini-embedding-2, synthetic workload of 1,560 requests")
     args = ap.parse_args()
     with open(args.csv, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
