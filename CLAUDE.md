@@ -22,7 +22,8 @@ pytest -q                            # must stay green (119+ tests)
 python -m scripts.live_check         # real models; --break-gemini = forced failover to Groq
 python -m bench.build_workload --n 1500
 python -m bench.sweep_threshold      # offline threshold sweep, embeddings only
-python -m scripts.label_with_oracle --prompts data/prompts.txt --gateway $URL --key $KEY
+python -m scripts.label_with_oracle --prompts data/router_prompts.jsonl --gateway $URL --key $KEY
+python -m scripts.review_labels       # show Ramya 20 random labels + judge agreement BEFORE training
 python -m scripts.train_router --data data/router_oracle.csv
 # replays: gateway started with TOKENWISE_PROFILE=bench (.env.bench on top of .env = Groq models, no failover)
 python -m bench.replay --mode baseline --unique --url $URL --key $KEY
@@ -52,10 +53,12 @@ python -m bench.report
 - [x] Day 1–2: gateway, caches, guard, router, cascade, failover, guardrails, tracing, tests, bench harness, UI (built Dec 18 2026)
 - [ ] Accounts + keys: Groq, Upstash Redis, Qdrant Cloud, Langfuse, embeddings provider
 - [x] Local run against real models (Gemini small + large through the gateway; large free tier: 20 requests/day)
-- [x] Two profiles: deployment = Gemini + Groq fallback, benchmark = Groq gpt-oss-20b/120b (.env.bench)
+- [x] Two profiles: deployment = Gemini, benchmark = Groq gpt-oss-20b/120b (.env.bench)
+- [ ] AFTER the gateway run: switch the demo fallback from gemini-3.8-flash back to gpt-oss-120b on Groq (render.yaml, .env, .env.example, test_profiles.py, README); until then the demo must not use the 100 Groq requests/day
 - [x] Live checks with the Groq key: bench profile + forced Gemini → Groq failover (2026-12-20)
 - [ ] Deploy to Render, keep-warm secret set, live URL in README
 - [x] Threshold sweep with the real embedder → SEMANTIC_THRESHOLD=0.92 (see README)
+- [x] 150 router prompts, separate from the benchmark (data/router_prompts.jsonl)
 - [ ] Oracle labels → trained router committed (`/health` shows router_mode=trained)
 - [ ] Baseline + gateway replay → README Results table
 - [ ] Locust load test

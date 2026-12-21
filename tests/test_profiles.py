@@ -59,15 +59,17 @@ def test_gemini_key_is_never_used_for_groq():
     assert (s.small_api_key, s.large_api_key) == ("groq-key", "gemini-key")
 
 
-def test_render_yaml_is_gemini_with_groq_fallback(monkeypatch):
+def test_render_yaml_does_not_use_groq_during_the_benchmark(monkeypatch):
+    """TEMPORARY, see render.yaml. After the gateway run: back to gpt-oss-120b on Groq."""
     env = yaml.safe_load((ROOT / "render.yaml").read_text(encoding="utf-8"))["services"][0]["envVars"]
     for e in env:
-        monkeypatch.setenv(e["key"], e.get("value") or {"GROQ_API_KEY": "groq-key"}.get(e["key"], ""))
+        monkeypatch.setenv(e["key"], e.get("value") or {"FALLBACK_API_KEY": "gemini-key"}.get(e["key"], ""))
     s = Settings(_env_file=None)
     assert (s.small_model, s.large_model) == ("gemini-3.5-flash-lite", "gemini-3.6-flash")
     assert s.large_extra_body == {"reasoning_effort": "low"}
-    assert (s.fallback_model, s.fallback_base_url, s.fallback_api_key) == ("openai/gpt-oss-120b", GROQ, "groq-key")
-    assert (s.fallback_price_in, s.fallback_price_out) == (0.33, 0.71) and s.failover_enabled
+    assert (s.fallback_model, s.fallback_base_url, s.fallback_api_key) == ("gemini-3.8-flash", GEMINI, "gemini-key")
+    assert (s.fallback_price_in, s.fallback_price_out) == (0.75, 3.75) and s.fallback_timeout_s == 20 and s.failover_enabled
+    assert "groq" not in json.dumps(env).lower()
 
 
 @pytest.mark.asyncio

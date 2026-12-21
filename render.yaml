@@ -38,22 +38,43 @@ services:
         value: "30"
       - key: LARGE_EXTRA_BODY
         value: '{"reasoning_effort": "low"}'
-      # Another provider, so failover still works when all of Gemini is down or out of quota.
-      # Groq list price, https://console.groq.com/docs/models (read 2026-12-20).
+      # TEMPORARY until the benchmark's gateway run is finished: Groq's 100 requests/day are per account, so demo
+      # failovers would use up the benchmark's quota. This fallback can't help when all of Gemini is down.
+      # SWITCH BACK afterwards: delete this block, uncomment the Groq block below and set GROQ_API_KEY in Render.
+      # Price: Google list price, 1.50 in / 7.50 out from 2027-01-01.
       - key: FALLBACK_MODEL
-        value: openai/gpt-oss-120b
+        value: gemini-3.8-flash
       - key: FALLBACK_BASE_URL
-        value: https://api.groq.com/openai/v1
-      - key: GROQ_API_KEY
+        value: https://generativelanguage.googleapis.com/v1beta/openai
+      - key: FALLBACK_API_KEY
         sync: false
       - key: FALLBACK_PRICE_IN
-        value: "0.33"
+        value: "0.75"
       - key: FALLBACK_PRICE_OUT
-        value: "0.71"
+        value: "3.75"
+      # This model is slow (2026-12-20: easy 14 s, hard 39 s and once over 45 s). Waiting longer mostly delays
+      # the small model's answer, so hard questions usually end up there.
       - key: FALLBACK_TIMEOUT_S
         value: "20"
       - key: FALLBACK_EXTRA_BODY
-        value: '{"reasoning_effort": "low", "include_reasoning": false}'
+        value: '{"reasoning_effort": "low"}'
+      # ---- Groq fallback ----
+      # Another provider, so failover still works when all of Gemini is down or out of quota.
+      # Groq list price, https://console.groq.com/docs/models (read 2026-12-20).
+      # - key: FALLBACK_MODEL
+      #   value: openai/gpt-oss-120b
+      # - key: FALLBACK_BASE_URL
+      #   value: https://api.groq.com/openai/v1
+      # - key: GROQ_API_KEY
+      #   sync: false
+      # - key: FALLBACK_PRICE_IN
+      #   value: "0.33"
+      # - key: FALLBACK_PRICE_OUT
+      #   value: "0.71"
+      # - key: FALLBACK_TIMEOUT_S
+      #   value: "20"
+      # - key: FALLBACK_EXTRA_BODY
+      #   value: '{"reasoning_effort": "low", "include_reasoning": false}'
       - key: REDIS_URL
         sync: false
       - key: QDRANT_URL

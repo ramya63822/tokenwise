@@ -6,3 +6,4 @@ __pycache__/
 .venv/
 bench/results/*.jsonl
 .vscode/
+data/*.answers.jsonl

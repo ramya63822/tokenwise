@@ -3,6 +3,7 @@
     python -m scripts.live_check                                  # deployment profile (.env)
     TOKENWISE_PROFILE=bench python -m scripts.live_check          # benchmark profile (.env + .env.bench)
     python -m scripts.live_check --break-gemini                   # forced Gemini -> Groq failover, 3 requests
+                                                                  # (needs a Groq fallback in .env)
 
 The gateway runs inside this process with empty in-memory caches, so neither a running server nor the
 Redis/Qdrant data is touched. --break-gemini points every Gemini URL (models and embeddings) at a closed
@@ -131,7 +132,10 @@ def main() -> None:
     if s.use_mock_provider:
         raise SystemExit("USE_MOCK_PROVIDER=true: this script checks real models.")
     if args.break_gemini:
-        print("Gemini made unreachable for:", ", ".join(break_gemini(s)) or "nothing (no Gemini URL in this profile)")
+        broken = break_gemini(s)
+        if "fallback" in broken or not s.fallback_model:
+            raise SystemExit("This profile has no fallback outside Gemini, so it can't survive a Gemini outage.")
+        print("Gemini made unreachable for:", ", ".join(broken))
     sys.exit(1 if asyncio.run(run(s, args.break_gemini)) else 0)
 
 

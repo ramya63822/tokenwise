@@ -12,7 +12,7 @@ Point any OpenAI SDK at TokenWise instead of the provider. It answers repeated a
 
 ## Results
 
-**Two setups, on purpose.** The benchmark numbers are measured on **Groq** (`gpt-oss-20b` small, `gpt-oss-120b` large, low reasoning effort). The live demo runs **Gemini** (`gemini-3.5-flash-lite` small, `gemini-3.6-flash` large) and fails over to `gpt-oss-120b` on Groq. The gateway code is the same, but these numbers do not describe the demo's models. The reason is the free tiers: Gemini allows 20 large-model requests a day and Groq 100, and a benchmark needs about 500.
+**Two setups, on purpose.** The benchmark numbers are measured on **Groq** (`gpt-oss-20b` small, `gpt-oss-120b` large, low reasoning effort). The live demo runs **Gemini** (`gemini-3.5-flash-lite` small, `gemini-3.6-flash` large) and falls back to `gemini-3.8-flash`. (While the benchmark runs, the demo stays off Groq so that it can't use up the quota; afterwards the fallback becomes `gpt-oss-120b` on Groq, which also covers a full Gemini outage. That failover is built and tested.) The gateway code is the same, but these numbers do not describe the demo's models. The reason is the free tiers: Gemini allows 20 large-model requests a day and Groq 100, and a benchmark needs about 500.
 
 > **Not measured yet.** The table gets filled from `bench/results/report.md`. Mock-provider numbers are fake and never go here.
 
@@ -115,7 +115,7 @@ print(r.choices[0].message.content)
 | Exact cache, rate limits, budgets | Upstash Redis (free) |
 | Semantic cache | Qdrant Cloud free cluster (0.5 vCPU / 1 GB RAM / 4 GB disk) |
 | Tracing | Langfuse Cloud Hobby plan (OTLP endpoint) |
-| Models | any OpenAI-compatible API. Here: Gemini's free tier (`gemini-3.5-flash-lite` small, `gemini-3.6-flash` large) with Groq's free `openai/gpt-oss-120b` as fallback, so a full Gemini outage is survivable |
+| Models | any OpenAI-compatible API. Here: Gemini's free tier (`gemini-3.5-flash-lite` small, `gemini-3.6-flash` large) with `gemini-3.8-flash` as fallback, later `openai/gpt-oss-120b` on Groq |
 | Embeddings | any OpenAI-compatible `/embeddings` endpoint. Set `EMBEDDING_DIM` to the model's output size |
 
 1. Push this repo to GitHub.
@@ -134,7 +134,7 @@ The benchmark runs on its own profile: `TOKENWISE_PROFILE=bench` reads `.env.ben
 cp .env.bench.example .env.bench                 # GROQ_API_KEY goes in .env or .env.bench
 TOKENWISE_PROFILE=bench python -m scripts.live_check    # 8 checks on the real models
 python -m scripts.live_check                             # the same on the deployment profile
-python -m scripts.live_check --break-gemini              # forced Gemini -> Groq failover
+python -m scripts.live_check --break-gemini              # forced Gemini -> Groq failover (needs the Groq fallback)
 TOKENWISE_PROFILE=bench uvicorn app.main:app             # the gateway the replays talk to
 
 # 0. Workload: 1,500 requests (Zipf-popular paraphrase groups + long tail + hard negatives)
@@ -146,10 +146,14 @@ python -m bench.build_workload --n 1500
 python -m bench.sweep_threshold --rpm 60        # hit rate vs false-hit rate, guard on/off
 python -m bench.plot_sweep                       # draws the chart above
 
-# 2. Train the router on ORACLE labels (small vs large answers judged by the large model)
-#    data/prompts.txt: one prompt per line, written separately. Never take them from the workload:
-#    the router would be tested on its own training data.
-python -m scripts.label_with_oracle --prompts data/prompts.txt --gateway $URL --key $KEY --rpm 8
+# 2. Train the router on ORACLE labels (is the small model's answer good enough?)
+#    data/router_prompts.jsonl: 150 prompts written separately. Never take them from the workload:
+#    the router would be tested on its own training data. ("expected" is the author's guess, never used.)
+#    44 have a known answer and are labelled by checking the small model's answer against it; the other 106
+#    are labelled by a judge that sees both answers in random order.
+#    Every answer is saved, so a run stopped by the daily quota resumes without repeating a call.
+python -m scripts.label_with_oracle --prompts data/router_prompts.jsonl --gateway $URL --key $KEY --rpm 8
+python -m scripts.review_labels                    # labels per method, judge accuracy, 20 random labels
 python -m scripts.train_router --data data/router_oracle.csv   # writes models/router.joblib + router_metrics.json
 # commit models/router.joblib and redeploy: /health shows router_mode=trained
 
