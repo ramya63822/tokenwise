@@ -19,6 +19,8 @@ pip install -r requirements-dev.txt
 cp .env.example .env                 # USE_MOCK_PROVIDER=true = no API keys needed
 uvicorn app.main:app --reload        # http://localhost:8000, /docs, /metrics, /health
 pytest -q                            # must stay green (119+ tests)
+python -m evals.run                  # offline cache evals, CI "evals" job; no API calls (EVALS.md)
+python -m evals.build_data           # rebuild evals/data from bench/results/embeddings.jsonl (no calls)
 python -m scripts.live_check         # real models; --break-gemini = forced failover to Groq
 python -m bench.build_workload --n 1500
 python -m bench.sweep_threshold      # offline threshold sweep, embeddings only
@@ -39,12 +41,12 @@ python -m bench.report
 - `app/router.py`: features, rule weights, trained-model loading
 - `app/providers.py`: OpenAICompatUpstream, MockUpstream (fault injection: `fail_next`, `json_valid`), CircuitBreaker, UpstreamPool
 - `app/guardrails.py`, `app/telemetry.py`, `app/embeddings.py`, `app/kv.py`, `app/config.py` (all settings via env vars)
-- `bench/`: workload, sweep, replay, report, locustfile · `scripts/`: router data + training · `tests/`
+- `bench/`: workload, sweep, replay, report, locustfile · `scripts/`: router data + training · `evals/`: offline evals + saved float16 embeddings · `tests/`
 
 ## Rules for you (Claude)
 1. **Never invent or estimate benchmark numbers.** Numbers from `USE_MOCK_PROVIDER=true` runs are fake and must never go into the README Results table or my resume. Only numbers from `bench/report.py` on real models count, always stated with the dataset size.
 2. `data/router_seed.csv` is template-generated; its ~100% accuracy is meaningless. Report router metrics only from oracle labels.
-3. Keep `pytest -q` green. Add a test for every behaviour change; use the mock provider for fault injection.
+3. Keep `pytest -q` green. Add a test for every behaviour change; use the mock provider for fault injection. Keep `python -m evals.run` green too; if a cache change moves a result on purpose, update the floor in evals/run.py and EVALS.md in the same PR and say why.
 4. Keep everything on free tiers: Render free web service (sleeps after 15 idle min, ephemeral disk, no free background workers), Upstash Redis, Qdrant Cloud free cluster (suspended after ~1 week unused), Langfuse Hobby (limited monthly units, so sample traces during load tests).
 5. Never commit secrets. `.env` is gitignored; production secrets live in Render env vars.
 6. Keep the API OpenAI-compatible: the `openai` Python SDK must work unchanged against `/v1`.
@@ -63,5 +65,7 @@ python -m bench.report
 - [x] 150 router prompts, separate from the benchmark (data/router_prompts.jsonl)
 - [ ] Oracle labels → trained router committed (`/health` shows router_mode=trained)
 - [ ] Baseline + gateway replay → README Results table
+- [x] Offline eval suite in CI (evals job: held-out conversions, hard negatives, paraphrase floor)
+- [ ] Router accuracy check in evals, after training on oracle labels
 - [ ] Locust load test
 - [ ] README polish: architecture diagram image, demo GIF, resume bullets

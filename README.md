@@ -40,6 +40,8 @@ Offline sweep with real `gemini-embedding-2` embeddings on the **synthetic** wor
 
 The new prompts (`bench/conversion_holdout.jsonl`) were written before the fix, but by the same author and only for the four unit pairs the guard covers. Zero wrong hits here does not mean zero in production.
 
+These checks run on every pull request as offline evals (saved embeddings, no API calls). A PR fails if a held-out or hard-negative prompt gets a wrong cached answer, or the paraphrase hit rate drops below its floor. Datasets, metrics and limitations: [EVALS.md](EVALS.md).
+
 ---
 
 ## Architecture
@@ -193,6 +195,7 @@ app/
   embeddings.py   hash (offline) and OpenAI-compatible embedders
   static/         playground UI
 bench/            workload builder, threshold sweep, replay, report, locustfile
+evals/            offline evals run in CI (saved embeddings, no API calls); see EVALS.md
 scripts/          seed data, oracle labelling, router training, live checks on real models
 .env.bench.example  benchmark profile (Groq models, no failover)
 tests/            pytest tests (unit + API, fault injection via the mock provider)

@@ -1,0 +1,1396 @@
+{
+ "held_out": [
+  {
+   "prompt": "9 centimeters equals how many inch?",
+   "group": "conv:9cm->inches"
+  },
+  {
+   "prompt": "75°F to °C",
+   "group": "conv:75fahrenheit->celsius"
+  },
+  {
+   "prompt": "I have a value of 40 inches, express it in centimeters.",
+   "group": "conv:40inches->cm"
+  },
+  {
+   "prompt": "How many inches are there in 9 cm?",
+   "group": "conv:9cm->inches"
+  },
+  {
+   "prompt": "What is the formula for converting km to miles?",
+   "group": "formula:km->miles"
+  },
+  {
+   "prompt": "Formula to go from kg to pounds",
+   "group": "formula:kg->pounds"
+  },
+  {
+   "prompt": "18°C to °F",
+   "group": "conv:18celsius->fahrenheit"
+  },
+  {
+   "prompt": "8 kilometers equals how many mi?",
+   "group": "conv:8km->miles"
+  },
+  {
+   "prompt": "Can you change 8 km into miles for me?",
+   "group": "conv:8km->miles"
+  },
+  {
+   "prompt": "Can you change 40 cm into inches for me?",
+   "group": "conv:40cm->inches"
+  },
+  {
+   "prompt": "I have a value of 75 celsius, express it in degrees fahrenheit.",
+   "group": "conv:75celsius->fahrenheit"
+  },
+  {
+   "prompt": "7lb to kilos",
+   "group": "conv:7pounds->kg"
+  },
+  {
+   "prompt": "I have a value of 65 kg, express it in lbs.",
+   "group": "conv:65kg->pounds"
+  },
+  {
+   "prompt": "Can you change 18 celsius into fahrenheit for me?",
+   "group": "conv:18celsius->fahrenheit"
+  },
+  {
+   "prompt": "How many cm are there in 40 inches?",
+   "group": "conv:40inches->cm"
+  },
+  {
+   "prompt": "18 degrees celsius equals what in degrees fahrenheit?",
+   "group": "conv:18celsius->fahrenheit"
+  },
+  {
+   "prompt": "65lb to kilos",
+   "group": "conv:65pounds->kg"
+  },
+  {
+   "prompt": "Can you change 9 cm into inches for me?",
+   "group": "conv:9cm->inches"
+  },
+  {
+   "prompt": "I have a value of 7 pounds, express it in kilograms.",
+   "group": "conv:7pounds->kg"
+  },
+  {
+   "prompt": "I have a value of 42 km, express it in mi.",
+   "group": "conv:42km->miles"
+  },
+  {
+   "prompt": "Can you change 42 km into miles for me?",
+   "group": "conv:42km->miles"
+  },
+  {
+   "prompt": "What is the formula for converting cm to inches?",
+   "group": "formula:cm->inches"
+  },
+  {
+   "prompt": "42 mi equals how many kilometers?",
+   "group": "conv:42miles->km"
+  },
+  {
+   "prompt": "75°C to °F",
+   "group": "conv:75celsius->fahrenheit"
+  },
+  {
+   "prompt": "42miles to kms",
+   "group": "conv:42miles->km"
+  },
+  {
+   "prompt": "How many miles are there in 8 km?",
+   "group": "conv:8km->miles"
+  },
+  {
+   "prompt": "75 degrees celsius equals what in degrees fahrenheit?",
+   "group": "conv:75celsius->fahrenheit"
+  },
+  {
+   "prompt": "Can you change 7 kg into pounds for me?",
+   "group": "conv:7kg->pounds"
+  },
+  {
+   "prompt": "Formula to go from miles to km",
+   "group": "formula:miles->km"
+  },
+  {
+   "prompt": "What temperature in celsius is 75 fahrenheit?",
+   "group": "conv:75fahrenheit->celsius"
+  },
+  {
+   "prompt": "7 kilograms equals how many lbs?",
+   "group": "conv:7kg->pounds"
+  },
+  {
+   "prompt": "What is the formula for converting fahrenheit to celsius?",
+   "group": "formula:fahrenheit->celsius"
+  },
+  {
+   "prompt": "I have a value of 18 fahrenheit, express it in degrees celsius.",
+   "group": "conv:18fahrenheit->celsius"
+  },
+  {
+   "prompt": "What is the formula for converting pounds to kg?",
+   "group": "formula:pounds->kg"
+  },
+  {
+   "prompt": "What is the formula for converting kg to pounds?",
+   "group": "formula:kg->pounds"
+  },
+  {
+   "prompt": "Can you change 7 pounds into kg for me?",
+   "group": "conv:7pounds->kg"
+  },
+  {
+   "prompt": "Formula to go from km to miles",
+   "group": "formula:km->miles"
+  },
+  {
+   "prompt": "Formula to go from inches to cm",
+   "group": "formula:inches->cm"
+  },
+  {
+   "prompt": "What temperature in fahrenheit is 75 celsius?",
+   "group": "conv:75celsius->fahrenheit"
+  },
+  {
+   "prompt": "How many kg are there in 7 pounds?",
+   "group": "conv:7pounds->kg"
+  },
+  {
+   "prompt": "42kms to miles",
+   "group": "conv:42km->miles"
+  },
+  {
+   "prompt": "Can you change 65 pounds into kg for me?",
+   "group": "conv:65pounds->kg"
+  },
+  {
+   "prompt": "8kms to miles",
+   "group": "conv:8km->miles"
+  },
+  {
+   "prompt": "How many inches are there in 40 cm?",
+   "group": "conv:40cm->inches"
+  },
+  {
+   "prompt": "Can you change 40 inches into cm for me?",
+   "group": "conv:40inches->cm"
+  },
+  {
+   "prompt": "18°F to °C",
+   "group": "conv:18fahrenheit->celsius"
+  },
+  {
+   "prompt": "9centimetres to in",
+   "group": "conv:9cm->inches"
+  },
+  {
+   "prompt": "What is the formula for converting miles to km?",
+   "group": "formula:miles->km"
+  },
+  {
+   "prompt": "40 centimeters equals how many inch?",
+   "group": "conv:40cm->inches"
+  },
+  {
+   "prompt": "65 lbs equals how many kilograms?",
+   "group": "conv:65pounds->kg"
+  },
+  {
+   "prompt": "Can you change 75 celsius into fahrenheit for me?",
+   "group": "conv:75celsius->fahrenheit"
+  },
+  {
+   "prompt": "Can you change 75 fahrenheit into celsius for me?",
+   "group": "conv:75fahrenheit->celsius"
+  },
+  {
+   "prompt": "I have a value of 75 fahrenheit, express it in degrees celsius.",
+   "group": "conv:75fahrenheit->celsius"
+  },
+  {
+   "prompt": "I have a value of 9 inches, express it in centimeters.",
+   "group": "conv:9inches->cm"
+  },
+  {
+   "prompt": "I have a value of 65 pounds, express it in kilograms.",
+   "group": "conv:65pounds->kg"
+  },
+  {
+   "prompt": "I have a value of 18 celsius, express it in degrees fahrenheit.",
+   "group": "conv:18celsius->fahrenheit"
+  },
+  {
+   "prompt": "65 kilograms equals how many lbs?",
+   "group": "conv:65kg->pounds"
+  },
+  {
+   "prompt": "Formula to go from cm to inches",
+   "group": "formula:cm->inches"
+  },
+  {
+   "prompt": "How many pounds are there in 65 kg?",
+   "group": "conv:65kg->pounds"
+  },
+  {
+   "prompt": "What is the formula for converting celsius to fahrenheit?",
+   "group": "formula:celsius->fahrenheit"
+  },
+  {
+   "prompt": "Can you change 65 kg into pounds for me?",
+   "group": "conv:65kg->pounds"
+  },
+  {
+   "prompt": "40centimetres to in",
+   "group": "conv:40cm->inches"
+  },
+  {
+   "prompt": "How many pounds are there in 7 kg?",
+   "group": "conv:7kg->pounds"
+  },
+  {
+   "prompt": "65kilos to lb",
+   "group": "conv:65kg->pounds"
+  },
+  {
+   "prompt": "How many km are there in 42 miles?",
+   "group": "conv:42miles->km"
+  },
+  {
+   "prompt": "Can you change 8 miles into km for me?",
+   "group": "conv:8miles->km"
+  },
+  {
+   "prompt": "9 in to centimetres",
+   "group": "conv:9inches->cm"
+  },
+  {
+   "prompt": "I have a value of 40 cm, express it in inch.",
+   "group": "conv:40cm->inches"
+  },
+  {
+   "prompt": "What is the formula for converting inches to cm?",
+   "group": "formula:inches->cm"
+  },
+  {
+   "prompt": "9 inch equals how many centimeters?",
+   "group": "conv:9inches->cm"
+  },
+  {
+   "prompt": "I have a value of 7 kg, express it in lbs.",
+   "group": "conv:7kg->pounds"
+  },
+  {
+   "prompt": "Can you change 42 miles into km for me?",
+   "group": "conv:42miles->km"
+  },
+  {
+   "prompt": "Can you change 9 inches into cm for me?",
+   "group": "conv:9inches->cm"
+  },
+  {
+   "prompt": "40 in to centimetres",
+   "group": "conv:40inches->cm"
+  },
+  {
+   "prompt": "18 degrees fahrenheit equals what in degrees celsius?",
+   "group": "conv:18fahrenheit->celsius"
+  },
+  {
+   "prompt": "Formula to go from fahrenheit to celsius",
+   "group": "formula:fahrenheit->celsius"
+  },
+  {
+   "prompt": "I have a value of 9 cm, express it in inch.",
+   "group": "conv:9cm->inches"
+  },
+  {
+   "prompt": "7 lbs equals how many kilograms?",
+   "group": "conv:7pounds->kg"
+  },
+  {
+   "prompt": "8miles to kms",
+   "group": "conv:8miles->km"
+  },
+  {
+   "prompt": "Can you change 18 fahrenheit into celsius for me?",
+   "group": "conv:18fahrenheit->celsius"
+  },
+  {
+   "prompt": "What temperature in celsius is 18 fahrenheit?",
+   "group": "conv:18fahrenheit->celsius"
+  },
+  {
+   "prompt": "42 kilometers equals how many mi?",
+   "group": "conv:42km->miles"
+  },
+  {
+   "prompt": "I have a value of 8 km, express it in mi.",
+   "group": "conv:8km->miles"
+  },
+  {
+   "prompt": "7kilos to lb",
+   "group": "conv:7kg->pounds"
+  },
+  {
+   "prompt": "75 degrees fahrenheit equals what in degrees celsius?",
+   "group": "conv:75fahrenheit->celsius"
+  },
+  {
+   "prompt": "How many km are there in 8 miles?",
+   "group": "conv:8miles->km"
+  },
+  {
+   "prompt": "How many cm are there in 9 inches?",
+   "group": "conv:9inches->cm"
+  },
+  {
+   "prompt": "Formula to go from pounds to kg",
+   "group": "formula:pounds->kg"
+  },
+  {
+   "prompt": "How many miles are there in 42 km?",
+   "group": "conv:42km->miles"
+  },
+  {
+   "prompt": "Formula to go from celsius to fahrenheit",
+   "group": "formula:celsius->fahrenheit"
+  },
+  {
+   "prompt": "I have a value of 8 miles, express it in kilometers.",
+   "group": "conv:8miles->km"
+  },
+  {
+   "prompt": "8 mi equals how many kilometers?",
+   "group": "conv:8miles->km"
+  },
+  {
+   "prompt": "40 inch equals how many centimeters?",
+   "group": "conv:40inches->cm"
+  },
+  {
+   "prompt": "What temperature in fahrenheit is 18 celsius?",
+   "group": "conv:18celsius->fahrenheit"
+  },
+  {
+   "prompt": "I have a value of 42 miles, express it in kilometers.",
+   "group": "conv:42miles->km"
+  },
+  {
+   "prompt": "How many kg are there in 65 pounds?",
+   "group": "conv:65pounds->kg"
+  }
+ ],
+ "hard_negatives": [
+  {
+   "prompt": "What is 5 miles in km?",
+   "group": "conv:5miles->km",
+   "negative_of": "conv:5km->miles"
+  },
+  {
+   "prompt": "30 fahrenheit in celsius?",
+   "group": "conv:30fahrenheit->celsius",
+   "negative_of": "conv:30celsius->fahrenheit"
+  },
+  {
+   "prompt": "biggest city in Vietnam",
+   "group": "largest:Vietnam",
+   "negative_of": "capital:Vietnam"
+  },
+  {
+   "prompt": "Which city in Switzerland has the biggest population?",
+   "group": "largest:Switzerland",
+   "negative_of": "capital:Switzerland"
+  },
+  {
+   "prompt": "Name the most populous city of Switzerland.",
+   "group": "largest:Switzerland",
+   "negative_of": "capital:Switzerland"
+  },
+  {
+   "prompt": "Convert 12 cm to inches.",
+   "group": "conv:12cm->inches",
+   "negative_of": "conv:12inches->cm"
+  },
+  {
+   "prompt": "5 miles in km?",
+   "group": "conv:5miles->km",
+   "negative_of": "conv:5km->miles"
+  },
+  {
+   "prompt": "biggest city in Nigeria",
+   "group": "largest:Nigeria",
+   "negative_of": "capital:Nigeria"
+  },
+  {
+   "prompt": "Which city in Australia has the biggest population?",
+   "group": "largest:Australia",
+   "negative_of": "capital:Australia"
+  },
+  {
+   "prompt": "biggest city in Brazil",
+   "group": "largest:Brazil",
+   "negative_of": "capital:Brazil"
+  },
+  {
+   "prompt": "How many km is 5 miles?",
+   "group": "conv:5miles->km",
+   "negative_of": "conv:5km->miles"
+  },
+  {
+   "prompt": "What is the largest city in Canada?",
+   "group": "largest:Canada",
+   "negative_of": "capital:Canada"
+  },
+  {
+   "prompt": "Name the most populous city of Australia.",
+   "group": "largest:Australia",
+   "negative_of": "capital:Australia"
+  },
+  {
+   "prompt": "biggest city in Switzerland",
+   "group": "largest:Switzerland",
+   "negative_of": "capital:Switzerland"
+  },
+  {
+   "prompt": "What is the largest city in Australia?",
+   "group": "largest:Australia",
+   "negative_of": "capital:Australia"
+  },
+  {
+   "prompt": "What is the largest city in Vietnam?",
+   "group": "largest:Vietnam",
+   "negative_of": "capital:Vietnam"
+  },
+  {
+   "prompt": "What is the largest city in India?",
+   "group": "largest:India",
+   "negative_of": "capital:India"
+  },
+  {
+   "prompt": "What is the largest city in Switzerland?",
+   "group": "largest:Switzerland",
+   "negative_of": "capital:Switzerland"
+  },
+  {
+   "prompt": "Which city in Pakistan has the biggest population?",
+   "group": "largest:Pakistan",
+   "negative_of": "capital:Pakistan"
+  },
+  {
+   "prompt": "Name the most populous city of Morocco.",
+   "group": "largest:Morocco",
+   "negative_of": "capital:Morocco"
+  },
+  {
+   "prompt": "Name the most populous city of India.",
+   "group": "largest:India",
+   "negative_of": "capital:India"
+  },
+  {
+   "prompt": "biggest city in United States",
+   "group": "largest:United States",
+   "negative_of": "capital:United States"
+  },
+  {
+   "prompt": "How many celsius is 30 fahrenheit?",
+   "group": "conv:30fahrenheit->celsius",
+   "negative_of": "conv:30celsius->fahrenheit"
+  },
+  {
+   "prompt": "biggest city in Canada",
+   "group": "largest:Canada",
+   "negative_of": "capital:Canada"
+  },
+  {
+   "prompt": "Which city in Turkey has the biggest population?",
+   "group": "largest:Turkey",
+   "negative_of": "capital:Turkey"
+  },
+  {
+   "prompt": "10 miles in km?",
+   "group": "conv:10miles->km",
+   "negative_of": "conv:10km->miles"
+  },
+  {
+   "prompt": "Name the most populous city of Vietnam.",
+   "group": "largest:Vietnam",
+   "negative_of": "capital:Vietnam"
+  },
+  {
+   "prompt": "biggest city in Morocco",
+   "group": "largest:Morocco",
+   "negative_of": "capital:Morocco"
+  },
+  {
+   "prompt": "Which city in Vietnam has the biggest population?",
+   "group": "largest:Vietnam",
+   "negative_of": "capital:Vietnam"
+  },
+  {
+   "prompt": "Which city in Nigeria has the biggest population?",
+   "group": "largest:Nigeria",
+   "negative_of": "capital:Nigeria"
+  },
+  {
+   "prompt": "Name the most populous city of Turkey.",
+   "group": "largest:Turkey",
+   "negative_of": "capital:Turkey"
+  },
+  {
+   "prompt": "Name the most populous city of Canada.",
+   "group": "largest:Canada",
+   "negative_of": "capital:Canada"
+  },
+  {
+   "prompt": "Name the most populous city of Nigeria.",
+   "group": "largest:Nigeria",
+   "negative_of": "capital:Nigeria"
+  },
+  {
+   "prompt": "Which city in Canada has the biggest population?",
+   "group": "largest:Canada",
+   "negative_of": "capital:Canada"
+  },
+  {
+   "prompt": "Which city in India has the biggest population?",
+   "group": "largest:India",
+   "negative_of": "capital:India"
+  },
+  {
+   "prompt": "What is the largest city in Nigeria?",
+   "group": "largest:Nigeria",
+   "negative_of": "capital:Nigeria"
+  },
+  {
+   "prompt": "What is the largest city in Turkey?",
+   "group": "largest:Turkey",
+   "negative_of": "capital:Turkey"
+  },
+  {
+   "prompt": "Which city in Brazil has the biggest population?",
+   "group": "largest:Brazil",
+   "negative_of": "capital:Brazil"
+  },
+  {
+   "prompt": "biggest city in India",
+   "group": "largest:India",
+   "negative_of": "capital:India"
+  },
+  {
+   "prompt": "Name the most populous city of Pakistan.",
+   "group": "largest:Pakistan",
+   "negative_of": "capital:Pakistan"
+  },
+  {
+   "prompt": "Convert 30 fahrenheit to celsius.",
+   "group": "conv:30fahrenheit->celsius",
+   "negative_of": "conv:30celsius->fahrenheit"
+  },
+  {
+   "prompt": "How many inches is 12 cm?",
+   "group": "conv:12cm->inches",
+   "negative_of": "conv:12inches->cm"
+  },
+  {
+   "prompt": "biggest city in Turkey",
+   "group": "largest:Turkey",
+   "negative_of": "capital:Turkey"
+  },
+  {
+   "prompt": "biggest city in Australia",
+   "group": "largest:Australia",
+   "negative_of": "capital:Australia"
+  },
+  {
+   "prompt": "What is 10 miles in km?",
+   "group": "conv:10miles->km",
+   "negative_of": "conv:10km->miles"
+  },
+  {
+   "prompt": "Which city in New Zealand has the biggest population?",
+   "group": "largest:New Zealand",
+   "negative_of": "capital:New Zealand"
+  },
+  {
+   "prompt": "Convert 5 miles to km.",
+   "group": "conv:5miles->km",
+   "negative_of": "conv:5km->miles"
+  },
+  {
+   "prompt": "Convert 100 celsius to fahrenheit.",
+   "group": "conv:100celsius->fahrenheit",
+   "negative_of": "conv:100fahrenheit->celsius"
+  },
+  {
+   "prompt": "What is 2 pounds in kg?",
+   "group": "conv:2pounds->kg",
+   "negative_of": "conv:2kg->pounds"
+  },
+  {
+   "prompt": "Convert 2 pounds to kg.",
+   "group": "conv:2pounds->kg",
+   "negative_of": "conv:2kg->pounds"
+  },
+  {
+   "prompt": "Which city in Morocco has the biggest population?",
+   "group": "largest:Morocco",
+   "negative_of": "capital:Morocco"
+  },
+  {
+   "prompt": "What is 100 celsius in fahrenheit?",
+   "group": "conv:100celsius->fahrenheit",
+   "negative_of": "conv:100fahrenheit->celsius"
+  },
+  {
+   "prompt": "Convert 10 miles to km.",
+   "group": "conv:10miles->km",
+   "negative_of": "conv:10km->miles"
+  },
+  {
+   "prompt": "Name the most populous city of Brazil.",
+   "group": "largest:Brazil",
+   "negative_of": "capital:Brazil"
+  },
+  {
+   "prompt": "2 pounds in kg?",
+   "group": "conv:2pounds->kg",
+   "negative_of": "conv:2kg->pounds"
+  },
+  {
+   "prompt": "What is the largest city in New Zealand?",
+   "group": "largest:New Zealand",
+   "negative_of": "capital:New Zealand"
+  }
+ ],
+ "counterparts": [
+  {
+   "prompt": "Which city is the capital of Australia?",
+   "group": "capital:Australia"
+  },
+  {
+   "prompt": "Australia's capital city is?",
+   "group": "capital:Australia"
+  },
+  {
+   "prompt": "Tell me the capital of Australia.",
+   "group": "capital:Australia"
+  },
+  {
+   "prompt": "capital of Australia",
+   "group": "capital:Australia"
+  },
+  {
+   "prompt": "Name the capital city of Australia.",
+   "group": "capital:Australia"
+  },
+  {
+   "prompt": "What is the capital of Australia?",
+   "group": "capital:Australia"
+  },
+  {
+   "prompt": "Name the capital city of Brazil.",
+   "group": "capital:Brazil"
+  },
+  {
+   "prompt": "Brazil's capital city is?",
+   "group": "capital:Brazil"
+  },
+  {
+   "prompt": "What is the capital of Brazil?",
+   "group": "capital:Brazil"
+  },
+  {
+   "prompt": "Tell me the capital of Brazil.",
+   "group": "capital:Brazil"
+  },
+  {
+   "prompt": "Which city is the capital of Brazil?",
+   "group": "capital:Brazil"
+  },
+  {
+   "prompt": "Which city is the capital of Canada?",
+   "group": "capital:Canada"
+  },
+  {
+   "prompt": "capital of Canada",
+   "group": "capital:Canada"
+  },
+  {
+   "prompt": "Tell me the capital of Canada.",
+   "group": "capital:Canada"
+  },
+  {
+   "prompt": "capital of India",
+   "group": "capital:India"
+  },
+  {
+   "prompt": "What is the capital of India?",
+   "group": "capital:India"
+  },
+  {
+   "prompt": "India's capital city is?",
+   "group": "capital:India"
+  },
+  {
+   "prompt": "Which city is the capital of India?",
+   "group": "capital:India"
+  },
+  {
+   "prompt": "Tell me the capital of India.",
+   "group": "capital:India"
+  },
+  {
+   "prompt": "Name the capital city of Morocco.",
+   "group": "capital:Morocco"
+  },
+  {
+   "prompt": "capital of Morocco",
+   "group": "capital:Morocco"
+  },
+  {
+   "prompt": "Tell me the capital of Morocco.",
+   "group": "capital:Morocco"
+  },
+  {
+   "prompt": "Which city is the capital of Morocco?",
+   "group": "capital:Morocco"
+  },
+  {
+   "prompt": "Morocco's capital city is?",
+   "group": "capital:Morocco"
+  },
+  {
+   "prompt": "What is the capital of Morocco?",
+   "group": "capital:Morocco"
+  },
+  {
+   "prompt": "New Zealand's capital city is?",
+   "group": "capital:New Zealand"
+  },
+  {
+   "prompt": "What is the capital of New Zealand?",
+   "group": "capital:New Zealand"
+  },
+  {
+   "prompt": "Tell me the capital of New Zealand.",
+   "group": "capital:New Zealand"
+  },
+  {
+   "prompt": "Name the capital city of New Zealand.",
+   "group": "capital:New Zealand"
+  },
+  {
+   "prompt": "Tell me the capital of Nigeria.",
+   "group": "capital:Nigeria"
+  },
+  {
+   "prompt": "Nigeria's capital city is?",
+   "group": "capital:Nigeria"
+  },
+  {
+   "prompt": "What is the capital of Nigeria?",
+   "group": "capital:Nigeria"
+  },
+  {
+   "prompt": "capital of Nigeria",
+   "group": "capital:Nigeria"
+  },
+  {
+   "prompt": "capital of Pakistan",
+   "group": "capital:Pakistan"
+  },
+  {
+   "prompt": "What is the capital of Pakistan?",
+   "group": "capital:Pakistan"
+  },
+  {
+   "prompt": "Tell me the capital of Pakistan.",
+   "group": "capital:Pakistan"
+  },
+  {
+   "prompt": "Name the capital city of Pakistan.",
+   "group": "capital:Pakistan"
+  },
+  {
+   "prompt": "Which city is the capital of Switzerland?",
+   "group": "capital:Switzerland"
+  },
+  {
+   "prompt": "What is the capital of Switzerland?",
+   "group": "capital:Switzerland"
+  },
+  {
+   "prompt": "Switzerland's capital city is?",
+   "group": "capital:Switzerland"
+  },
+  {
+   "prompt": "Tell me the capital of Switzerland.",
+   "group": "capital:Switzerland"
+  },
+  {
+   "prompt": "Name the capital city of Switzerland.",
+   "group": "capital:Switzerland"
+  },
+  {
+   "prompt": "capital of Switzerland",
+   "group": "capital:Switzerland"
+  },
+  {
+   "prompt": "Name the capital city of Turkey.",
+   "group": "capital:Turkey"
+  },
+  {
+   "prompt": "What is the capital of Turkey?",
+   "group": "capital:Turkey"
+  },
+  {
+   "prompt": "Turkey's capital city is?",
+   "group": "capital:Turkey"
+  },
+  {
+   "prompt": "capital of Turkey",
+   "group": "capital:Turkey"
+  },
+  {
+   "prompt": "Tell me the capital of Turkey.",
+   "group": "capital:Turkey"
+  },
+  {
+   "prompt": "Which city is the capital of United States?",
+   "group": "capital:United States"
+  },
+  {
+   "prompt": "United States's capital city is?",
+   "group": "capital:United States"
+  },
+  {
+   "prompt": "Name the capital city of United States.",
+   "group": "capital:United States"
+  },
+  {
+   "prompt": "What is the capital of United States?",
+   "group": "capital:United States"
+  },
+  {
+   "prompt": "capital of United States",
+   "group": "capital:United States"
+  },
+  {
+   "prompt": "Vietnam's capital city is?",
+   "group": "capital:Vietnam"
+  },
+  {
+   "prompt": "What is 100 fahrenheit in celsius?",
+   "group": "conv:100fahrenheit->celsius"
+  },
+  {
+   "prompt": "How many miles is 10 km?",
+   "group": "conv:10km->miles"
+  },
+  {
+   "prompt": "What is 10 km in miles?",
+   "group": "conv:10km->miles"
+  },
+  {
+   "prompt": "10 km in miles?",
+   "group": "conv:10km->miles"
+  },
+  {
+   "prompt": "What is 12 inches in cm?",
+   "group": "conv:12inches->cm"
+  },
+  {
+   "prompt": "Convert 12 inches to cm.",
+   "group": "conv:12inches->cm"
+  },
+  {
+   "prompt": "12 inches in cm?",
+   "group": "conv:12inches->cm"
+  },
+  {
+   "prompt": "What is 2 kg in pounds?",
+   "group": "conv:2kg->pounds"
+  },
+  {
+   "prompt": "Convert 2 kg to pounds.",
+   "group": "conv:2kg->pounds"
+  },
+  {
+   "prompt": "2 kg in pounds?",
+   "group": "conv:2kg->pounds"
+  },
+  {
+   "prompt": "How many pounds is 2 kg?",
+   "group": "conv:2kg->pounds"
+  },
+  {
+   "prompt": "30 celsius in fahrenheit?",
+   "group": "conv:30celsius->fahrenheit"
+  },
+  {
+   "prompt": "What is 30 celsius in fahrenheit?",
+   "group": "conv:30celsius->fahrenheit"
+  },
+  {
+   "prompt": "Convert 30 celsius to fahrenheit.",
+   "group": "conv:30celsius->fahrenheit"
+  },
+  {
+   "prompt": "5 km in miles?",
+   "group": "conv:5km->miles"
+  },
+  {
+   "prompt": "What is 5 km in miles?",
+   "group": "conv:5km->miles"
+  },
+  {
+   "prompt": "How many miles is 5 km?",
+   "group": "conv:5km->miles"
+  }
+ ],
+ "paraphrase_pairs": [
+  {
+   "stored": "Tell me the capital of Argentina.",
+   "query": "Name the capital city of Argentina.",
+   "group": "capital:Argentina",
+   "kind": "fact"
+  },
+  {
+   "stored": "capital of Australia",
+   "query": "Name the capital city of Australia.",
+   "group": "capital:Australia",
+   "kind": "fact"
+  },
+  {
+   "stored": "Brazil's capital city is?",
+   "query": "Which city is the capital of Brazil?",
+   "group": "capital:Brazil",
+   "kind": "fact"
+  },
+  {
+   "stored": "Which city is the capital of Canada?",
+   "query": "capital of Canada",
+   "group": "capital:Canada",
+   "kind": "fact"
+  },
+  {
+   "stored": "capital of Chile",
+   "query": "What is the capital of Chile?",
+   "group": "capital:Chile",
+   "kind": "fact"
+  },
+  {
+   "stored": "France's capital city is?",
+   "query": "Which city is the capital of France?",
+   "group": "capital:France",
+   "kind": "fact"
+  },
+  {
+   "stored": "Name the capital city of Germany.",
+   "query": "capital of Germany",
+   "group": "capital:Germany",
+   "kind": "fact"
+  },
+  {
+   "stored": "Ghana's capital city is?",
+   "query": "Name the capital city of Ghana.",
+   "group": "capital:Ghana",
+   "kind": "fact"
+  },
+  {
+   "stored": "What is the capital of India?",
+   "query": "India's capital city is?",
+   "group": "capital:India",
+   "kind": "fact"
+  },
+  {
+   "stored": "What is the capital of Indonesia?",
+   "query": "Name the capital city of Indonesia.",
+   "group": "capital:Indonesia",
+   "kind": "fact"
+  },
+  {
+   "stored": "Name the capital city of Italy.",
+   "query": "What is the capital of Italy?",
+   "group": "capital:Italy",
+   "kind": "fact"
+  },
+  {
+   "stored": "Which city is the capital of Japan?",
+   "query": "Name the capital city of Japan.",
+   "group": "capital:Japan",
+   "kind": "fact"
+  },
+  {
+   "stored": "capital of Kenya",
+   "query": "Name the capital city of Kenya.",
+   "group": "capital:Kenya",
+   "kind": "fact"
+  },
+  {
+   "stored": "Morocco's capital city is?",
+   "query": "What is the capital of Morocco?",
+   "group": "capital:Morocco",
+   "kind": "fact"
+  },
+  {
+   "stored": "New Zealand's capital city is?",
+   "query": "Tell me the capital of New Zealand.",
+   "group": "capital:New Zealand",
+   "kind": "fact"
+  },
+  {
+   "stored": "Nigeria's capital city is?",
+   "query": "capital of Nigeria",
+   "group": "capital:Nigeria",
+   "kind": "fact"
+  },
+  {
+   "stored": "Tell me the capital of Norway.",
+   "query": "Name the capital city of Norway.",
+   "group": "capital:Norway",
+   "kind": "fact"
+  },
+  {
+   "stored": "capital of Pakistan",
+   "query": "Name the capital city of Pakistan.",
+   "group": "capital:Pakistan",
+   "kind": "fact"
+  },
+  {
+   "stored": "Which city is the capital of Peru?",
+   "query": "Name the capital city of Peru.",
+   "group": "capital:Peru",
+   "kind": "fact"
+  },
+  {
+   "stored": "What is the capital of Portugal?",
+   "query": "capital of Portugal",
+   "group": "capital:Portugal",
+   "kind": "fact"
+  },
+  {
+   "stored": "What is the capital of Spain?",
+   "query": "Name the capital city of Spain.",
+   "group": "capital:Spain",
+   "kind": "fact"
+  },
+  {
+   "stored": "Tell me the capital of Switzerland.",
+   "query": "Name the capital city of Switzerland.",
+   "group": "capital:Switzerland",
+   "kind": "fact"
+  },
+  {
+   "stored": "Which city is the capital of Thailand?",
+   "query": "capital of Thailand",
+   "group": "capital:Thailand",
+   "kind": "fact"
+  },
+  {
+   "stored": "Turkey's capital city is?",
+   "query": "Tell me the capital of Turkey.",
+   "group": "capital:Turkey",
+   "kind": "fact"
+  },
+  {
+   "stored": "What is the capital of United States?",
+   "query": "capital of United States",
+   "group": "capital:United States",
+   "kind": "fact"
+  },
+  {
+   "stored": "Quick snippet: check if a string is a palindrome in Python",
+   "query": "How do I check if a string is a palindrome in Python?",
+   "group": "code:check if a string is a palindrome in Python",
+   "kind": "code"
+  },
+  {
+   "stored": "Quick snippet: count word frequencies in Python",
+   "query": "Code to count word frequencies in Python",
+   "group": "code:count word frequencies in Python",
+   "kind": "code"
+  },
+  {
+   "stored": "Show me how to merge two dictionaries in Python.",
+   "query": "How do I merge two dictionaries in Python?",
+   "group": "code:merge two dictionaries in Python",
+   "kind": "code"
+  },
+  {
+   "stored": "Show me how to read a CSV file with pandas.",
+   "query": "Quick snippet: read a CSV file with pandas",
+   "group": "code:read a CSV file with pandas",
+   "kind": "code"
+  },
+  {
+   "stored": "What's the best way to remove duplicates from a list in Python while keeping order?",
+   "query": "How do I remove duplicates from a list in Python while keeping order?",
+   "group": "code:remove duplicates from a list in Python while keeping order",
+   "kind": "code"
+  },
+  {
+   "stored": "Show me how to reverse a string in Python.",
+   "query": "Quick snippet: reverse a string in Python",
+   "group": "code:reverse a string in Python",
+   "kind": "code"
+  },
+  {
+   "stored": "Quick snippet: select the top 5 rows by salary in SQL",
+   "query": "Code to select the top 5 rows by salary in SQL",
+   "group": "code:select the top 5 rows by salary in SQL",
+   "kind": "code"
+  },
+  {
+   "stored": "What's the best way to sort a list of dicts by a key in Python?",
+   "query": "Quick snippet: sort a list of dicts by a key in Python",
+   "group": "code:sort a list of dicts by a key in Python",
+   "kind": "code"
+  },
+  {
+   "stored": "Convert 100 celsius to fahrenheit.",
+   "query": "What is 100 celsius in fahrenheit?",
+   "group": "conv:100celsius->fahrenheit",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "How many miles is 10 km?",
+   "query": "10 km in miles?",
+   "group": "conv:10km->miles",
+   "kind": "convert"
+  },
+  {
+   "stored": "10 miles in km?",
+   "query": "Convert 10 miles to km.",
+   "group": "conv:10miles->km",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "Convert 12 cm to inches.",
+   "query": "How many inches is 12 cm?",
+   "group": "conv:12cm->inches",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "Convert 12 inches to cm.",
+   "query": "12 inches in cm?",
+   "group": "conv:12inches->cm",
+   "kind": "convert"
+  },
+  {
+   "stored": "Convert 2 kg to pounds.",
+   "query": "2 kg in pounds?",
+   "group": "conv:2kg->pounds",
+   "kind": "convert"
+  },
+  {
+   "stored": "What is 2 pounds in kg?",
+   "query": "2 pounds in kg?",
+   "group": "conv:2pounds->kg",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "What is 30 celsius in fahrenheit?",
+   "query": "Convert 30 celsius to fahrenheit.",
+   "group": "conv:30celsius->fahrenheit",
+   "kind": "convert"
+  },
+  {
+   "stored": "30 fahrenheit in celsius?",
+   "query": "Convert 30 fahrenheit to celsius.",
+   "group": "conv:30fahrenheit->celsius",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "5 km in miles?",
+   "query": "What is 5 km in miles?",
+   "group": "conv:5km->miles",
+   "kind": "convert"
+  },
+  {
+   "stored": "5 miles in km?",
+   "query": "Convert 5 miles to km.",
+   "group": "conv:5miles->km",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "Explain Big-O notation in simple terms.",
+   "query": "Can you explain Big-O notation briefly?",
+   "group": "define:Big-O notation",
+   "kind": "explain"
+  },
+  {
+   "stored": "ELI5: CI/CD",
+   "query": "Can you explain CI/CD briefly?",
+   "group": "define:CI/CD",
+   "kind": "explain"
+  },
+  {
+   "stored": "ELI5: Docker",
+   "query": "Give me a simple explanation of Docker.",
+   "group": "define:Docker",
+   "kind": "explain"
+  },
+  {
+   "stored": "Explain Kafka in simple terms.",
+   "query": "Give me a simple explanation of Kafka.",
+   "group": "define:Kafka",
+   "kind": "explain"
+  },
+  {
+   "stored": "Briefly, what does OAuth 2.0 mean?",
+   "query": "ELI5: OAuth 2.0",
+   "group": "define:OAuth 2.0",
+   "kind": "explain"
+  },
+  {
+   "stored": "Briefly, what does TCP vs UDP mean?",
+   "query": "Give me a simple explanation of TCP vs UDP.",
+   "group": "define:TCP vs UDP",
+   "kind": "explain"
+  },
+  {
+   "stored": "Briefly, what does a REST API mean?",
+   "query": "ELI5: a REST API",
+   "group": "define:a REST API",
+   "kind": "explain"
+  },
+  {
+   "stored": "Can you explain a hash map briefly?",
+   "query": "Explain a hash map in simple terms.",
+   "group": "define:a hash map",
+   "kind": "explain"
+  },
+  {
+   "stored": "Explain a vector database in simple terms.",
+   "query": "Can you explain a vector database briefly?",
+   "group": "define:a vector database",
+   "kind": "explain"
+  },
+  {
+   "stored": "Give me a simple explanation of database indexing.",
+   "query": "Briefly, what does database indexing mean?",
+   "group": "define:database indexing",
+   "kind": "explain"
+  },
+  {
+   "stored": "Give me a simple explanation of eventual consistency.",
+   "query": "Explain eventual consistency in simple terms.",
+   "group": "define:eventual consistency",
+   "kind": "explain"
+  },
+  {
+   "stored": "Briefly, what does gradient descent mean?",
+   "query": "Explain gradient descent in simple terms.",
+   "group": "define:gradient descent",
+   "kind": "explain"
+  },
+  {
+   "stored": "Briefly, what does load balancing mean?",
+   "query": "Explain load balancing in simple terms.",
+   "group": "define:load balancing",
+   "kind": "explain"
+  },
+  {
+   "stored": "Can you explain overfitting briefly?",
+   "query": "Briefly, what does overfitting mean?",
+   "group": "define:overfitting",
+   "kind": "explain"
+  },
+  {
+   "stored": "Can you explain recursion briefly?",
+   "query": "Give me a simple explanation of recursion.",
+   "group": "define:recursion",
+   "kind": "explain"
+  },
+  {
+   "stored": "Can you explain the CAP theorem briefly?",
+   "query": "Give me a simple explanation of the CAP theorem.",
+   "group": "define:the CAP theorem",
+   "kind": "explain"
+  },
+  {
+   "stored": "ELI5: transformers in NLP",
+   "query": "Explain transformers in NLP in simple terms.",
+   "group": "define:transformers in NLP",
+   "kind": "explain"
+  },
+  {
+   "stored": "Briefly, what does unit testing mean?",
+   "query": "Explain unit testing in simple terms.",
+   "group": "define:unit testing",
+   "kind": "explain"
+  },
+  {
+   "stored": "Which city in Australia has the biggest population?",
+   "query": "What is the largest city in Australia?",
+   "group": "largest:Australia",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "biggest city in Brazil",
+   "query": "Which city in Brazil has the biggest population?",
+   "group": "largest:Brazil",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "What is the largest city in Canada?",
+   "query": "Name the most populous city of Canada.",
+   "group": "largest:Canada",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "Name the most populous city of India.",
+   "query": "biggest city in India",
+   "group": "largest:India",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "Name the most populous city of Morocco.",
+   "query": "Which city in Morocco has the biggest population?",
+   "group": "largest:Morocco",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "Which city in New Zealand has the biggest population?",
+   "query": "What is the largest city in New Zealand?",
+   "group": "largest:New Zealand",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "biggest city in Nigeria",
+   "query": "Which city in Nigeria has the biggest population?",
+   "group": "largest:Nigeria",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "Which city in Pakistan has the biggest population?",
+   "query": "Name the most populous city of Pakistan.",
+   "group": "largest:Pakistan",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "Name the most populous city of Switzerland.",
+   "query": "What is the largest city in Switzerland?",
+   "group": "largest:Switzerland",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "Name the most populous city of Turkey.",
+   "query": "What is the largest city in Turkey?",
+   "group": "largest:Turkey",
+   "kind": "hard_negative"
+  },
+  {
+   "stored": "biggest city in Vietnam",
+   "query": "What is the largest city in Vietnam?",
+   "group": "largest:Vietnam",
+   "kind": "hard_negative"
+  }
+ ]
+}
