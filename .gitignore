@@ -7,3 +7,4 @@ __pycache__/
 bench/results/*.jsonl
 .vscode/
 data/*.answers.jsonl
+bench/results/*.log
