@@ -8,3 +8,6 @@ bench/results/*.jsonl
 .vscode/
 data/*.answers.jsonl
 bench/results/*.log
+# Local only: notes for Claude Code, kept on the laptop, not in the public repo
+CLAUDE.md
+docs/CLAUDE_PROMPTS.md
