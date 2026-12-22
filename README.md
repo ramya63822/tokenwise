@@ -136,6 +136,8 @@ TOKENWISE_PROFILE=bench python -m scripts.live_check    # 8 checks on the real m
 python -m scripts.live_check                             # the same on the deployment profile
 python -m scripts.live_check --break-gemini              # forced Gemini -> Groq failover (needs the Groq fallback)
 TOKENWISE_PROFILE=bench uvicorn app.main:app             # the gateway the replays talk to
+# or let a script start that server and resume the replay until it is complete (Windows):
+#   powershell -ExecutionPolicy Bypass -File bench\run_until_done.ps1 [-Mode gateway]
 
 # 0. Workload: 1,500 requests (Zipf-popular paraphrase groups + long tail + hard negatives)
 #    + 60 hard prompts with computed answers (bench/hard_prompts.py)

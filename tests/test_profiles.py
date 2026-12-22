@@ -46,6 +46,17 @@ def test_bench_profile_overrides_models_but_keeps_the_rest(profile_dir, monkeypa
     assert set(build_pool(s).upstreams) == {"small", "large"}
 
 
+def test_profile_beats_env_vars_copied_from_dotenv(profile_dir, monkeypatch):
+    """VS Code's python.terminal.useEnvFile puts every .env line into the environment."""
+    for k, v in {"SMALL_MODEL": "gemini-3.5-flash-lite", "LARGE_MODEL": "gemini-3.6-flash", "FALLBACK_MODEL": "gemini-3.8-flash",
+                 "FAILOVER_ENABLED": "true", "LARGE_EXTRA_BODY": "{}", "TOKENWISE_PROFILE": "bench"}.items():
+        monkeypatch.setenv(k, v)
+    s = get_settings()
+    assert (s.small_model, s.large_model, s.fallback_model) == ("openai/gpt-oss-20b", "openai/gpt-oss-120b", "")
+    assert not s.failover_enabled and s.large_extra_body["reasoning_effort"] == "low"
+    assert s.small_api_key == "groq-key" and set(build_pool(s).upstreams) == {"small", "large"}
+
+
 def test_missing_profile_file_is_an_error(profile_dir, monkeypatch):
     monkeypatch.setenv("TOKENWISE_PROFILE", "bench")
     (profile_dir / ".env.bench").unlink()

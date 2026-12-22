@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Annotated, Any
 from urllib.parse import urlparse
 
+from dotenv import dotenv_values
 from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
@@ -156,11 +157,16 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     """TOKENWISE_PROFILE=bench reads .env.bench on top of .env. A missing profile file is an error:
-    silently running the deployment models would produce a benchmark of the wrong thing."""
+    silently running the deployment models would produce a benchmark of the wrong thing.
+
+    Every value in the profile file also beats environment variables. Normally an environment variable wins
+    over a file, but some tools copy .env into the environment (VS Code's "python.terminal.useEnvFile"), and
+    then .env's SMALL_MODEL=gemini... would quietly replace the profile's models."""
     profile = os.environ.get("TOKENWISE_PROFILE", "").strip()
     if not profile:
         return Settings()
     path = Path(f".env.{profile}")
     if not path.exists():
         raise RuntimeError(f"TOKENWISE_PROFILE={profile} but {path} does not exist (copy {path}.example)")
-    return Settings(_env_file=(".env", path))
+    pinned = {k.lower(): v for k, v in dotenv_values(path).items() if v is not None}
+    return Settings(_env_file=(".env", path), **pinned)

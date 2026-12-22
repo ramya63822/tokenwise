@@ -25,7 +25,9 @@ python -m bench.sweep_threshold      # offline threshold sweep, embeddings only
 python -m scripts.label_with_oracle --prompts data/router_prompts.jsonl --gateway $URL --key $KEY
 python -m scripts.review_labels       # show Ramya 20 random labels + judge agreement BEFORE training
 python -m scripts.train_router --data data/router_oracle.csv
-# replays: gateway started with TOKENWISE_PROFILE=bench (.env.bench on top of .env = Groq models, no failover)
+# replays: gateway started with TOKENWISE_PROFILE=bench (.env.bench on top of .env = Groq models, no failover;
+# .env.bench values beat env vars, because VS Code's useEnvFile copies .env into the environment)
+# bench\run_until_done.ps1 [-Mode gateway] = start that server + resume the replay every 30 min until done
 python -m bench.replay --mode baseline --unique --url $URL --key $KEY
 python -m bench.replay --mode gateway  --url $URL --key $KEY --admin-key $ADMIN
 python -m bench.report
