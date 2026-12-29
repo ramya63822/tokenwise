@@ -15,7 +15,7 @@ python -m scripts.live_check                             # the same on the deplo
 python -m scripts.live_check --break-gemini              # forced Gemini -> Groq failover (needs the Groq fallback)
 TOKENWISE_PROFILE=bench uvicorn app.main:app             # the gateway the replays talk to
 # or let a script start that server and resume the replay until it is complete (Windows):
-#   powershell -ExecutionPolicy Bypass -File bench\run_until_done.ps1 [-Mode gateway]
+#   powershell -ExecutionPolicy Bypass -File bench\run_until_done.ps1 [-Mode labels|gateway]   (labels = router labelling, below)
 
 # 0. Workload: 1,500 requests (Zipf-popular paraphrase groups + long tail + hard negatives)
 #    + 60 hard prompts with computed answers (bench/hard_prompts.py)
@@ -33,6 +33,7 @@ python -m bench.plot_sweep                       # draws the threshold chart (be
 #    are labelled by a judge that sees both answers in random order.
 #    Every answer is saved, so a run stopped by the daily quota resumes without repeating a call.
 python -m scripts.label_with_oracle --prompts data/router_prompts.jsonl --gateway $URL --key $KEY --rpm 8
+#   (Windows: bench\run_until_done.ps1 -Mode labels runs this until all 150 are labelled, resuming as the quota refills)
 python -m scripts.review_labels                    # labels per method, judge accuracy, 20 random labels
 python -m scripts.train_router --data data/router_oracle.csv   # writes models/router.joblib + router_metrics.json
 # commit models/router.joblib and redeploy: /health shows router_mode=trained

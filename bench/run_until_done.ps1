@@ -1,11 +1,13 @@
-# Runs a benchmark replay on the bench profile until it is complete, resuming as Groq's quota refills
-# (1 request per 14.4 min per model). Keep this window open; closing it or the laptop sleeping pauses the run,
-# and starting this script again resumes it. Nothing is ever started over: it never passes --fresh.
+# Runs a benchmark replay, or the router labelling, on the bench profile until it is complete, resuming as
+# Groq's quota refills (1 request per 14.4 min per model). Keep this window open; closing it or the laptop
+# sleeping pauses the run, and starting this script again resumes it. Nothing is ever started over: replays
+# never get --fresh, and labelling skips prompts already in data/router_oracle.csv and reuses saved answers.
 #
 #   powershell -ExecutionPolicy Bypass -File bench\run_until_done.ps1                  # baseline
+#   powershell -ExecutionPolicy Bypass -File bench\run_until_done.ps1 -Mode labels     # router labels (150 prompts)
 #   powershell -ExecutionPolicy Bypass -File bench\run_until_done.ps1 -Mode gateway    # gateway run (later)
 param(
-    [ValidateSet("baseline", "gateway")] [string]$Mode = "baseline",
+    [ValidateSet("baseline", "labels", "gateway")] [string]$Mode = "baseline",
     [string]$Key = "tw_dev_key",
     [int]$Port = 8010,
     [int]$WaitMinutes = 30
@@ -37,11 +39,22 @@ try {
     }
     Write-Host "Server OK: $models, failover off. Log: $log"
 
-    $replay = @("-m", "bench.replay", "--mode", $Mode, "--url", $url, "--key", $Key, "--rpm", "8")
-    if ($Mode -eq "baseline") { $replay += "--unique" }
+    if ($Mode -eq "labels") {
+        # Known-answer prompts are labelled by checking the small model's answer; the rest by a judge that
+        # sees both answers in random order. The audit (judge on known-answer prompts) is on by default.
+        $job = @("-m", "scripts.label_with_oracle", "--prompts", "data/router_prompts.jsonl",
+                 "--out", "data/router_oracle.csv", "--gateway", $url, "--key", $Key, "--rpm", "8")
+    } else {
+        $job = @("-m", "bench.replay", "--mode", $Mode, "--url", $url, "--key", $Key, "--rpm", "8")
+        if ($Mode -eq "baseline") { $job += "--unique" }
+    }
     while ($true) {
-        & $python @replay 2>&1 | Tee-Object -FilePath $log -Append
-        if ($LASTEXITCODE -eq 0) { Write-Host "$Mode COMPLETE"; break }
+        # In Windows PowerShell a line on stderr becomes an error, and "Stop" would end the loop on a warning.
+        $ErrorActionPreference = "Continue"
+        & $python @job 2>&1 | Tee-Object -FilePath $log -Append
+        $code = $LASTEXITCODE
+        $ErrorActionPreference = "Stop"
+        if ($code -eq 0) { Write-Host "$Mode COMPLETE"; break }
         if ($server.HasExited) { throw "The server stopped, see bench\results\server.log" }
         Write-Host "$(Get-Date -Format 'yyyy-MM-dd HH:mm') quota used up or errors; next try in $WaitMinutes min (Ctrl+C to stop)"
         Start-Sleep -Seconds (60 * $WaitMinutes)
