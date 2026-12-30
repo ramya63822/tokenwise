@@ -37,7 +37,12 @@ try {
     if ($health.profile -ne "bench" -or $health.failover -or $models -notmatch "gpt-oss") {
         throw "Wrong server settings: profile=$($health.profile) failover=$($health.failover) models=$models"
     }
-    Write-Host "Server OK: $models, failover off. Log: $log"
+    # The gateway run lasts days and its cache must survive a server restart: in-memory stores would
+    # lose every entry on restart and quietly lower the hit rates. (labels/baseline bypass the cache.)
+    if ($Mode -eq "gateway" -and ($health.kv_backend -ne "redis" -or -not $health.kv_ok -or $health.vector_backend -ne "qdrant")) {
+        throw "Gateway run needs Redis + Qdrant: kv=$($health.kv_backend) kv_ok=$($health.kv_ok) vector=$($health.vector_backend). Check REDIS_URL / QDRANT_URL in .env (and that no stale env var overrides them)."
+    }
+    Write-Host "Server OK: $models, failover off, kv=$($health.kv_backend), vector=$($health.vector_backend). Log: $log"
 
     if ($Mode -eq "labels") {
         # Known-answer prompts are labelled by checking the small model's answer; the rest by a judge that
