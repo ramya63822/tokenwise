@@ -301,3 +301,13 @@ async def test_check_answer(check, answer, said, ok):
 async def test_fractions_may_be_rounded():
     item = {"check": "number", "answer": "32/3", "approx": True}
     assert check_answer(item, "Answer: 10.67") and not check_answer(item, "Answer: 10.5")
+
+
+def test_run_until_done_labels_mode_resumes_labelling_on_the_router_prompts():
+    """bench/run_until_done.ps1 -Mode labels: the 150 separate router prompts, never the workload, never --fresh."""
+    ps1 = (Path(__file__).parent.parent / "bench" / "run_until_done.ps1").read_text(encoding="utf-8")
+    assert '"baseline", "labels", "gateway"' in ps1
+    labels = ps1[ps1.index('if ($Mode -eq "labels")'):ps1.index("} else {")]
+    assert "scripts.label_with_oracle" in labels and '"data/router_prompts.jsonl"' in labels
+    assert '"data/router_oracle.csv"' in labels and "--no-audit" not in labels
+    assert '"--fresh"' not in ps1 and "workload" not in labels
