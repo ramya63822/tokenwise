@@ -311,3 +311,14 @@ def test_run_until_done_labels_mode_resumes_labelling_on_the_router_prompts():
     assert "scripts.label_with_oracle" in labels and '"data/router_prompts.jsonl"' in labels
     assert '"data/router_oracle.csv"' in labels and "--no-audit" not in labels
     assert '"--fresh"' not in ps1 and "workload" not in labels
+
+
+def test_run_until_done_gateway_mode_refuses_in_memory_caches():
+    """The gateway run spans days: it must stop before replaying if Redis or Qdrant isn't in use,
+    because an in-memory cache would be wiped by any server restart and lower the hit rates."""
+    ps1 = (Path(__file__).parent.parent / "bench" / "run_until_done.ps1").read_text(encoding="utf-8")
+    check = ps1[ps1.index('if ($Mode -eq "gateway" -and'):]
+    check = check[:check.index("\n")]
+    assert '$health.kv_backend -ne "redis"' in check and "-not $health.kv_ok" in check
+    assert '$health.vector_backend -ne "qdrant"' in check
+    assert ps1.index('if ($Mode -eq "gateway" -and') < ps1.index("while ($true)")
