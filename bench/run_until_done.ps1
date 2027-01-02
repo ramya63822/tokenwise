@@ -42,7 +42,10 @@ try {
     if ($Mode -eq "gateway" -and ($health.kv_backend -ne "redis" -or -not $health.kv_ok -or $health.vector_backend -ne "qdrant")) {
         throw "Gateway run needs Redis + Qdrant: kv=$($health.kv_backend) kv_ok=$($health.kv_ok) vector=$($health.vector_backend). Check REDIS_URL / QDRANT_URL in .env (and that no stale env var overrides them)."
     }
-    Write-Host "Server OK: $models, failover off, kv=$($health.kv_backend), vector=$($health.vector_backend). Log: $log"
+    if ($Mode -eq "gateway" -and $health.router_mode -ne "trained") {
+        throw "Gateway run needs the trained router: router_mode=$($health.router_mode). Check models/router.joblib and ROUTER_MODEL_PATH in .env.bench."
+    }
+    Write-Host "Server OK: $models, failover off, router=$($health.router_mode)@$($health.router_threshold), kv=$($health.kv_backend), vector=$($health.vector_backend). Log: $log"
 
     if ($Mode -eq "labels") {
         # Known-answer prompts are labelled by checking the small model's answer; the rest by a judge that

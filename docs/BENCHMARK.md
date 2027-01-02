@@ -35,7 +35,10 @@ python -m bench.plot_sweep                       # draws the threshold chart (be
 python -m scripts.label_with_oracle --prompts data/router_prompts.jsonl --gateway $URL --key $KEY --rpm 8
 #   (Windows: bench\run_until_done.ps1 -Mode labels runs this until all 150 are labelled, resuming as the quota refills)
 python -m scripts.review_labels                    # labels per method, judge accuracy, 20 random labels
-python -m scripts.train_router --data data/router_oracle.csv   # writes models/router.joblib + router_metrics.json
+python -m scripts.train_router --data data/router_oracle.csv --exclude data/router_label_exclusions.csv
+#   out-of-fold CV (50x 5-fold) + bootstrap 95% CIs, rules router on the same labels, threshold table;
+#   writes models/router.joblib + router_metrics.json. Exclusions = labels with no routing signal, each with a reason.
+#   The bench profile pins ROUTER_THRESHOLD (.env.bench); -Mode gateway refuses to start unless router_mode=trained.
 # commit models/router.joblib and redeploy: /health shows router_mode=trained
 
 # 3. Replay. --rpm keeps under the provider's per-minute limit. A used-up daily quota stops the run (Groq refills 1 request per 14.4 min);

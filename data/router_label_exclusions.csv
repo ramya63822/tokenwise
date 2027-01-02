@@ -1,0 +1,5 @@
+prompt,label,reason
+"Write a bash one-liner that finds the 5 largest files under the current directory, handles spaces in names and prints sizes in human-readable form.",large,"judge: both answers unacceptable, so the large model would not have helped"
+"Design a URL shortener's storage for 5 billion links: choose the key scheme, estimate the disk space and explain how you avoid collisions.",large,judge: both answers unacceptable (the large one was also cut off at 2048 tokens)
+"Write exactly 50 words about the sea without using the letter ""a"".",large,"judge: both answers unacceptable, so the large model would not have helped"
+Design the retry and deduplication strategy for webhooks that we send to customers whose servers are often down for hours.,small,both answers cut off at 2048 tokens; the judge still called the cut-off small answer complete
