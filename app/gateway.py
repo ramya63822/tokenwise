@@ -396,7 +396,7 @@ class Gateway:
             "vector_backend": self.cache.store.backend, "embedder": self.embedder.name,
             # also keeps a free Qdrant Cloud cluster active when /health is pinged by the keep-warm job
             "semantic_entries": await self.cache.store.count(),
-            "router_mode": self.router.mode, "mock_provider": self.s.use_mock_provider,
+            "router_mode": self.router.mode, "router_threshold": self.router.threshold, "mock_provider": self.s.use_mock_provider,
             "breakers": self.pool.breaker_states(),
             "profile": self.s.tokenwise_profile or "default", "failover": self.pool.failover,
             "models": {n: u.model for n, u in self.pool.upstreams.items()},

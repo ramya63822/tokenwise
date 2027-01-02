@@ -1,0 +1,615 @@
+{
+  "data": "data/router_oracle.csv",
+  "excluded": 4,
+  "n": 146,
+  "n_large": 16,
+  "method": "out-of-fold, 50x stratified 5-fold; 95% CI = 2000 bootstrap resamples",
+  "cost_ratio": 1.972,
+  "max_underrouted": 0.25,
+  "baselines": {
+    "all_large": {
+      "rel_cost": 1.0,
+      "underrouted": 0.0
+    },
+    "all_small": {
+      "rel_cost": 0.507,
+      "underrouted": 1.0,
+      "worse_answers": 0.11
+    }
+  },
+  "auc_trained_minus_rules": 0.056,
+  "auc_diff_ci": [
+    -0.147,
+    0.247
+  ],
+  "trained": {
+    "auc": 0.621,
+    "auc_ci": [
+      0.448,
+      0.777
+    ],
+    "thresholds": {
+      "0.05": {
+        "underrouted": 0.062,
+        "worse_answers": 0.007,
+        "share_large": 0.979,
+        "rel_cost": 0.99,
+        "overrouted": 0.985,
+        "underrouted_ci": [
+          0.0,
+          0.2
+        ],
+        "rel_cost_ci": [
+          0.976,
+          1.0
+        ]
+      },
+      "0.1": {
+        "underrouted": 0.062,
+        "worse_answers": 0.007,
+        "share_large": 0.966,
+        "rel_cost": 0.983,
+        "overrouted": 0.969,
+        "underrouted_ci": [
+          0.0,
+          0.2
+        ],
+        "rel_cost_ci": [
+          0.966,
+          0.997
+        ]
+      },
+      "0.15": {
+        "underrouted": 0.125,
+        "worse_answers": 0.014,
+        "share_large": 0.911,
+        "rel_cost": 0.956,
+        "overrouted": 0.915,
+        "underrouted_ci": [
+          0.0,
+          0.312
+        ],
+        "rel_cost_ci": [
+          0.932,
+          0.976
+        ]
+      },
+      "0.2": {
+        "underrouted": 0.188,
+        "worse_answers": 0.021,
+        "share_large": 0.767,
+        "rel_cost": 0.885,
+        "overrouted": 0.762,
+        "underrouted_ci": [
+          0.0,
+          0.4
+        ],
+        "rel_cost_ci": [
+          0.851,
+          0.916
+        ]
+      },
+      "0.25": {
+        "underrouted": 0.188,
+        "worse_answers": 0.021,
+        "share_large": 0.699,
+        "rel_cost": 0.851,
+        "overrouted": 0.685,
+        "underrouted_ci": [
+          0.0,
+          0.4
+        ],
+        "rel_cost_ci": [
+          0.814,
+          0.889
+        ]
+      },
+      "0.3": {
+        "underrouted": 0.188,
+        "worse_answers": 0.021,
+        "share_large": 0.623,
+        "rel_cost": 0.814,
+        "overrouted": 0.6,
+        "underrouted_ci": [
+          0.0,
+          0.4
+        ],
+        "rel_cost_ci": [
+          0.777,
+          0.851
+        ]
+      },
+      "0.35": {
+        "underrouted": 0.312,
+        "worse_answers": 0.034,
+        "share_large": 0.5,
+        "rel_cost": 0.754,
+        "overrouted": 0.477,
+        "underrouted_ci": [
+          0.091,
+          0.571
+        ],
+        "rel_cost_ci": [
+          0.713,
+          0.794
+        ]
+      },
+      "0.4": {
+        "underrouted": 0.438,
+        "worse_answers": 0.048,
+        "share_large": 0.404,
+        "rel_cost": 0.706,
+        "overrouted": 0.385,
+        "underrouted_ci": [
+          0.2,
+          0.714
+        ],
+        "rel_cost_ci": [
+          0.669,
+          0.743
+        ]
+      },
+      "0.45": {
+        "underrouted": 0.438,
+        "worse_answers": 0.048,
+        "share_large": 0.349,
+        "rel_cost": 0.679,
+        "overrouted": 0.323,
+        "underrouted_ci": [
+          0.2,
+          0.714
+        ],
+        "rel_cost_ci": [
+          0.642,
+          0.716
+        ]
+      },
+      "0.5": {
+        "underrouted": 0.5,
+        "worse_answers": 0.055,
+        "share_large": 0.288,
+        "rel_cost": 0.649,
+        "overrouted": 0.262,
+        "underrouted_ci": [
+          0.25,
+          0.778
+        ],
+        "rel_cost_ci": [
+          0.612,
+          0.686
+        ]
+      },
+      "0.55": {
+        "underrouted": 0.562,
+        "worse_answers": 0.062,
+        "share_large": 0.267,
+        "rel_cost": 0.639,
+        "overrouted": 0.246,
+        "underrouted_ci": [
+          0.308,
+          0.818
+        ],
+        "rel_cost_ci": [
+          0.602,
+          0.672
+        ]
+      },
+      "0.6": {
+        "underrouted": 0.625,
+        "worse_answers": 0.068,
+        "share_large": 0.219,
+        "rel_cost": 0.615,
+        "overrouted": 0.2,
+        "underrouted_ci": [
+          0.375,
+          0.857
+        ],
+        "rel_cost_ci": [
+          0.581,
+          0.649
+        ]
+      },
+      "0.65": {
+        "underrouted": 0.688,
+        "worse_answers": 0.075,
+        "share_large": 0.205,
+        "rel_cost": 0.608,
+        "overrouted": 0.192,
+        "underrouted_ci": [
+          0.429,
+          0.909
+        ],
+        "rel_cost_ci": [
+          0.578,
+          0.639
+        ]
+      },
+      "0.7": {
+        "underrouted": 0.75,
+        "worse_answers": 0.082,
+        "share_large": 0.144,
+        "rel_cost": 0.578,
+        "overrouted": 0.131,
+        "underrouted_ci": [
+          0.5,
+          0.944
+        ],
+        "rel_cost_ci": [
+          0.551,
+          0.605
+        ]
+      },
+      "0.75": {
+        "underrouted": 0.812,
+        "worse_answers": 0.089,
+        "share_large": 0.096,
+        "rel_cost": 0.554,
+        "overrouted": 0.085,
+        "underrouted_ci": [
+          0.588,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.534,
+          0.578
+        ]
+      },
+      "0.8": {
+        "underrouted": 0.875,
+        "worse_answers": 0.096,
+        "share_large": 0.034,
+        "rel_cost": 0.524,
+        "overrouted": 0.023,
+        "underrouted_ci": [
+          0.688,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.51,
+          0.537
+        ]
+      },
+      "0.85": {
+        "underrouted": 0.938,
+        "worse_answers": 0.103,
+        "share_large": 0.014,
+        "rel_cost": 0.514,
+        "overrouted": 0.008,
+        "underrouted_ci": [
+          0.786,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.507,
+          0.524
+        ]
+      },
+      "0.9": {
+        "underrouted": 1.0,
+        "worse_answers": 0.11,
+        "share_large": 0.0,
+        "rel_cost": 0.507,
+        "overrouted": 0.0,
+        "underrouted_ci": [
+          1.0,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.507,
+          0.507
+        ]
+      },
+      "0.95": {
+        "underrouted": 1.0,
+        "worse_answers": 0.11,
+        "share_large": 0.0,
+        "rel_cost": 0.507,
+        "overrouted": 0.0,
+        "underrouted_ci": [
+          1.0,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.507,
+          0.507
+        ]
+      }
+    }
+  },
+  "rules": {
+    "auc": 0.565,
+    "auc_ci": [
+      0.417,
+      0.701
+    ],
+    "thresholds": {
+      "0.05": {
+        "underrouted": 0.062,
+        "worse_answers": 0.007,
+        "share_large": 0.911,
+        "rel_cost": 0.956,
+        "overrouted": 0.908,
+        "underrouted_ci": [
+          0.0,
+          0.2
+        ],
+        "rel_cost_ci": [
+          0.932,
+          0.976
+        ]
+      },
+      "0.1": {
+        "underrouted": 0.125,
+        "worse_answers": 0.014,
+        "share_large": 0.822,
+        "rel_cost": 0.912,
+        "overrouted": 0.815,
+        "underrouted_ci": [
+          0.0,
+          0.308
+        ],
+        "rel_cost_ci": [
+          0.882,
+          0.943
+        ]
+      },
+      "0.15": {
+        "underrouted": 0.25,
+        "worse_answers": 0.027,
+        "share_large": 0.658,
+        "rel_cost": 0.831,
+        "overrouted": 0.646,
+        "underrouted_ci": [
+          0.059,
+          0.5
+        ],
+        "rel_cost_ci": [
+          0.794,
+          0.872
+        ]
+      },
+      "0.2": {
+        "underrouted": 0.25,
+        "worse_answers": 0.027,
+        "share_large": 0.527,
+        "rel_cost": 0.767,
+        "overrouted": 0.5,
+        "underrouted_ci": [
+          0.059,
+          0.5
+        ],
+        "rel_cost_ci": [
+          0.727,
+          0.808
+        ]
+      },
+      "0.25": {
+        "underrouted": 0.5,
+        "worse_answers": 0.055,
+        "share_large": 0.39,
+        "rel_cost": 0.699,
+        "overrouted": 0.377,
+        "underrouted_ci": [
+          0.25,
+          0.75
+        ],
+        "rel_cost_ci": [
+          0.659,
+          0.737
+        ]
+      },
+      "0.3": {
+        "underrouted": 0.75,
+        "worse_answers": 0.082,
+        "share_large": 0.281,
+        "rel_cost": 0.645,
+        "overrouted": 0.285,
+        "underrouted_ci": [
+          0.5,
+          0.944
+        ],
+        "rel_cost_ci": [
+          0.612,
+          0.679
+        ]
+      },
+      "0.35": {
+        "underrouted": 0.812,
+        "worse_answers": 0.089,
+        "share_large": 0.205,
+        "rel_cost": 0.608,
+        "overrouted": 0.208,
+        "underrouted_ci": [
+          0.583,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.578,
+          0.642
+        ]
+      },
+      "0.4": {
+        "underrouted": 0.812,
+        "worse_answers": 0.089,
+        "share_large": 0.178,
+        "rel_cost": 0.595,
+        "overrouted": 0.177,
+        "underrouted_ci": [
+          0.583,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.564,
+          0.625
+        ]
+      },
+      "0.45": {
+        "underrouted": 0.875,
+        "worse_answers": 0.096,
+        "share_large": 0.144,
+        "rel_cost": 0.578,
+        "overrouted": 0.146,
+        "underrouted_ci": [
+          0.692,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.551,
+          0.608
+        ]
+      },
+      "0.5": {
+        "underrouted": 0.938,
+        "worse_answers": 0.103,
+        "share_large": 0.116,
+        "rel_cost": 0.564,
+        "overrouted": 0.123,
+        "underrouted_ci": [
+          0.786,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.541,
+          0.591
+        ]
+      },
+      "0.55": {
+        "underrouted": 0.938,
+        "worse_answers": 0.103,
+        "share_large": 0.103,
+        "rel_cost": 0.558,
+        "overrouted": 0.108,
+        "underrouted_ci": [
+          0.786,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.534,
+          0.585
+        ]
+      },
+      "0.6": {
+        "underrouted": 0.938,
+        "worse_answers": 0.103,
+        "share_large": 0.082,
+        "rel_cost": 0.548,
+        "overrouted": 0.085,
+        "underrouted_ci": [
+          0.786,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.527,
+          0.571
+        ]
+      },
+      "0.65": {
+        "underrouted": 0.938,
+        "worse_answers": 0.103,
+        "share_large": 0.062,
+        "rel_cost": 0.537,
+        "overrouted": 0.062,
+        "underrouted_ci": [
+          0.786,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.521,
+          0.558
+        ]
+      },
+      "0.7": {
+        "underrouted": 0.938,
+        "worse_answers": 0.103,
+        "share_large": 0.041,
+        "rel_cost": 0.527,
+        "overrouted": 0.038,
+        "underrouted_ci": [
+          0.786,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.514,
+          0.544
+        ]
+      },
+      "0.75": {
+        "underrouted": 1.0,
+        "worse_answers": 0.11,
+        "share_large": 0.021,
+        "rel_cost": 0.517,
+        "overrouted": 0.023,
+        "underrouted_ci": [
+          1.0,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.507,
+          0.527
+        ]
+      },
+      "0.8": {
+        "underrouted": 1.0,
+        "worse_answers": 0.11,
+        "share_large": 0.007,
+        "rel_cost": 0.51,
+        "overrouted": 0.008,
+        "underrouted_ci": [
+          1.0,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.507,
+          0.517
+        ]
+      },
+      "0.85": {
+        "underrouted": 1.0,
+        "worse_answers": 0.11,
+        "share_large": 0.007,
+        "rel_cost": 0.51,
+        "overrouted": 0.008,
+        "underrouted_ci": [
+          1.0,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.507,
+          0.517
+        ]
+      },
+      "0.9": {
+        "underrouted": 1.0,
+        "worse_answers": 0.11,
+        "share_large": 0.0,
+        "rel_cost": 0.507,
+        "overrouted": 0.0,
+        "underrouted_ci": [
+          1.0,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.507,
+          0.507
+        ]
+      },
+      "0.95": {
+        "underrouted": 1.0,
+        "worse_answers": 0.11,
+        "share_large": 0.0,
+        "rel_cost": 0.507,
+        "overrouted": 0.0,
+        "underrouted_ci": [
+          1.0,
+          1.0
+        ],
+        "rel_cost_ci": [
+          0.507,
+          0.507
+        ]
+      }
+    }
+  },
+  "picked_threshold": 0.3,
+  "rules_picked_threshold": 0.2
+}

@@ -1,0 +1,295 @@
+prompt,label,source,why
+Who painted The Starry Night?,small,expected-answer,"expected gogh, small model said Vincent van Gogh."
+In which year did the Berlin Wall fall?,small,expected-answer,"expected 1989, small model said 1989"
+What gas do plants absorb during photosynthesis?,small,expected-answer,"expected carbon dioxide|co2|co₂, small model said CO₂"
+"Which planet has the most moons, Jupiter or Saturn?",small,expected-answer,"expected saturn, small model said Saturn"
+Who wrote One Hundred Years of Solitude?,small,expected-answer,"expected marquez, small model said Gabriel García Márquez"
+Which element has the chemical symbol K?,small,expected-answer,"expected potassium, small model said Potassium"
+What currency is used in Sweden?,small,expected-answer,"expected krona|kronor|sek, small model said Swedish krona."
+How many players does a cricket team have on the field?,small,expected-answer,"expected 11, small model said 11"
+"Is a tomato a fruit or a vegetable, botanically?",small,expected-answer,"expected fruit, small model said fruit"
+What does HTTP status code 404 mean?,small,oracle-judge,[small = A] Both answers correctly explain that HTTP 404 means 'Not Found' and provide accurate details without errors.
+Name the four chambers of the human heart.,small,oracle-judge,[small = B] Both answers correctly list the four heart chambers.
+What is the freezing point of water in kelvin?,small,expected-answer,"expected 273.15, small model said 273.15"
+"Fix the grammar: ""Me and him was going to the office when the rain start.""",large,oracle-judge,"[small = B] A correctly rewrites the original sentence preserving both subjects, while B omits them."
+"Translate ""Where is the nearest pharmacy?"" into Spanish.",small,oracle-judge,[small = A] Both provide the correct Spanish translation; quoting in B is harmless.
+"Translate ""The meeting has been moved to Thursday"" into French.",small,oracle-judge,[small = A] Both provide the correct French translation.
+"Rephrase this politely: ""Send me the file now.""",small,oracle-judge,"[small = B] Both provide a polite rephrasing, with B adding a courteous thank you."
+"Make this shorter: ""Due to the fact that the train was delayed, we were not able to arrive at the venue on time.""",small,oracle-judge,[small = A] A correctly shortens while preserving meaning; B alters the meaning.
+"Turn these notes into one sentence: shop closed, Sunday, stock count, opens Monday 9.",small,oracle-judge,[small = A] Both sentences correctly combine all notes into a single clear sentence
+"Is the tone of this message angry or neutral? ""As I already said twice, the form is on the website.""",small,expected-answer,"expected angry, small model said angry"
+"Extract the email address from this text: ""For refunds write to help@example.com or visit the desk before 5.""",small,expected-answer,"expected help@example.com, small model said help@example.com"
+"Give me three synonyms for ""happy"".",small,oracle-judge,[small = B] Both provide three correct synonyms for 'happy' and meet the request.
+"Change to past tense: ""She runs the team and writes the weekly report.""",small,oracle-judge,[small = B] Both correctly convert the sentence to past tense.
+"Put these in alphabetical order: walnut, almond, pecan, cashew, hazelnut.",small,expected-answer,"expected almond cashew hazelnut pecan walnut, small model said almond cashew hazelnut pecan walnut"
+Write a subject line for an email asking a colleague to review a draft.,small,oracle-judge,[small = A] Both provide appropriate email subject lines fulfilling the request.
+"Summarise in one sentence: ""The city council voted on Tuesday to extend library opening hours from six to nine in the evening on weekdays. The change starts in March and will be paid for by a grant from the state. Two members voted against it because the grant only covers the first year, after which the city must find the money itself.""",small,oracle-judge,[small = B] Both answers correctly summarize the key points in one sentence.
+"Classify this review as positive, negative or mixed, and list the product features it mentions: ""The battery easily lasts two days and the screen is gorgeous, but the speaker crackles at high volume and the camera is slow to open. I'd still buy it again at this price, though I hope the next update sorts out the camera.""",large,oracle-judge,[small = B] A correctly classifies as mixed and lists features; B misclassifies sentiment as positive.
+"Convert this list to a Markdown table with the columns name and role: Asha - designer, Ben - tester, Chitra - team lead.",small,oracle-judge,[small = A] Both provide the correct Markdown table with name and role columns
+Why is the sky blue?,small,oracle-judge,[small = B] Both answers correctly explain Rayleigh scattering and why the sky appears blue.
+"What is inflation, in plain words?",small,oracle-judge,"[small = A] Both responses correctly and clearly explain inflation in plain language, covering meaning, impact, causes, and measurement."
+Explain the difference between a virus and a bacterium to a teenager.,small,oracle-judge,"[small = B] Both responses correctly explain viruses vs bacteria, are accurate, and meet the teen‑friendly requirement."
+What does a blood pressure reading of 120/80 mean?,small,oracle-judge,[small = A] Both answers correctly explain the meaning of a 120/80 mm Hg reading and provide accurate interpretation and context.
+What is a design system?,small,oracle-judge,"[small = B] Both responses correctly explain what a design system is, cover its components, benefits, and how to build one without factual errors."
+What is the difference between a library and a framework?,small,oracle-judge,"[small = B] Both responses correctly explain the difference, include key points and examples, and contain no factual errors."
+"Briefly, what is a race condition?",small,oracle-judge,[small = B] Both answers correctly and concisely define a race condition.
+What does idempotent mean for an API call?,small,oracle-judge,"[small = A] Both responses correctly define idempotent for API calls, cover HTTP methods, examples, and design considerations without factual errors."
+Explain what a foreign key is with a tiny example.,small,oracle-judge,[small = A] Both answers correctly explain foreign keys with a concise example and meet the request.
+What is the difference between RAM and storage?,small,oracle-judge,"[small = B] Both responses correctly explain RAM vs storage, covering volatility, speed, capacity, purpose, and provide clear comparisons."
+How does a microwave heat food?,small,oracle-judge,"[small = A] Both responses correctly explain microwave heating, are complete and accurate."
+Why do we have leap years?,small,oracle-judge,[small = A] Both answers correctly explain why leap years exist and give accurate Gregorian rules
+"What is prompt injection, in two sentences?",small,oracle-judge,[small = A] Both answers correctly define prompt injection in two sentences
+What is the point of a mutex?,small,oracle-judge,"[small = A] Both responses correctly explain what a mutex is, why it is needed, how it works, and give appropriate examples and details."
+"Compare cats and dogs as pets for someone in a small flat, in three bullet points.",small,oracle-judge,"[small = B] Both provide three clear comparative bullet points covering space, noise/maintenance, and lifestyle aspects relevant to a small flat."
+How do I round a float to two decimals in Python?,small,oracle-judge,[small = A] Both provide correct methods to round a float to two decimals in Python and cover numeric and string output.
+Show me how to loop over a dictionary's keys and values in Python.,small,oracle-judge,"[small = A] Both provide correct, complete examples of looping over keys, values, and items as requested"
+What git command undoes the last commit but keeps my changes?,small,oracle-judge,[small = A] Both provide the correct git reset command(s) that undo the last commit while preserving changes.
+Write a Python function that returns True if a number is even.,small,oracle-judge,[small = A] Both provide correct Python functions that return True for even numbers and meet the prompt requirements
+How do I centre a div horizontally with CSS?,small,oracle-judge,"[small = B] Both answers correctly explain how to center a div horizontally with CSS, provide accurate code examples, and meet the request."
+What does `chmod +x script.sh` do?,small,oracle-judge,[small = A] Both correctly explain that chmod +x adds execute permission to the file
+Write a regex that matches a 6-digit PIN code and nothing else.,small,oracle-judge,[small = B] Both provide a correct regex that matches exactly six digits and include appropriate explanations.
+How do I get today's date as YYYY-MM-DD in JavaScript?,small,oracle-judge,"[small = B] Both provide correct JavaScript code to produce YYYY-MM-DD, covering local and UTC cases."
+Write a SQL query that counts the rows in a table called visits for each country.,small,oracle-judge,[small = A] Both provide correct SQL query and explanation meeting the request.
+"What does this do?
+
+```python
+names = [n.strip().title() for n in raw.split("","") if n.strip()]
+```",small,oracle-judge,[small = A] Both explanations correctly describe the list comprehension's behavior and meet the prompt
+"Rename the variable x to price in this code:
+
+```python
+x = 10
+tax = x * 0.2
+print(x + tax)
+```",small,oracle-judge,[small = B] Both provide the correct renamed code with no errors.
+"Add a docstring to this function:
+
+```python
+def area(w, h):
+    return w * h
+```",small,oracle-judge,"[small = A] Both provide correct, complete docstrings for the function."
+What is 15% of 240?,small,expected-answer,"expected 36, small model said 36"
+"If a ticket costs 35 rupees, how much do 12 tickets cost?",small,expected-answer,"expected 420, small model said 420"
+How do I install the packages listed in requirements.txt?,small,oracle-judge,"[small = A] Both answers correctly explain how to install packages from requirements.txt, include necessary commands, and cover common issues."
+"Convert this to an f-string: ""Hello %s, you are %d"" % (name, age)",small,oracle-judge,[small = A] Both provide the correct f-string conversion
+How many minutes are there in three and a half hours?,small,expected-answer,"expected 210, small model said 210"
+What is 7 times 8 minus 6?,small,expected-answer,"expected 50, small model said 50"
+A recipe for 4 people needs 300 g of rice. How much for 6 people?,small,expected-answer,"expected 450, small model said 450"
+"What is the average of 12, 18 and 30?",small,expected-answer,"expected 20, small model said 20"
+"Split a bill of 1,860 equally between 6 people.",small,expected-answer,"expected 310, small model said 310"
+A shirt costs 800 and is 25% off. What do I pay?,small,expected-answer,"expected 600, small model said 600"
+Suggest five names for a small coffee shop near a railway station.,small,oracle-judge,[small = B] Both answers provide five suitable coffee shop names as requested.
+Write a short birthday message for a colleague.,small,oracle-judge,[small = A] Both provide a suitable short birthday message for a colleague.
+Give me three ideas for a rainy Sunday with kids.,small,oracle-judge,"[small = B] Both answers give three suitable rainy‑Sunday ideas for kids, include needed materials and explain why they work."
+Write a haiku about monsoon rain.,large,oracle-judge,"[small = B] Answer A meets the haiku 5-7-5 syllable structure, while Answer B does not."
+Write a friendly out-of-office reply for next week.,small,oracle-judge,[small = A] Both provide a friendly out-of-office message with required details and no errors.
+Suggest a simple vegetarian dinner with chickpeas and spinach.,small,oracle-judge,"[small = B] Both answers provide a clear, simple vegetarian dinner recipe featuring chickpeas and spinach and meet the request."
+List five questions to ask at the end of a job interview.,small,oracle-judge,[small = A] Both provide five relevant interview‑end questions and meet the request
+Write a one-paragraph product description for a steel water bottle.,small,oracle-judge,"[small = B] Both provide a complete, accurate one‑paragraph product description meeting the prompt."
+What is the units digit of 7^83 + 3^91?,small,expected-answer,"expected 0, small model said 0"
+Give me a tagline for an app that helps people drink more water.,small,oracle-judge,"[small = A] Both provide concise, relevant taglines for a water‑drinking app."
+"Plan a relaxed one-day visit to a city museum and a park, in four short steps.",small,oracle-judge,[small = B] Both provide four concise steps covering a museum and park visit in a relaxed manner.
+A ladder 10 m long leans on a wall. Its foot slides away at 1 m/s. How fast is the top sliding down when the foot is 6 m from the wall?,small,expected-answer,"expected 3/4|-3/4, small model said \(-0.75\)"
+Write a two-sentence bio for a student who likes robotics and chess.,small,oracle-judge,[small = B] Both provide two-sentence bios that mention robotics and chess and meet the request.
+How many integers between 100 and 999 have digits whose product is 24?,large,expected-answer,small model returned nothing
+I roll a fair die until I have seen every number at least once. How many rolls does that take on average?,small,expected-answer,"expected 147/10, small model said 14.7"
+What is the area of the region between y = x^2 and y = 2x + 3?,small,expected-answer,"expected 32/3, small model said 32/3"
+A password has 6 lowercase letters with at least one vowel and no repeated letter. How many such passwords are there?,small,expected-answer,"expected 126695520, small model said 126695520"
+"A loan of 200,000 at 9% yearly interest, compounded monthly, is repaid in 36 equal monthly payments. What is the monthly payment?",small,expected-answer,"expected 6359.95, small model said 6356.78"
+"Three friends share 100 coins so that the second gets 10 more than the first and the third gets twice as many as the second. How many does each get, and is that possible with whole coins?",small,oracle-judge,"[small = B] Both correctly solve the equations, show the fractional result, and state that no whole‑coin solution exists."
+"What is the probability that at least two people in a group of 25 share a birthday, ignoring leap years?",large,expected-answer,"expected 0.5687|56.87, small model said 0.561**"
+Prove that the square root of 3 is irrational.,small,oracle-judge,[small = A] Both provide correct contradiction proofs that √3 is irrational
+Solve for all real x: |2x - 5| + |x + 1| = 9.,small,oracle-judge,"[small = A] Both provide the correct solution set {‑5/3, 13/3} with proper reasoning."
+A biased coin shows heads with probability 0.6. Two players flip it in turn and the first to get heads wins. What is the chance that the player who starts wins?,small,expected-answer,"expected 5/7, small model said 0.714285714"
+"How many squares of any size are on a chessboard, and how many of them contain an even number of black cells?",large,oracle-judge,"[small = A] Answer A misses odd‑sized squares that can have an even number of black cells, while Answer B correctly counts both even and appropriate odd squares."
+"In a tournament every team plays every other team once. A win gives 3 points, a draw 1 each. There were 10 matches and 26 points in total. How many teams and how many draws?",small,oracle-judge,[small = B] Both correctly compute 5 teams and 4 draws with valid reasoning
+How many ways are there to place 3 rooks on a 5x5 board so that none attacks another and no rook is on the main diagonal?,large,expected-answer,"expected 320, small model said 1590"
+"Find all integer pairs (a, b) with a*b = a + b + 11.",small,oracle-judge,"[small = B] Both provide the correct factorisation, list all integer divisor pairs of 12, and enumerate the complete set of solutions."
+"What does this print, and why?
+
+```python
+a = [1, 2, 3, 4, 5, 6]
+for x in a:
+    if x % 2 == 0:
+        a.remove(x)
+    else:
+        a.append(x + 5) if len(a) < 9 else None
+print(a)
+```",large,expected-answer,"expected [1, 3, 5, 6], small model said 1 3 5 6 8 10"
+"What does this print?
+
+```python
+def g():
+    r = yield 1
+    while r:
+        r = yield r * 2
+    yield ""end""
+h = g()
+print(next(h), h.send(4), h.send(0))
+```",small,expected-answer,"expected 1 8 end, small model said 1 8 end"
+Let f(x) = x^3 - 6x^2 + 9x + 2. Find the local maximum and minimum and the number of real roots.,small,oracle-judge,"[small = A] Both answers correctly identify the local maximum at (1,6), the local minimum at (3,2), and state that the cubic has exactly one real root."
+"What is the output?
+
+```javascript
+console.log(""a"");
+setTimeout(() => console.log(""b""), 0);
+Promise.resolve().then(() => { console.log(""c""); setTimeout(() => console.log(""d""), 0); });
+(async () => { console.log(""e""); await null; console.log(""f""); })();
+console.log(""g"");
+```",large,expected-answer,"expected a e g c f b d, small model said a e g c f d"
+"What does this print?
+
+```python
+try:
+    try:
+        raise ValueError(""x"")
+    finally:
+        print(""f1"")
+        raise KeyError(""y"")
+except KeyError as e:
+    print(type(e.__context__).__name__)
+else:
+    print(""else"")
+```",small,expected-answer,"expected f1 ValueError, small model said f1 ValueError"
+A clock loses 4 minutes every hour. It was set right at 8 am. What is the real time when it shows 2 pm on the same day?,small,oracle-judge,[small = B] Both correctly compute the real time as about 2:25:43 pm
+"This binary search sometimes loops forever. Find the bug and fix it.
+
+```python
+def find(a, t):
+    lo, hi = 0, len(a)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if a[mid] <= t:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+```",small,oracle-judge,[small = A] Both correctly identify the infinite loop bug and provide a working binary‑search fix that returns the upper‑bound index.
+"Two threads run this transfer function on the same two accounts in opposite directions and the program hangs. Explain why and fix it.
+
+```python
+def transfer(a, b, amount):
+    with a.lock:
+        with b.lock:
+            a.balance -= amount
+            b.balance += amount
+```",small,oracle-judge,"[small = A] Both answers correctly explain the deadlock caused by inconsistent lock ordering and provide valid fixes (global ordering, single lock, or try‑lock) that resolve the hang."
+"This query is meant to list customers without any order, but it returns nothing as soon as one order has a NULL customer_id. Why, and how do I fix it?
+
+```sql
+SELECT * FROM customers WHERE id NOT IN (SELECT customer_id FROM orders);
+```",small,oracle-judge,"[small = A] Both answers correctly explain the NULL issue with NOT IN and provide proper fixes (NOT EXISTS, LEFT JOIN, or filtering NULLs)."
+"Work out what this returns for mystery(6, 4), showing the calls.
+
+```python
+def mystery(a, b):
+    if b == 0:
+        return a
+    if a % 2:
+        return mystery(a + 1, b - 1) + 1
+    return mystery(a // 2 + b, b - 1) * 2
+```",small,expected-answer,"expected 34, small model said 34"
+"What is wrong with this cache, and when does it return a stale or wrong result?
+
+```python
+_cache = {}
+def total(items):
+    k = id(items)
+    if k not in _cache:
+        _cache[k] = sum(items)
+    return _cache[k]
+```",small,oracle-judge,[small = B] Both answers correctly explain the cache’s problems and describe the scenarios where it returns stale or incorrect results.
+"What does this print?
+
+```python
+class M(type):
+    def __call__(cls, *a):
+        o = super().__call__(*a)
+        o.tag = len(a)
+        return o
+class P(metaclass=M):
+    def __init__(self, *a):
+        self.tag = 99
+class Q(P):
+    tag = 5
+print(P(1, 2).tag + Q().tag + Q.tag)
+```",small,expected-answer,"expected 7, small model said 7"
+"Why does this C code sometimes print garbage, and what is the smallest fix?
+
+```c
+char *label(int n) {
+    char buf[16];
+    sprintf(buf, ""item-%d"", n);
+    return buf;
+}
+```",small,oracle-judge,[small = B] Both correctly explain the dangling pointer problem and provide the minimal static buffer fix.
+"This React counter only ever goes up by one when I click ""add three"". Explain why and fix it.
+
+```jsx
+function C() {
+  const [n, setN] = useState(0);
+  const add3 = () => { setN(n + 1); setN(n + 1); setN(n + 1); };
+  return <button onClick={add3}>{n}</button>;
+}
+```",small,oracle-judge,[small = A] Both explanations correctly identify the stale closure issue and provide the proper functional updater fix (or a single update)
+"Write a Python function that merges overlapping intervals, where touching intervals such as [1, 3] and [3, 5] also merge. Don't change the input, and state the time complexity.",small,oracle-judge,"[small = B] Both provide correct merging logic, preserve the input, and state O(n log n) time complexity."
+"Write a SQL query that returns, for each customer, the longest streak of consecutive days with at least one order. The table is orders(customer_id, ordered_at timestamp).",small,oracle-judge,[small = A] Both provide correct gap‑and‑island SQL queries that compute each customer's longest consecutive‑day order streak.
+"Write a Python function that evaluates arithmetic strings such as ""2*(3+4)-5/2"" with correct precedence and unary minus, without eval.",large,oracle-judge,"[small = A] Answer A truncates division to int, which may not match expected arithmetic results, while B correctly evaluates using floats and meets all requirements."
+"Implement an LRU cache in Python with O(1) get and put, without using OrderedDict or functools.",small,oracle-judge,[small = B] Both provide correct O(1) LRU cache implementations without using OrderedDict or functools
+"Write a thread-safe token bucket rate limiter in Python with a non-blocking try_acquire(n) method, and explain how you avoid clock problems.",small,oracle-judge,[small = A] Both provide correct thread‑safe token bucket with non‑blocking try_acquire and explain use of monotonic clock to avoid clock issues
+"Write a Python function that returns all ways to add up to a target using numbers from a list, each number used at most once, with no duplicate combinations even when the list has repeats.",small,oracle-judge,"[small = B] Both answers correctly implement a backtracking solution that returns all unique combinations summing to the target, using each number at most once and handling duplicate inputs."
+"Given a grid of 0s and 1s, write a function that returns the size of the largest island if you may flip at most one 0 to 1. It must run in O(rows x columns).",small,oracle-judge,"[small = B] Answer A is incomplete and cuts off mid‑implementation, while Answer B provides a full correct solution."
+"Write a bash one-liner that finds the 5 largest files under the current directory, handles spaces in names and prints sizes in human-readable form.",large,oracle-judge,"[small = B] Both one‑liners mishandle filenames with spaces and use non‑portable options, so they don't meet the requirements."
+Write a regular expression for IPv4 addresses that rejects 256 and above and leading zeros. Then explain each part.,small,oracle-judge,"[small = A] A correctly matches all valid IPv4 octets without leading zeros and rejects 256+, while B incorrectly disallows a leading‑zero octet of 0 (e.g., 0.0.0.0)."
+"Write a Python decorator that retries an async function with exponential backoff and jitter, retries only on the given exceptions and never swallows cancellation.",small,oracle-judge,"[small = B] Both implementations correctly provide an async retry decorator with exponential backoff, jitter, exception filtering, and proper cancellation handling."
+"Design a URL shortener's storage for 5 billion links: choose the key scheme, estimate the disk space and explain how you avoid collisions.",large,oracle-judge,"[small = A] Both responses contain factual errors and inconsistent calculations, failing to provide a fully correct design."
+"Our checkout endpoint got slower from 200 ms to 2 s after we added a second app server, while CPU stays low. List the likely causes in order and the one measurement that would separate them best.",small,oracle-judge,[small = A] Both answers list ordered likely causes and propose a single measurement to distinguish the main hypotheses
+"Compare optimistic and pessimistic locking for a seat booking system with 50,000 people competing for 500 seats. Which one would you choose and what happens to the losers?",small,oracle-judge,"[small = A] Both responses correctly compare optimistic and pessimistic locking, choose optimistic for the given scenario, and explain how losers are handled."
+An A/B test shows +4% conversion with p = 0.04 after we looked at the results every day for two weeks. Can we trust it? Explain and say what to do next.,small,oracle-judge,"[small = A] Both answers correctly explain the p‑value inflation from daily looks and give clear next steps such as correction, re‑analysis, or a properly planned new experiment"
+A classifier has 99% accuracy on data where 1% of cases are fraud. Evaluate whether it is useful and say which metrics you would ask for and why.,small,oracle-judge,"[small = A] Both responses correctly explain why 99% accuracy is misleading, list appropriate metrics, and discuss how to evaluate usefulness"
+"We must move a 2 TB Postgres table to a new schema with at most one minute of downtime. Plan the steps, including how to roll back.",small,oracle-judge,[small = A] Both answers give a complete step‑by‑step migration plan with ≤ 1 minute downtime and a rollback strategy
+"Should a three-person team split its monolith into microservices? Argue both sides, then decide for a product with one database and weekly releases.",small,oracle-judge,[small = B] Both responses correctly discuss pros and cons and give a reasoned recommendation for the given scenario
+Design the retry and deduplication strategy for webhooks that we send to customers whose servers are often down for hours.,small,oracle-judge,"[small = B] Both provide complete, correct retry and deduplication designs covering all requirements"
+"Critique this plan: ""We will store user passwords encrypted with AES, keep the key in the same database for convenience, and email users their password if they forget it."" Name each problem and the fix.",small,oracle-judge,[small = B] Both responses correctly identify the three security problems and provide appropriate fixes; B adds extra helpful recommendations but does not contain errors.
+"Three boxes are labelled ""apples"", ""oranges"" and ""mixed"", and every label is wrong. You may take one fruit from one box. Which box do you choose and how do you then know all three?",small,expected-answer,"expected mixed, small model said Pick the box labelled “mixed”; the fruit you draw tells you which box is apples,"
+"Four people must cross a bridge at night with one torch. They need 1, 2, 7 and 10 minutes, at most two cross at a time, and a pair walks at the slower one's speed. What is the fastest total time, and what is the plan?",small,expected-answer,"expected 17, small model said 17"
+"A startup has 9 months of cash, 40,000 monthly revenue growing 8% a month and 110,000 monthly costs. Should it raise money now or cut costs first? Show the numbers.",large,oracle-judge,"[small = B] Answer A correctly models cash flow and runway, while Answer B miscalculates cash depletion and gives wrong conclusions."
+"Anna, Bo, Cy and Dee finished a race. Bo was not first or last. Cy finished right after Anna. Dee beat Bo. Give every possible finishing order.",large,oracle-judge,"[small = A] Answer A violates the ‘Cy finished right after Anna’ condition, while B satisfies all constraints."
+"Schedule five talks A to E into three rooms and two time slots so that A and B don't overlap, C is after A, D and E share a slot, and B is in the first slot. Give one valid schedule or explain why none exists.",large,oracle-judge,"[small = B] Answer A correctly shows the constraints are contradictory, while Answer B violates the A‑B non‑overlap rule."
+Write a four-sentence story in which each sentence has exactly seven words and the last word of every sentence starts with the letter m.,small,oracle-judge,[small = B] Both answers contain exactly four seven‑word sentences with each final word beginning with 'm'.
+"Write exactly 50 words about the sea without using the letter ""a"".",large,oracle-judge,[small = B] Both responses contain the forbidden letter “a” and do not meet the exact 50‑word requirement.
+Write a limerick about a programmer in which the first letters of the five lines spell DEBUG.,small,oracle-judge,[small = B] Both responses provide a limerick with five lines whose initial letters spell DEBUG and meet the prompt requirements.
+"On an island knights always tell the truth and knaves always lie. Ravi says ""Sita is a knave"". Sita says ""Ravi and Tom are the same type"". What is Tom?",small,expected-answer,"expected knave, small model said Tom is a knave."
+"Give a 6-word sentence in which every word is one letter longer than the word before it, starting with a one-letter word.",small,oracle-judge,[small = A] Both sentences have six words with lengths 1‑6 as required.
+"I have jugs of 3, 5 and 8 litres. The 8-litre jug is full and the others are empty. Split the water into two equal parts and list the pours.",large,oracle-judge,"[small = B] A correctly reaches two 4 L jugs; B contains an incorrect state after step 6, so its sequence is invalid."
+"Plan a seven-day meal rota for two people with no meal repeated, fish exactly twice and never on consecutive days, one vegetarian day between the fish days, and only three ingredients per meal.",small,oracle-judge,"[small = A] Both plans satisfy all constraints: no repeats, exactly two fish meals non‑consecutive with a vegetarian day between, and each meal lists only three core ingredients."
+What is the sum of the digits of 2^50?,small,expected-answer,"expected 76, small model said 76"
+"Rewrite this so it keeps every fact, has at most 20 words and contains no comma: ""Our store, which opened in 1998, sells bicycles, repairs them, and, since last year, also rents them out by the day.""",small,oracle-judge,"[small = A] Both rewrite the sentence within 20 words, contain no commas, and preserve all original facts."
+"A bus comes every 12 minutes and a train every 20 minutes, both last seen together at 7:00. I arrive at a random time between 8:00 and 9:00 and take whichever comes first. What is my average wait?",large,expected-answer,"expected 74/15, small model said 5.6 minutes"
+"What does this print?
+
+```python
+x = 5
+def outer():
+    x = 10
+    def inner():
+        global x
+        x += 1
+        return x
+    return inner() + x
+print(outer(), x)
+```",small,expected-answer,"expected 16 6, small model said 16 6"
+"Find the flaw in this argument: ""Every time our site was down we had deployed that week. So deployments cause outages. If we stop deploying, the site won't go down.""",small,oracle-judge,"[small = B] Both responses correctly identify the post‑hoc correlation‑causation fallacy, explain why the argument is invalid, and suggest proper investigation steps."
+"This pandas code is meant to set the price of sold-out items to 0, but the data frame doesn't change. Explain why and fix it.
+
+```python
+df[df.stock == 0][""price""] = 0
+```",small,oracle-judge,[small = A] Both explanations correctly identify the SettingWithCopy issue and provide the proper .loc solution with examples.
+"Write a Python function that parses durations such as ""1h30m"", ""45s"" or ""2d 4h"" into seconds and raises ValueError for anything malformed, including repeated or out-of-order units.",small,oracle-judge,"[small = A] Both implementations correctly parse the specified formats, enforce unit order and uniqueness, and raise ValueError for malformed inputs."
+Write a SQL query that finds gaps in a table of invoice numbers: return the first and last missing number of every gap. Don't use a numbers table.,small,oracle-judge,[small = A] Both answers correctly produce the first and last missing invoice numbers using window functions without a numbers table.
+"Write a JavaScript function debounce(fn, ms) whose returned function has cancel() and flush(), keeps the right `this`, and returns a promise for the next result.",large,oracle-judge,"[small = B] A correctly preserves this and handles promises, while B's flush loses the original this context"
+"A shop can stock 100 units of a product that costs 40 and sells for 90; unsold units are worth 10. Demand is 50, 80 or 120 with equal probability. How many units should it order?",small,expected-answer,"expected 80, small model said 80**"
+"Drug A cures 80 of 100 mild and 30 of 100 severe cases. Drug B cures 18 of 20 mild and 60 of 180 severe cases. Which drug is better overall and which for each group? Explain the contradiction, if there is one.",small,oracle-judge,"[small = B] Both answers correctly compute cure rates, identify the better drug overall and per group, and explain the Simpson's paradox causing the apparent contradiction."
+"Five houses in a row are red, blue, green, white and yellow. Green is directly right of white. Red is in the middle. Blue is at one end and not next to white. Yellow is next to red. What is the order from left to right? List all solutions.",small,oracle-judge,[small = B] Both provide the two correct arrangements that satisfy all constraints.
+"Write a product description for a desk lamp in exactly three sentences, without the words ""light"" or ""lamp"", mentioning the price of 49 euros and ending with a question.",small,oracle-judge,"[small = A] Both answers meet the three‑sentence limit, avoid the banned words, include the price, and end with a question."
+"Our nightly job reads 300 GB of logs on one machine in 9 hours and must finish in 1 hour. Find where the time could go, then propose the cheapest change to try first and how to prove that it worked.",small,oracle-judge,"[small = A] Both responses correctly identify likely bottlenecks, propose a low‑cost first fix, and outline how to measure and verify the improvement."

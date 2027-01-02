@@ -238,7 +238,7 @@ async def test_playground_and_admin_flush(client_factory):
 async def test_health_and_index(client_factory):
     c, _ = await client_factory()
     h = (await c.get("/health")).json()
-    assert h["status"] == "ok" and h["router_mode"] == "rules"
+    assert h["status"] == "ok" and h["router_mode"] == "rules" and 0 < h["router_threshold"] < 1
     assert "TokenWise" in (await c.get("/")).text
     assert len((await c.get("/v1/models")).json()["data"]) >= 4
 
