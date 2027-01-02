@@ -85,3 +85,32 @@ async def test_unique_replay_sends_each_prompt_once(client_factory, tmp_path):
     assert sorted(json.loads(line)["id"] for line in out.read_text(encoding="utf-8").splitlines()) == [0, 1, 3]
     with pytest.raises(SystemExit, match="baseline only"):
         await replay(c, parse_args(["--mode", "gateway", "--unique", "--workload", str(w), "--out", str(out)]))
+
+
+def test_done_prefix_stops_at_the_first_request_without_an_answer():
+    from bench.report import done_prefix
+    wl = [row(i, p, p, "yes", 1.0, 10) for i, p in enumerate("abcd")]
+    gw = [wl[0], wl[1], {**wl[2], "status": "error"}, wl[3]]
+    assert done_prefix(gw, wl) == 2 and done_prefix(wl, wl) == 4 and done_prefix([], wl) == 0
+
+
+def test_unfinished_run_needs_partial_and_is_labelled_partial(tmp_path, monkeypatch):
+    import sys
+    from bench import report
+    wl = [row(i, p, p, "yes", 1.0, 10, tw_cache="miss", tw_route="small") for i, p in enumerate("abcd")]
+    files = {}
+    for name, rows in (("w", wl), ("g", wl[:3]), ("b", wl)):
+        files[name] = tmp_path / f"{name}.jsonl"
+        files[name].write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    out = tmp_path / "r.md"
+    argv = ["report", "--workload", str(files["w"]), "--gateway", str(files["g"]), "--baseline", str(files["b"]),
+            "--out", str(out)]
+    monkeypatch.setattr(sys, "argv", argv)
+    with pytest.raises(SystemExit, match="first 3 of 4"):
+        report.main()
+    monkeypatch.setattr(sys, "argv", argv + ["--partial"])
+    report.main()
+    md = out.read_text(encoding="utf-8")
+    assert md.startswith("# TokenWise benchmark report: PARTIAL (first 3 of 4 requests)") and "PARTIAL RUN" in md
+    s = json.loads(out.with_suffix(".json").read_text(encoding="utf-8"))
+    assert s["partial"] == {"first": 3, "of": 4} and s["requests"] == 3 and s["errors"] == 0

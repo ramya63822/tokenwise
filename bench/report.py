@@ -108,6 +108,17 @@ def effective_n(prompts: list[str]) -> int:
     return round(sum(w) ** 2 / sum(x * x for x in w)) if w else 0
 
 
+def done_prefix(gw: list[dict], workload: list[dict]) -> int:
+    """N such that workload requests 0..N-1 all have a successful gateway row (the replay sends them in order)."""
+    ok = {r["id"] for r in gw if r.get("status") == 200}
+    n = 0
+    for r in sorted(workload, key=lambda r: r["id"]):
+        if r["id"] not in ok:
+            break
+        n += 1
+    return n
+
+
 def summarise(base: list[dict], gw: list[dict], workload: list[dict]) -> tuple[dict, list[dict]]:
     prompt_group = {norm(r["prompt"]): r["group"] for r in workload}
     ok_gw = [r for r in gw if r.get("status") == 200]
@@ -193,6 +204,12 @@ def render(s: dict, false_hits: list[dict]) -> str:
     p = lambda x: f"{100 * x:.1f}%"  # noqa: E731
     r = lambda x: f"{100 * x[0]:.1f} to {100 * x[1]:.1f}"  # noqa: E731
     md = ["# TokenWise benchmark report", ""]
+    if s.get("partial"):
+        f, o = s["partial"]["first"], s["partial"]["of"]
+        md[0] = f"# TokenWise benchmark report: PARTIAL (first {f:,} of {o:,} requests)"
+        md += [f"> **PARTIAL RUN: only the first {f:,} of {o:,} workload requests.** Later requests repeat and "
+               "paraphrase earlier ones, so cache hit rates and savings from a prefix are likely lower than the "
+               "full run's. Label every number from this report as partial.", ""]
     if s["mock"]:
         md += ["> **MOCK PROVIDER: these numbers are fake. Do not publish them.**", ""]
     md += [f"Models: {', '.join(f'{k} = {v}' for k, v in (s['models'] or {}).items())}", "",
@@ -237,9 +254,23 @@ def main() -> None:
     ap.add_argument("--gateway", default="bench/results/gateway.jsonl")
     ap.add_argument("--workload", default="bench/workload.jsonl")
     ap.add_argument("--out", default="bench/results/report.md")
+    ap.add_argument("--partial", action="store_true",
+                    help="unfinished run: report the first N workload requests that all have an answer")
     args = ap.parse_args()
 
-    summary, false_hits = summarise(load(args.baseline), load(args.gateway), load(args.workload))
+    workload, gw = load(args.workload), load(args.gateway)
+    n_done = done_prefix(gw, workload)
+    partial = None
+    if n_done < len(workload):
+        if not args.partial:
+            raise SystemExit(f"Gateway run unfinished: the first {n_done} of {len(workload)} requests have answers. "
+                             "Finish it, or pass --partial to report those only.")
+        partial = {"first": n_done, "of": len(workload)}
+        workload, gw = workload[:n_done], [r for r in gw if r["id"] < n_done]
+        if args.out == ap.get_default("out"):
+            args.out = "bench/results/report_partial.md"
+    summary, false_hits = summarise(load(args.baseline), gw, workload)
+    summary["partial"] = partial
     text = render(summary, false_hits)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(text, encoding="utf-8")
